@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "pages:dev": "wrangler pages dev out --d1 FEEDBACK_TEST_DB=janta-hospital-feedback-db",
     "start": "next start",
     "lint": "eslint"
   },
