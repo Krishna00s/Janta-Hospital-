@@ -36,14 +36,14 @@ export function ConsentManagerControl() {
   const handleGrant = () => {
     setAnalyticsConsent("granted");
     setStatus("granted");
-    setMessage("Analytics सहमति स्वीकृत कर दी गई है। (Analytics consent granted)");
+    setMessage("Analytics consent granted.");
     setTimeout(() => setMessage(null), 4000);
   };
 
   const handleDeny = () => {
     setAnalyticsConsent("denied");
     setStatus("denied");
-    setMessage("Analytics सहमति अस्वीकृत कर दी गई है। (Analytics consent revoked)");
+    setMessage("Analytics consent revoked.");
     setTimeout(() => setMessage(null), 4000);
   };
 
@@ -57,7 +57,7 @@ export function ConsentManagerControl() {
     window.dispatchEvent(
       new CustomEvent(CONSENT_EVENT_NAME, { detail: { consent: null } })
     );
-    setMessage("सहमति रीसेट कर दी गई है। सूचना बैनर फिर से दिखाई देगा। (Choice reset)");
+    setMessage("Preferences reset. The notice banner will reappear.");
     setTimeout(() => setMessage(null), 4000);
   };
 
@@ -67,7 +67,7 @@ export function ConsentManagerControl() {
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-[#0A5C4F]" aria-hidden="true" />
           <span className="font-semibold text-[#122421]">
-            आपकी वर्तमान Analytics सहमति स्थिति (Current Status):
+            Current Analytics Consent Status:
           </span>
         </div>
 
@@ -75,26 +75,26 @@ export function ConsentManagerControl() {
           {status === "granted" && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F3EC] text-[#0A5C4F] font-bold text-xs border border-[#A9DCCB]">
               <span className="w-2 h-2 rounded-full bg-[#0A5C4F]" />
-              स्वीकृत (Analytics Enabled)
+              Analytics Enabled
             </span>
           )}
           {status === "denied" && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCE8E6] text-[#A63F45] font-bold text-xs border border-[#F5C2BE]">
               <span className="w-2 h-2 rounded-full bg-[#A63F45]" />
-              अस्वीकृत (Analytics Disabled)
+              Analytics Disabled
             </span>
           )}
           {status === null && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#475B57] font-medium text-xs border border-gray-300">
               <span className="w-2 h-2 rounded-full bg-gray-400" />
-              अनिर्णित (Pending Decision)
+              Pending Decision
             </span>
           )}
         </div>
       </div>
 
       <p className="text-xs text-[#2E4540] leading-relaxed">
-        आप नीचे दिए गए विकल्पों से किसी भी समय अपनी Analytics सहमति बदल सकते हैं या वापस ले सकते हैं। अस्वीकृत स्थिति में Google Analytics की कोई भी स्क्रिप्ट आपके ब्राउज़र में लोड नहीं होती है।
+        You can change or revoke your analytics consent at any time using the options below. When disabled, no Google Analytics tracking scripts are loaded in your browser.
       </p>
 
       {/* Action Buttons */}
