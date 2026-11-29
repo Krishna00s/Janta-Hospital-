@@ -122,8 +122,9 @@ export const allDoctors: Doctor[] = [
     role: "General Physician",
     specialty: "General Medicine / Physician",
     category: "General Physicians",
-    portrait: null,
+    portrait: "/images/doctors/dr-rahbar-bharti.webp",
     portraitAlt: "Dr. Rahbar Bharti - General Physician at Janta Hospital Lohardaga",
+    portraitFocalPoint: "50% 25%",
     availabilityType: "24/7 Hospital Coverage",
     dutyHours: "Daily OPD & Regular Hospital Duty",
     availabilityDetails:
