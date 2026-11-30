@@ -12,24 +12,7 @@ import {
   emergencyPhoneHref,
 } from "@/content/hospital";
 import { Button } from "@/components/shared/Button";
-
-// Custom Emerald Medical Cross Emblem matching the brand identity
-function MedicalCrossIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M8.5 3C8.5 2.17157 9.17157 1.5 10 1.5H14C14.8284 1.5 15.5 2.17157 15.5 3V8.5H21C21.8284 8.5 22.5 9.17157 22.5 10V14C22.5 14.8284 21.8284 15.5 21 15.5H15.5V21C15.5 21.8284 14.8284 22.5 14 22.5H10C9.17157 22.5 8.5 21.8284 8.5 21V15.5H3C2.17157 15.5 1.5 14.8284 1.5 14V10C1.5 9.17157 2.17157 8.5 3 8.5H8.5V3Z"
-        fill="#0A5C4F"
-      />
-    </svg>
-  );
-}
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -86,7 +69,7 @@ export function Header() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-[4.25rem] flex items-center justify-between">
           
-          {/* Brand Wordmark & Emerald Medical Cross Emblem */}
+          {/* Brand Wordmark & Official Hospital Cross Emblem */}
           <Link
             href="/"
             prefetch={false}
@@ -94,7 +77,7 @@ export function Header() {
             className="group flex items-center gap-2.5 sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5C4F] rounded-lg p-1 -m-1 shrink-0"
           >
             <div className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <MedicalCrossIcon className="w-7 h-7 sm:w-8 sm:h-8" />
+              <BrandLogo variant="symbol" width={36} height={36} priority className="w-8 h-8 sm:w-9 sm:h-9" />
             </div>
             <div className="flex flex-col">
               <span className="font-sans font-bold text-base sm:text-xl lg:text-[1.35rem] tracking-tight text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-tight">

@@ -15,6 +15,12 @@
   --color-brand-mint-accent: #7CE4C9;
   --color-brand-mint-border: #C2EADB;
 
+  /* Official Brand Identity Tokens (Hospital Brand System) */
+  --color-brand-identity-primary: #0F5132;
+  --color-brand-identity-secondary: #198754;
+  --color-brand-identity-mint: #D1F2E3;
+  --color-brand-identity-surface: #F8FBF9;
+
   /* Typography Colors */
   --color-text-primary: #122421;
   --color-text-body: #475B57;
@@ -51,6 +57,10 @@
   --color-brand-mint: var(--color-brand-mint);
   --color-brand-mint-accent: var(--color-brand-mint-accent);
   --color-brand-mint-border: var(--color-brand-mint-border);
+  --color-brand-identity-primary: var(--color-brand-identity-primary);
+  --color-brand-identity-secondary: var(--color-brand-identity-secondary);
+  --color-brand-identity-mint: var(--color-brand-identity-mint);
+  --color-brand-identity-surface: var(--color-brand-identity-surface);
 
   --color-text-primary: var(--color-text-primary);
   --color-text-body: var(--color-text-body);

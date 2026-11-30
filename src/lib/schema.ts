@@ -25,7 +25,7 @@ export function generateHospitalJsonLd() {
         ],
         description: siteConfig.description,
         url: siteUrl,
-        logo: `${siteUrl}/favicon.ico`,
+        logo: `${siteUrl}/brand/logo-primary-transparent.png`,
         image: [
           `${siteUrl}/images/janta-hospital-night-exterior.webp`,
           `${siteUrl}/images/gallery-entrance.webp`,
@@ -148,6 +148,11 @@ export function generateHospitalJsonLd() {
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: siteConfig.name,
+        alternateName: [
+          siteConfig.alternateName,
+          "Janta Hospital, Lohardaga",
+          siteConfig.hindiName,
+        ],
         description: siteConfig.description,
         publisher: {
           "@id": `${siteUrl}/#hospital`,
