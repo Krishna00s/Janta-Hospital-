@@ -97,12 +97,12 @@ export function EmergencyQuickHelp() {
 
             </div>
 
-            {/* Right Column (5 cols on lg): Authentic Hospital Entrance Photography */}
+            {/* Right Column (5 cols on lg): Emergency Care & Treatment Bay Visual */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-md aspect-[16/11] rounded-2xl overflow-hidden border border-[#D2E6DC] shadow-xs bg-[#EDF7F3]">
                 <Image
-                  src="/images/gallery-entrance.webp"
-                  alt="24/7 Emergency Ramp & Entrance - Janta Hospital Lohardaga"
+                  src="/images/services/service-emergency.webp"
+                  alt="Representative emergency treatment area and vital stabilization care"
                   fill
                   sizes="(min-width: 1024px) 38vw, (min-width: 640px) 448px, calc(100vw - 32px)"
                   className="object-cover"
@@ -116,7 +116,7 @@ export function EmergencyQuickHelp() {
                 </span>
 
                 <span className="absolute bottom-2.5 left-3 text-xs text-white/95 font-medium drop-shadow-xs">
-                  Main Emergency Ramp &amp; Porch
+                  Emergency Medical &amp; Trauma Support
                 </span>
               </div>
             </div>

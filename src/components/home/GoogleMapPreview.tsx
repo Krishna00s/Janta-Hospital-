@@ -109,14 +109,6 @@ export function GoogleMapPreview({ mapsUrl }: GoogleMapPreviewProps) {
             </div>
           </div>
         )}
-
-        {/* Floating Verified Destination Pill over the Map */}
-        <div className="absolute top-3.5 left-3.5 z-20 pointer-events-none">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#A9DCCB] shadow-sm text-xs font-semibold text-[#0A5C4F]">
-            <span className="w-2 h-2 rounded-full bg-[#0A5C4F] animate-pulse" />
-            <span>Hospital Location</span>
-          </div>
-        </div>
       </div>
 
       {/* Bottom Action / Landmark Bar */}

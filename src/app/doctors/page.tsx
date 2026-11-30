@@ -12,7 +12,13 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { departmentGroups, doctorsData, allDoctors } from "@/content/doctors";
 import { hospitalDirector } from "@/content/leadership";
 import { LeadershipPortrait } from "@/components/leadership/LeadershipPortrait";
-import { hospitalConfig, primaryPhone, primaryPhoneHref } from "@/content/hospital";
+import {
+  hospitalConfig,
+  primaryPhone,
+  primaryPhoneHref,
+  emergencyPhone,
+  emergencyPhoneHref,
+} from "@/content/hospital";
 import { DoctorCard } from "@/components/doctors/DoctorCard";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
 import { generateBreadcrumbJsonLd, generateDoctorsJsonLd } from "@/lib/schema";
@@ -22,14 +28,14 @@ export const metadata: Metadata = {
     absolute: "Doctors in Lohardaga | General Physicians & Specialists | Janta Hospital",
   },
   description:
-    "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, and neurosurgery.",
+    "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, obstetrics & gynaecology, and neurosurgery.",
   alternates: {
     canonical: getCanonicalUrl("/doctors"),
   },
   openGraph: {
     title: "Doctors in Lohardaga | General Physicians & Specialists | Janta Hospital",
     description:
-      "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, and neurosurgery.",
+      "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, obstetrics & gynaecology, and neurosurgery.",
     url: getCanonicalUrl("/doctors"),
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -48,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Doctors in Lohardaga | General Physicians & Specialists | Janta Hospital",
     description:
-      "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, and neurosurgery.",
+      "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, obstetrics & gynaecology, and neurosurgery.",
     images: [siteConfig.defaultOgImage.url],
   },
 };
@@ -115,10 +121,10 @@ export default function DoctorsPage() {
                   </div>
                   <div>
                     <span className="font-sans font-semibold text-sm sm:text-base text-[#122421] block">
-                      7 Clinical Team Members
+                      10 Clinical Doctors &amp; Specialists
                     </span>
                     <p className="text-xs sm:text-sm text-[#2E4540] mt-0.5 leading-snug font-normal">
-                      2 resident general physicians (24/7 coverage) + 5 on-call specialists (surgery, neuro, anaesthesia). (24 घंटे फिजिशियन + ऑन-कॉल विशेषज्ञ टीम)
+                      2 resident general physicians (24/7 coverage) + 8 on-call specialists (general surgery, orthopaedics, obstetrics &amp; gynaecology, neurosurgery, anaesthesia). (24 घंटे फिजिशियन + ऑन-कॉल विशेषज्ञ टीम)
                     </p>
                   </div>
                 </div>
@@ -388,13 +394,119 @@ export default function DoctorsPage() {
                 );
               })()}
 
-              {/* Division 3 & 4: Balanced Side-by-Side 2-Column Desktop Grid for Single-Specialist Categories */}
+              {/* Division 3: Orthopaedics & Bone Care */}
               {(() => {
-                const neuroGroup = departmentGroups[2];
-                const anaesthesiaGroup = departmentGroups[3];
+                const group = departmentGroups.find((g) => g.id === "orthopaedics") || departmentGroups[2];
+                if (!group) return null;
                 return (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-                    
+                  <div key={group.id} id={group.id} className="scroll-mt-24 rounded-3xl p-5 sm:p-7 lg:p-8 bg-[#F0F8F5] border-2 border-[#B2DFD6] shadow-2xs">
+                    <ScrollReveal direction="heading" className="max-w-4xl mb-6">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <span className="px-3 py-1 rounded-full bg-[#E0F2F1] text-[#00695C] text-xs font-semibold uppercase tracking-wider border border-[#80CBC4]">
+                          ON-CALL SPECIALISTS
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-white text-[#2A6B62] text-xs font-medium border border-[#B2DFDB]">
+                          {group.badge}
+                        </span>
+                      </div>
+
+                      <h3 className="text-2xl sm:text-3xl font-semibold text-[#122421] tracking-tight leading-snug">
+                        {group.titleHindi}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#2E4540] font-normal leading-relaxed mt-1">
+                        {group.description}
+                      </p>
+
+                      <div className="relative w-full h-32 sm:h-36 rounded-2xl overflow-hidden mt-4 mb-1 border border-[#B0DCD2] bg-[#E8F5F1]">
+                        <Image
+                          src="/images/services/service-orthopaedic.webp"
+                          alt="Orthopaedic bone examination and fracture splinting care at Janta Hospital"
+                          fill
+                          sizes="(min-width: 1024px) 70vw, 100vw"
+                          className="object-cover"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                        <span className="absolute bottom-2 left-2.5 right-2.5 text-xs text-white/95 font-medium truncate drop-shadow-xs">
+                          Orthopaedic Bone &amp; Joint Care Clinical Scope
+                        </span>
+                      </div>
+                    </ScrollReveal>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                      {group.doctors.map((doc, docIdx) => (
+                        <ScrollReveal
+                          key={doc.id}
+                          direction="card"
+                          delay={docIdx * 80}
+                          className="h-full flex"
+                        >
+                          <DoctorCard
+                            doctor={doc}
+                            receptionPhone={primaryPhone}
+                          />
+                        </ScrollReveal>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Division 4, 5, 6: Additional Visiting Specialties (Obstetrics & Gynaecology, Neurosurgery, Anaesthesia) */}
+              {(() => {
+                const obGynGroup = departmentGroups.find((g) => g.id === "obstetrics-gynaecology");
+                const neuroGroup = departmentGroups.find((g) => g.id === "neurosurgery");
+                const anaesthesiaGroup = departmentGroups.find((g) => g.id === "anaesthesia");
+                if (!neuroGroup || !anaesthesiaGroup) return null;
+
+                return (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                    {/* Obstetrics & Gynaecology Column */}
+                    {obGynGroup && (
+                      <div id={obGynGroup.id} className="scroll-mt-24 rounded-3xl p-5 sm:p-7 bg-[#F0F8F5] border-2 border-[#B2DFD6] shadow-2xs flex flex-col justify-between">
+                        <div>
+                          <ScrollReveal direction="heading" className="mb-5">
+                            <div className="flex flex-wrap items-center gap-2 mb-2">
+                              <span className="px-3 py-1 rounded-full bg-[#E0F2F1] text-[#00695C] text-xs font-semibold uppercase tracking-wider border border-[#80CBC4]">
+                                {obGynGroup.category}
+                              </span>
+                              <span className="px-2.5 py-0.5 rounded-full bg-white text-[#2A6B62] text-[11px] font-medium border border-[#B2DFDB]">
+                                {obGynGroup.badge}
+                              </span>
+                            </div>
+
+                            <h3 className="text-xl sm:text-2xl font-semibold text-[#122421] tracking-tight leading-snug">
+                              {obGynGroup.titleHindi}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-[#2E4540] font-normal leading-relaxed mt-1">
+                              {obGynGroup.description}
+                            </p>
+
+                            <div className="mt-3.5 mb-1 p-3.5 rounded-2xl bg-white border border-[#B0DCD2] text-xs text-[#2E4540] leading-relaxed flex items-center gap-2.5">
+                              <AlertCircle className="w-4 h-4 text-[#00695C] shrink-0" aria-hidden="true" />
+                              <span>On-call gynaecological consultations for women&apos;s healthcare and clinical evaluations. (परामर्श व अग्रिम टोकन रिसेप्शन से प्राप्त करें।)</span>
+                            </div>
+                          </ScrollReveal>
+                        </div>
+
+                        <div className="flex-1 flex flex-col pt-1">
+                          {obGynGroup.doctors.map((doc, docIdx) => (
+                            <ScrollReveal
+                              key={doc.id}
+                              direction="card"
+                              delay={docIdx * 80}
+                              className="h-full flex"
+                            >
+                              <DoctorCard
+                                doctor={doc}
+                                receptionPhone={primaryPhone}
+                              />
+                            </ScrollReveal>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {/* Neurosurgery Column */}
                     <div id={neuroGroup.id} className="scroll-mt-24 rounded-3xl p-5 sm:p-7 bg-[#F0F8F5] border-2 border-[#B2DFD6] shadow-2xs flex flex-col justify-between">
                       <div>
@@ -420,7 +532,7 @@ export default function DoctorsPage() {
                               src="/images/services/service-neurosurgery.webp"
                               alt="Neurological clinical examination and brain/spine scan visual"
                               fill
-                              sizes="(min-width: 1024px) 35vw, 100vw"
+                              sizes="(min-width: 1024px) 25vw, 100vw"
                               className="object-cover"
                               loading="lazy"
                             />
@@ -474,7 +586,7 @@ export default function DoctorsPage() {
                               src="/images/services/service-anaesthesia.webp"
                               alt="Anaesthesia vital signs and patient monitoring visual"
                               fill
-                              sizes="(min-width: 1024px) 35vw, 100vw"
+                              sizes="(min-width: 1024px) 25vw, 100vw"
                               className="object-cover"
                               loading="lazy"
                             />
@@ -502,7 +614,6 @@ export default function DoctorsPage() {
                         ))}
                       </div>
                     </div>
-
                   </div>
                 );
               })()}
@@ -532,35 +643,66 @@ export default function DoctorsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
                 
-                {/* Morning OPD Slot */}
+                {/* Official OPD Schedule */}
                 <ScrollReveal direction="card" delay={0} className="h-full">
-                  <div className="p-5 bg-white rounded-2xl border border-[#B7D8CA] hover:border-[#8DBDAA] shadow-2xs space-y-2 h-full card-hover-lift transition-all">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#0A5C4F] uppercase tracking-wider">
-                      <Clock className="w-4 h-4" aria-hidden="true" />
-                      <span>Daily OPD Registration</span>
+                  <div className="p-5 sm:p-6 bg-[#F4FAF7] rounded-2xl border-2 border-[#96C7B4] shadow-2xs space-y-3 h-full card-hover-lift transition-all">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-[#0A5C4F] uppercase tracking-wider">
+                        <Clock className="w-4 h-4 text-[#0A5C4F]" aria-hidden="true" />
+                        <span>Official OPD Timings</span>
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#F9EDEE] text-[#A63F45] text-xs font-bold border border-[#ECCDD0]">
+                        Sunday: Closed
+                      </span>
                     </div>
-                    <h3 className="text-lg font-semibold text-[#122421]">
-                      Daily General OPD
-                    </h3>
-                    <p className="text-sm text-[#2E4540] leading-relaxed font-normal">
-                      Routine consultation for acute fevers, respiratory conditions, blood pressure, and blood sugar checks. Consultation slips and tokens are available at the Ground Floor reception desk — सामान्य बीमारियों की जाँच व फॉलो-अप
+
+                    <div>
+                      <div className="text-2xl sm:text-3xl font-bold text-[#0A5C4F] tracking-tight">
+                        10:00 AM – 6:00 PM
+                      </div>
+                      <span className="text-sm font-semibold text-[#122421]">
+                        Monday to Saturday • <span className="text-[#36534E]">सोमवार से शनिवार</span>
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal pt-1 border-t border-[#D2E6DC]">
+                      Routine consultations for acute fevers, respiratory conditions, blood pressure, and blood sugar checks. Tokens issued at Ground Floor reception desk. (रविवार को OPD बंद रहती है।)
                     </p>
                   </div>
                 </ScrollReveal>
 
-                {/* Evening OPD Slot */}
+                {/* 24/7 Emergency & Inquiries */}
                 <ScrollReveal direction="card" delay={80} className="h-full">
-                  <div className="p-5 bg-white rounded-2xl border border-[#B7D8CA] hover:border-[#8DBDAA] shadow-2xs space-y-2 h-full card-hover-lift transition-all">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#0A5C4F] uppercase tracking-wider">
-                      <Clock className="w-4 h-4" aria-hidden="true" />
-                      <span>Doctor Timing &amp; Availability</span>
+                  <div className="p-5 sm:p-6 bg-white rounded-2xl border border-[#B7D8CA] hover:border-[#8DBDAA] shadow-2xs space-y-3 h-full card-hover-lift transition-all flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-[#A63F45] uppercase tracking-wider">
+                        <Clock className="w-4 h-4 text-[#A63F45]" aria-hidden="true" />
+                        <span>Round-the-Clock Emergency</span>
+                      </div>
+                      <h3 className="text-lg font-semibold text-[#122421]">
+                        24/7 Emergency Care Available
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal">
+                        While OPD closes on Sundays and evenings, our emergency desk and on-duty resident doctors operate 24 hours a day, 365 days a year for urgent care and first aid.
+                      </p>
                     </div>
-                    <h3 className="text-lg font-semibold text-[#122421]">
-                      Contact Reception for Timings
-                    </h3>
-                    <p className="text-sm text-[#2E4540] leading-relaxed font-normal">
-                      To confirm today&apos;s OPD consultation timings and current doctor availability, contact our reception desk (+91 9341900715) before arriving — आज के OPD समय व डॉक्टर की उपस्थिति के लिए कॉल करें
-                    </p>
+
+                    <div className="pt-3 border-t border-[#D2E6DC] flex flex-wrap items-center justify-between gap-2">
+                      <a
+                        href={primaryPhoneHref}
+                        className="text-xs font-semibold text-[#0A5C4F] hover:underline inline-flex items-center gap-1.5"
+                      >
+                        <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Reception: {primaryPhone}</span>
+                      </a>
+                      <a
+                        href={emergencyPhoneHref}
+                        className="text-xs font-semibold text-[#A63F45] hover:underline inline-flex items-center gap-1.5"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#A63F45]" aria-hidden="true" />
+                        <span>Emergency: {emergencyPhone}</span>
+                      </a>
+                    </div>
                   </div>
                 </ScrollReveal>
 

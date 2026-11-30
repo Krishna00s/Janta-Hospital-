@@ -1,9 +1,109 @@
 import { HelpCircle, ChevronDown, Phone, MessageSquare } from "lucide-react";
 import { Badge } from "@/components/shared/Badge";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { generalFaqs } from "@/content/faqs";
-import { primaryPhone, primaryPhoneHref, whatsappHref } from "@/content/hospital";
+import { generalFaqs, type FAQItem } from "@/content/faqs";
+import {
+  primaryPhone,
+  primaryPhoneHref,
+  emergencyPhone,
+  emergencyPhoneHref,
+  whatsappHref,
+} from "@/content/hospital";
 import { generateFaqJsonLd } from "@/lib/schema";
+
+function FaqAnswer({ faq }: { faq: FAQItem }) {
+  switch (faq.id) {
+    case "faq-emergency":
+      return (
+        <p className="leading-relaxed">
+          For medical emergencies, immediately call our{" "}
+          <strong className="font-semibold text-[#122421]">24/7</strong> dedicated emergency line at{" "}
+          <a
+            href={emergencyPhoneHref}
+            className="font-semibold text-[#A63F45] hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A63F45] rounded-xs"
+          >
+            {emergencyPhone}
+          </a>
+          . Our emergency desk, duty doctor coverage, and first-aid support operate{" "}
+          <strong className="font-semibold text-[#122421]">round the clock, 365 days a year</strong>.
+        </p>
+      );
+    case "faq-contact":
+      return (
+        <p className="leading-relaxed">
+          For general hospital enquiries, OPD timings, and doctor availability, call our reception desk at{" "}
+          <a
+            href={primaryPhoneHref}
+            className="font-semibold text-[#0A5C4F] hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A5C4F] rounded-xs"
+          >
+            {primaryPhone}
+          </a>
+          . You can also message our official hospital WhatsApp line at{" "}
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#0A5C4F] hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A5C4F] rounded-xs"
+          >
+            {primaryPhone}
+          </a>
+          .
+        </p>
+      );
+    case "faq-timings":
+      return (
+        <p className="leading-relaxed">
+          General OPD consultation is open{" "}
+          <strong className="font-semibold text-[#0A5C4F]">
+            Monday to Saturday: 10:00 AM – 6:00 PM
+          </strong>{" "}
+          (<span className="font-medium text-[#A63F45]">closed on Sundays</span>, while{" "}
+          <strong className="font-semibold text-[#122421]">24/7 emergency care remains active</strong>). Visiting specialists attend on an{" "}
+          <strong className="font-semibold text-[#122421]">on-call basis</strong> upon confirmation. Patients and families are encouraged to call reception at{" "}
+          <a
+            href={primaryPhoneHref}
+            className="font-semibold text-[#0A5C4F] hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A5C4F] rounded-xs"
+          >
+            {primaryPhone}
+          </a>{" "}
+          before travelling to confirm the daily doctor schedule.
+        </p>
+      );
+    case "faq-pharmacy":
+      return (
+        <p className="leading-relaxed">
+          Yes. Janta Hospital operates a{" "}
+          <strong className="font-semibold text-[#122421]">24/7</strong> on-site medicine dispensary counter on the ground floor, dispensing essential prescribed medicines, dressing supplies, and surgical items round the clock for outpatients and emergency arrivals. Pharmacy enquiries are handled directly by reception at{" "}
+          <a
+            href={primaryPhoneHref}
+            className="font-semibold text-[#0A5C4F] hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A5C4F] rounded-xs"
+          >
+            {primaryPhone}
+          </a>
+          .
+        </p>
+      );
+    case "faq-location":
+      return (
+        <p className="leading-relaxed">
+          Janta Hospital is located at{" "}
+          <strong className="font-semibold text-[#122421]">
+            Main Road, near Head Post Office, Powergunj, Lohardaga, Jharkhand – 835302, India
+          </strong>
+          . It is conveniently situated within 3 to 5 minutes walking distance from the Lohardaga Main Bus Stand with direct patient vehicle access.
+        </p>
+      );
+    case "faq-doctors":
+      return (
+        <p className="leading-relaxed">
+          Janta Hospital features resident general physicians (Dr. Parwej Alam and Dr. Rahbar Bharti) for routine medicine, alongside consulting{" "}
+          <strong className="font-semibold text-[#0A5C4F]">on-call specialists</strong> in General Surgery, Orthopaedic Surgery, Laparoscopic Surgery, Neurosurgery, and Anaesthesia.
+        </p>
+      );
+    default:
+      return <p className="leading-relaxed">{faq.answer}</p>;
+  }
+}
 
 export function HospitalFAQ() {
   const faqJsonLd = generateFaqJsonLd(
@@ -72,7 +172,7 @@ export function HospitalFAQ() {
                   </span>
                 </summary>
                 <div className="mt-3.5 pt-3.5 border-t border-[#EEF7F3] text-sm text-[#2E4540] leading-relaxed font-normal">
-                  {faq.answer}
+                  <FaqAnswer faq={faq} />
                 </div>
               </details>
             </ScrollReveal>

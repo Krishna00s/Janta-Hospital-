@@ -52,7 +52,7 @@ export const generalFaqs: FAQItem[] = [
     question: "How can I confirm doctor consultation timings before visiting?",
     hindiQuestion: "डॉक्टर से मिलने का समय और उपलब्धता कैसे पता करें?",
     answer:
-      "Walk-in consultations are accommodated for general OPD. However, visiting surgical specialists attend on specific days and hours. Patients and families are encouraged to call reception at +91 9341900715 before travelling to confirm the daily doctor schedule.",
+      "General OPD consultation is open Monday to Saturday from 10:00 AM to 6:00 PM (closed on Sundays; 24/7 emergency care remains active). Visiting specialists attend on an on-call basis upon confirmation. Patients and families are encouraged to call reception at +91 9341900715 before travelling to confirm the daily doctor schedule.",
     category: "doctors",
   },
   {

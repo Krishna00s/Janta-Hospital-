@@ -433,10 +433,10 @@ export default function AboutPage() {
 
                   <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">
                     <span className="text-xs sm:text-sm font-medium uppercase text-[#3B524E] tracking-wider">
-                      OPD Consultation
+                      OPD Consultation Hours
                     </span>
                     <span className="text-xs sm:text-sm text-[#122421] font-normal">
-                      Daily OPD Consultation • Confirm via Reception (+91 9341900715)
+                      Monday to Saturday: 10:00 AM – 6:00 PM (Sunday Closed) • 24/7 Emergency Care
                     </span>
                   </div>
 

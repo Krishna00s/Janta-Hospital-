@@ -244,8 +244,8 @@ export function MedicalServices() {
               <div className="group relative rounded-3xl overflow-hidden shadow-2xs border border-[#B7D8CA] hover:border-[#8DBDAA] bg-white flex flex-col justify-between w-full card-hover-lift">
                 <div className="relative w-full h-32 sm:h-36 bg-[#EDF7F3] border-b border-[#D2E6DC] overflow-hidden">
                   <Image
-                    src="/images/gallery-staircase.webp"
-                    alt="Clinical floor access corridor leading to OPD consultation rooms at Janta Hospital"
+                    src="/images/services/service-general-medicine.webp"
+                    alt="Doctor consultation room and clinical examination setup for outpatient care"
                     fill
                     sizes="(min-width: 1024px) 33vw, 100vw"
                     className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500 ease-out"
@@ -326,8 +326,8 @@ export function MedicalServices() {
               <div className="group relative rounded-3xl overflow-hidden shadow-2xs border border-[#B7D8CA] hover:border-[#8DBDAA] bg-white flex flex-col justify-between w-full card-hover-lift">
                 <div className="relative w-full h-32 sm:h-36 bg-[#EDF7F3] border-b border-[#D2E6DC] overflow-hidden">
                   <Image
-                    src="/images/gallery-signboard.webp"
-                    alt="Clinical procedures and emergency medical services signage at Janta Hospital"
+                    src="/images/services/service-dressing-care.webp"
+                    alt="Sterile dressing supplies and clinical wound care equipment"
                     fill
                     sizes="(min-width: 1024px) 33vw, 100vw"
                     className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500 ease-out"

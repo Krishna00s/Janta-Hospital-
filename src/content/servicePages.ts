@@ -79,11 +79,11 @@ export const serviceDetailsList: ServiceDetail[] = [
       "The General Medicine Department at Janta Hospital provides clinical outpatient consultations, diagnostic evaluations, and routine medical care for patients and families across Lohardaga and neighbouring communities — लोहरदगा में अनुभवी डॉक्टर्स द्वारा रोज़ाना OPD परामर्श, आवश्यक प्राथमिक जाँच व स्वास्थ्य सलाह उपलब्ध है।",
     detailedOverview:
       "Our clinical team manages common illnesses including acute fevers (Typhoid, Malaria, Dengue), seasonal viral infections, gastrointestinal issues, and chronic health conditions such as hypertension and diabetes. Supported by an on-site 24/7 pharmacy and dedicated resident duty doctors, patients receive immediate triage, accurate prescriptions, and structured recovery guidance — अस्पताल में 24 घंटे ड्यूटी डॉक्टर की उपस्थिति से किसी भी समय प्राथमिक स्वास्थ्य परामर्श और आवश्यक दवा सहायता मिलती है।",
-    availability: "Daily General OPD Consultation • Confirm daily timings via Reception (+91 9341900715) • 24/7 Emergency Duty Doctor",
-    availabilityHindi: "Daily OPD Consultation • Confirm via Reception (+91 9341900715) • 24/7 Duty Doctor",
+    availability: "Monday to Saturday: 10:00 AM – 6:00 PM • Sunday: Closed • 24/7 Emergency Duty Doctor",
+    availabilityHindi: "सोमवार से शनिवार: सुबह 10:00 – शाम 6:00 • रविवार: OPD बंद • 24 घंटे इमरजेंसी डॉक्टर",
     image: {
-      src: "/images/gallery-staircase.webp",
-      alt: "General medicine outpatient consultation clinic at Janta Hospital Lohardaga",
+      src: "/images/services/service-general-medicine.webp",
+      alt: "Representative doctor consultation room and outpatient examination setup",
       width: 1200,
       height: 800,
     },
@@ -312,7 +312,7 @@ export const serviceDetailsList: ServiceDetail[] = [
           "Patients receive scheduled appointments for cast evaluation, follow-up radiographs, and gradual joint mobilization exercises — निर्धारित समय बाद प्लास्टर की जाँच, एक्स-रे दोबारा देखने व गतिविधि का मार्गदर्शन किया जाता है।",
       },
     ],
-    doctorIds: [],
+    doctorIds: ["dr-ashish-pal", "dr-mujtaba-ahmad"],
     faqs: [
       {
         question: "Is emergency first aid available for sudden fractures and bone injuries?",
@@ -619,3 +619,83 @@ export function getServiceBySlug(slug: string): ServiceDetail | undefined {
 export function getAllServiceSlugs(): string[] {
   return serviceDetailsList.map((s) => s.slug);
 }
+
+/**
+ * Architecture Preparation: Obstetrics & Gynaecology
+ * Note: Prepared architectural data structure for future dedicated service page.
+ * Strictly NOT included in active `serviceDetailsList` or indexed routes until hospital
+ * management formally ratifies the specific clinical facilities, equipment, and services offered.
+ * Truth-in-Advertising Rules:
+ * - Does not claim maternity facilities, deliveries, C-sections, fertility treatments,
+ *   neonatal care or specific surgical procedures.
+ */
+export const draftObstetricsGynaecologyService: ServiceDetail = {
+  slug: "obstetrics-gynaecology",
+  name: "Obstetrics & Gynaecology",
+  hindiName: "Obstetrics & Gynaecology Consultation",
+  category: "Surgical Services",
+  badge: "On-call Specialist",
+  metaTitle: "Obstetrician & Gynaecologist in Lohardaga | Janta Hospital",
+  metaDescription:
+    "Consult visiting Obstetrician & Gynaecologist Dr. Swati Lal on-call at Janta Hospital, Lohardaga for women's healthcare consultations.",
+  shortDescription:
+    "Visiting specialist consultation for women's health, routine gynaecological evaluations, and preventative guidance in Lohardaga.",
+  introHindi:
+    "जनता हॉस्पिटल में ऑन-कॉल स्त्री एवं प्रसूति रोग विशेषज्ञ डॉ. स्वाति लाल द्वारा महिलाओं के स्वास्थ्य परामर्श व क्लिनिकल जाँच की सुविधा उपलब्ध है।",
+  detailedOverview:
+    "Clinical outpatient consultations with visiting specialist Dr. Swati Lal are arranged on an on-call basis upon advance inquiry at reception. Specific clinical capabilities and facility offerings are verified directly with hospital administration.",
+  availability: "On-call Specialist • By Advance Confirmation",
+  availabilityHindi: "On-call Specialist • By Advance Confirmation",
+  image: {
+    src: "/images/services/service-general-surgery.webp",
+    alt: "Clinical consultation setup for specialist examinations",
+    width: 800,
+    height: 533,
+  },
+  scopeOfService: {
+    title: "Clinical Scope & Consultation",
+    items: [
+      "Outpatient clinical consultations for women's healthcare concerns",
+      "Routine preventive health checkups and general wellness guidance",
+      "Assessment of menstrual irregularity and pelvic discomfort",
+      "Coordination with tertiary healthcare centers for advanced procedural care",
+    ],
+  },
+  whatToExpect: [
+    {
+      step: 1,
+      title: "Reception Inquiry",
+      hindiTitle: "Reception Inquiry",
+      description:
+        "Contact hospital reception in advance to confirm specialist visiting dates and token availability.",
+    },
+    {
+      step: 2,
+      title: "Clinical Consultation",
+      hindiTitle: "Clinical Consultation",
+      description:
+        "Comprehensive history taking, physical evaluation, and review of past health reports.",
+    },
+  ],
+  doctorIds: ["dr-swati-lal"],
+  faqs: [
+    {
+      question: "How do I schedule an appointment with the gynaecologist?",
+      answer:
+        "Please call hospital reception at +91 9341900715 in advance to confirm visiting schedules and reserve an OPD token.",
+    },
+    {
+      question: "Are deliveries or maternity admissions offered?",
+      answer:
+        "Dr. Swati Lal provides outpatient clinical consultations. Specific facility capabilities and hospital services are confirmed directly with administration.",
+    },
+  ],
+  isEmergency: false,
+  isSurgical: false,
+  actionLabel: "Check Availability",
+  actionPhone: "+919341900715",
+  actionType: "primary",
+  referralNote:
+    "For complex obstetric emergencies or tertiary surgical interventions, patients are guided to specialized referral facilities in Ranchi.",
+};
+
