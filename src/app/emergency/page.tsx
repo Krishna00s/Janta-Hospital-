@@ -168,7 +168,14 @@ export default function EmergencyPage() {
                       Step 2: Notify En Route
                     </span>
                     <p className="text-xs sm:text-sm text-[#475B57] leading-relaxed">
-                      If possible, call our Emergency Helpline at <strong>+91 9308348606</strong> while travelling so the medical team prepares the emergency bed in advance — रास्ते से सूचित करें
+                      If possible, call our Emergency Helpline at{" "}
+                      <a
+                        href="tel:+919308348606"
+                        className="font-semibold text-[#A63F45] hover:underline"
+                      >
+                        +91 9308348606
+                      </a>{" "}
+                      while travelling so the medical team prepares the emergency bed in advance — रास्ते से सूचित करें
                     </p>
                   </div>
 

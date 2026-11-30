@@ -188,8 +188,8 @@ export default function ServicesPage() {
                     <div className="relative rounded-2xl overflow-hidden border border-[#D5E5DE] shadow-xs group bg-[#F0F6F3]">
                       <div className="aspect-[4/3] relative w-full overflow-hidden">
                         <Image
-                          src="/images/gallery-entrance.webp"
-                          alt="24-Hour emergency care entrance access at Janta Hospital Lohardaga"
+                          src="/images/services/service-emergency.webp"
+                          alt="Representative emergency treatment room and clinical stabilization care"
                           fill
                           sizes="(max-width: 1024px) 100vw, 420px"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"

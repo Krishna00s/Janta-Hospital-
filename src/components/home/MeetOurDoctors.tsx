@@ -37,52 +37,99 @@ export function MeetOurDoctors() {
             <span className="font-serif italic font-normal text-[#0A5C4F]">Doctors</span>
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed">
-            Resident general physicians with 24-hour hospital medical coverage and visiting specialist surgeons in Lohardaga. (24 घंटे फिजिशियन कवरेज और ऑन-कॉल विशेषज्ञ टीम।)
+            Resident general physicians with 24-hour hospital medical coverage and visiting specialists in Lohardaga. (24 घंटे फिजिशियन कवरेज और ऑन-कॉल विशेषज्ञ टीम।)
           </p>
         </ScrollReveal>
 
         {/* ============================================================ */}
-        {/* Integrated Director Card: Jiyaul Ansari (Hospital Director)  */}
+        {/* Enhanced Director Section: Jiyaul Ansari (Hospital Director) */}
         {/* ============================================================ */}
-        <ScrollReveal direction="card" delay={0} className="mb-8 sm:mb-10">
-          <div className="w-full rounded-2xl p-4 sm:p-5 bg-linear-to-r from-white via-[#F7FCF9] to-[#EDF7F3] border border-[#96C7B4] shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-4 w-full sm:w-auto">
-              {/* Director Portrait / Initials slot in 4:5 ratio */}
-              <div className="w-20 sm:w-24 shrink-0">
-                <LeadershipPortrait leader={hospitalDirector} compact />
-              </div>
+        <ScrollReveal direction="card" delay={0} className="mb-10 sm:mb-12">
+          <div className="w-full rounded-3xl p-5 sm:p-7 lg:p-8 bg-gradient-to-br from-white via-[#F7FCF9] to-[#EAF5F1] border-2 border-[#96C7B4] shadow-xs flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-8 card-hover-lift relative overflow-hidden">
+            {/* Subtle Decorative Background Watermark */}
+            <div
+              className="pointer-events-none absolute -right-12 -bottom-12 w-64 h-64 opacity-[0.035] bg-[radial-gradient(#0A5C4F_2px,transparent_2px)] [background-size:16px_16px]"
+              aria-hidden="true"
+            />
 
+            {/* Director Portrait Slot in 4:5 ratio */}
+            <div className="w-36 sm:w-44 md:w-48 shrink-0 mx-auto lg:mx-0">
+              <LeadershipPortrait leader={hospitalDirector} priority />
+            </div>
+
+            {/* Director Details & Narrative */}
+            <div className="flex-1 flex flex-col justify-between space-y-4 w-full text-center lg:text-left">
               <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded-full bg-[#0A5C4F] text-white text-[10px] sm:text-[11px] font-semibold tracking-wide uppercase">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-2">
+                  <span className="px-3 py-1 rounded-full bg-[#0A5C4F] text-white text-xs font-semibold tracking-wide uppercase">
                     {hospitalDirector.badge}
                   </span>
-                  <span className="text-[11px] text-[#475B57] font-medium hidden md:inline">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5F1] text-[#0A5C4F] border border-[#B7D8CA] text-xs font-medium">
                     Executive Governance
                   </span>
+                  <span className="text-xs text-[#526661] font-medium hidden sm:inline">
+                    • प्रशासनिक नेतृत्व
+                  </span>
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-[#122421] leading-snug">
+
+                <h3 className="text-2xl sm:text-3xl font-semibold text-[#122421] leading-snug">
                   <Link href={`/leadership/${hospitalDirector.slug}`} className="hover:underline">
                     {hospitalDirector.name}
                   </Link>
                 </h3>
-                <p className="text-xs sm:text-sm font-medium text-[#0A5C4F]">
-                  {hospitalDirector.designation}
+                <p className="text-xs sm:text-sm font-semibold text-[#0A5C4F] mt-0.5">
+                  {hospitalDirector.designation} &bull; Janta Hospital, Lohardaga
                 </p>
-              </div>
-            </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-[#D2E6DC]/60">
-              <p className="hidden lg:block text-xs text-[#2E4540] max-w-xs font-normal leading-relaxed">
-                Hospital administration, facility management, and reception coordination at Janta Hospital, Lohardaga.
-              </p>
-              <Link
-                href={`/leadership/${hospitalDirector.slug}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0A5C4F] text-white text-xs sm:text-sm font-semibold hover:bg-[#07463C] transition-colors shadow-2xs min-h-[36px]"
-              >
-                <span>View Profile</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+                <p className="text-xs sm:text-sm text-[#2E4540] font-normal leading-relaxed mt-2.5 max-w-3xl">
+                  {hospitalDirector.introduction}
+                </p>
+
+                {/* Hindi Care & Administration Note */}
+                <div className="mt-3 p-3 sm:p-3.5 rounded-2xl bg-white/90 border border-[#B7D8CA] text-xs text-[#2E4540] leading-relaxed flex items-center justify-center lg:justify-start gap-2.5">
+                  <Building2 className="w-4 h-4 text-[#0A5C4F] shrink-0" aria-hidden="true" />
+                  <span>{hospitalDirector.hindiSummary}</span>
+                </div>
+              </div>
+
+              {/* 3 Core Operational Pillars */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                <div className="p-3 rounded-xl bg-white border border-[#D2E6DC] text-xs">
+                  <strong className="text-[#0A5C4F] block font-semibold mb-0.5">Facility Management</strong>
+                  <span className="text-[#475B57] text-[11px]">Clean, maintained premises &amp; functional utilities</span>
+                </div>
+                <div className="p-3 rounded-xl bg-white border border-[#D2E6DC] text-xs">
+                  <strong className="text-[#0A5C4F] block font-semibold mb-0.5">Reception Coordination</strong>
+                  <span className="text-[#475B57] text-[11px]">Ground-floor token assistance &amp; visitor direction</span>
+                </div>
+                <div className="p-3 rounded-xl bg-white border border-[#D2E6DC] text-xs">
+                  <strong className="text-[#0A5C4F] block font-semibold mb-0.5">Clinical Collaboration</strong>
+                  <span className="text-[#475B57] text-[11px]">Supporting doctor schedules with Dr. Parwej Alam</span>
+                </div>
+              </div>
+
+              {/* Action Bar */}
+              <div className="pt-3 border-t border-[#D2E6DC]/80 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 w-full sm:w-auto">
+                  <Link
+                    href={`/leadership/${hospitalDirector.slug}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A5C4F] text-white text-xs sm:text-sm font-semibold hover:bg-[#07463C] transition-colors shadow-2xs min-h-[38px]"
+                  >
+                    <span>View Full Leadership Profile</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <a
+                    href={phoneHref}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-[#0A5C4F] border border-[#B7D8CA] hover:bg-[#EAF6F1] text-xs sm:text-sm font-semibold transition-colors min-h-[38px]"
+                  >
+                    <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Administrative Enquiries ({primaryPhone})</span>
+                  </a>
+                </div>
+                <span className="text-xs text-[#526661] font-medium hidden sm:inline mx-auto sm:mx-0">
+                  Main Road, Powergunj, Lohardaga
+                </span>
+              </div>
             </div>
           </div>
         </ScrollReveal>
@@ -233,14 +280,14 @@ export function MeetOurDoctors() {
                   ON-CALL SPECIALISTS NETWORK
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-white text-[#2A6B62] text-[11px] font-medium border border-[#B2DFDB]">
-                  3 General Surgery • 1 Neurosurgery • 1 Anaesthesia
+                  8 On-call Specialists • 5 Clinical Specialties
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-semibold text-[#122421] tracking-tight leading-snug">
-                Visiting Specialist Surgeons
+                Visiting Specialist Doctors &amp; Surgeons
               </h3>
               <p className="text-xs sm:text-sm text-[#2E4540] font-normal leading-relaxed mt-1">
-                General Surgery, Neurosurgery एवं Anaesthesia के विशेषज्ञ ऑन-कॉल उपलब्ध हैं। इन्हें क्लिनिकल आवश्यकता एवं पूर्व पुष्टि के अनुसार हॉस्पिटल बुलाया जाता है।
+                General Surgery, Orthopaedics, Gynaecology, Neurosurgery एवं Anaesthesia के विशेषज्ञ ऑन-कॉल उपलब्ध हैं। इन्हें क्लिनिकल आवश्यकता एवं पूर्व पुष्टि के अनुसार हॉस्पिटल बुलाया जाता है।
               </p>
             </div>
 
@@ -249,8 +296,8 @@ export function MeetOurDoctors() {
             </div>
           </div>
 
-          {/* 5-Column Grid on lg: 3 General Surgeons + 1 Neurosurgeon + 1 Anaesthesiologist */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {/* 4-Column Grid on lg: 8 On-call Specialists across 5 Specialties */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {specialists.map((doc, idx) => (
               <ScrollReveal
                 key={doc.id}
@@ -308,53 +355,85 @@ export function MeetOurDoctors() {
         </div>
 
         {/* ============================================================ */}
-        {/* BLOCK 3: Signboard Reference & Timetable Anchor              */}
+        {/* BLOCK 3: Doctor Consultation & OPD Timings                   */}
         {/* ============================================================ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-white rounded-3xl p-5 sm:p-7 border border-[#B7D8CA] shadow-2xs mb-8">
           
-          {/* Authentic Signboard Photo (5 cols) */}
+          {/* Professional Clinical Reception & Appointment Desk Photo (5 cols) */}
           <div className="lg:col-span-5 relative w-full aspect-[16/11] rounded-2xl overflow-hidden border border-[#D2E6DC] shadow-2xs">
             <Image
-              src="/images/gallery-signboard.webp"
-              alt="Hospital entrance signboard and doctor consultation schedule at Janta Hospital Lohardaga"
+              src="/images/services/service-appointment-desk.webp"
+              alt="Hospital reception and appointment desk for OPD consultation tokens at Janta Hospital Lohardaga"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
               loading="lazy"
             />
-            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent" aria-hidden="true" />
-            <span className="absolute bottom-2.5 left-3 text-xs text-white font-medium drop-shadow-xs">
-              Powergunj Main Entrance
-            </span>
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/60 via-black/15 to-transparent" aria-hidden="true" />
+            <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white drop-shadow-xs">
+              <span className="text-xs font-semibold">
+                Ground Floor Reception &amp; OPD Token Desk
+              </span>
+              <span className="text-[10px] bg-black/40 px-2 py-0.5 rounded backdrop-blur-xs font-medium">
+                OPD Desk
+              </span>
+            </div>
           </div>
 
           {/* Timings & Token Protocol (7 cols) */}
           <div className="lg:col-span-7 space-y-4">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F5F1] text-[#0A5C4F] text-xs font-semibold uppercase tracking-wider mb-2 border border-[#C2EADB]">
-                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>OPD &amp; Token Protocol</span>
+                <Clock className="w-3.5 h-3.5 text-[#0A5C4F]" aria-hidden="true" />
+                <span>Official OPD Schedule &amp; Token Protocol</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-semibold text-[#122421] leading-snug">
-                <span className="font-medium">Doctor Consultation</span> <span>&amp; OPD Timings</span>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#122421] leading-snug">
+                Doctor Consultation &amp; OPD Timings
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-              <div className="p-3.5 rounded-xl bg-[#F8FAF9] border border-[#D2E6DC]">
-                <strong className="text-[#0A5C4F] block font-semibold mb-0.5">Daily OPD Consultation</strong>
-                <span className="text-[#122421] font-medium block">सोमवार से शनिवार</span>
-                <span className="text-[#475B57] text-xs">टोकन व पर्ची Ground Floor Reception पर उपलब्ध</span>
+            {/* Prominent OPD Timings Display */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#F4FAF7] border-2 border-[#96C7B4] space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#D2E6DC] pb-3">
+                <div>
+                  <span className="text-xs uppercase tracking-wider font-semibold text-[#0A5C4F]">
+                    General OPD Consultation Hours
+                  </span>
+                  <div className="text-2xl sm:text-3xl font-bold text-[#0A5C4F] mt-0.5 tracking-tight">
+                    10:00 AM – 6:00 PM
+                  </div>
+                  <span className="text-xs sm:text-sm font-medium text-[#122421]">
+                    Monday to Saturday • <span className="text-[#36534E]">सोमवार से शनिवार</span>
+                  </span>
+                </div>
+                <div className="self-start sm:self-center">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F9EDEE] text-[#A63F45] text-xs font-bold border border-[#ECCDD0]">
+                    Sunday: Closed (रविवार बंद)
+                  </span>
+                </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#F8FAF9] border border-[#D2E6DC]">
-                <strong className="text-[#0A5C4F] block font-semibold mb-0.5">Doctor Availability</strong>
-                <span className="text-[#122421] font-medium block">Contact Reception for Timings</span>
-                <span className="text-[#475B57] text-xs">आज के समय के लिए Call करें: {primaryPhone}</span>
+
+              {/* Supporting Emergency & Specialist Note */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                <div className="p-2.5 rounded-xl bg-white border border-[#D2E6DC] flex items-start gap-2">
+                  <div className="w-2 h-2 rounded-full bg-[#A63F45] shrink-0 mt-1" />
+                  <div>
+                    <strong className="text-[#A63F45] block font-semibold">24/7 Emergency Care</strong>
+                    <span className="text-[#2E4540]">आपातकालीन सेवा और ड्यूटी डॉक्टर 24 घंटे, 365 दिन उपलब्ध।</span>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-white border border-[#D2E6DC] flex items-start gap-2">
+                  <div className="w-2 h-2 rounded-full bg-[#0A5C4F] shrink-0 mt-1" />
+                  <div>
+                    <strong className="text-[#0A5C4F] block font-semibold">On-Call Specialists</strong>
+                    <span className="text-[#2E4540]">सर्जन व विशेषज्ञ डॉक्टर क्लिनिकल पुष्टि पर ऑन-कॉल उपलब्ध।</span>
+                  </div>
+                </div>
               </div>
             </div>
 
             <p className="text-xs text-[#2E4540] leading-relaxed">
-              <strong>टोकन निर्देश:</strong> डॉक्टर्स के मिलने का समय और टोकन रोज़ सुबह Ground Floor Reception पर तय होते हैं। आने से पहले फ़ोन पर डॉक्टर की उपलब्धता अवश्य पुष्टि कर लें।
+              <strong>टोकन व परामर्श निर्देश:</strong> OPD पर्ची रोज़ सुबह Ground Floor Reception पर बनती है। OPD का समय सुबह 10:00 बजे से शाम 6:00 बजे तक (सोमवार से शनिवार) रहता है। रविवार को नियमित OPD बंद रहती है, परंतु आपातकालीन (Emergency) विभाग 24 घंटे खुला रहता है।
             </p>
           </div>
 

@@ -35,6 +35,28 @@ interface ServiceDetailViewProps {
   service: ServiceDetail;
 }
 
+function formatFaqAnswerWithLinks(answer: string) {
+  const parts = answer.split(/(\+91\s?\d{10})/g);
+  if (parts.length === 1) return answer;
+  return parts.map((part, i) => {
+    if (part.includes("9308348606")) {
+      return (
+        <a key={i} href="tel:+919308348606" className="font-semibold text-[#A63F45] hover:underline">
+          {part}
+        </a>
+      );
+    }
+    if (part.includes("9341900715")) {
+      return (
+        <a key={i} href="tel:+919341900715" className="font-semibold text-[#0A5C4F] hover:underline">
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 export function ServiceDetailView({ service }: ServiceDetailViewProps) {
   const isEmergencyAction = service.actionType === "emergency";
   const actionPhoneFormatted = isEmergencyAction ? emergencyPhone : primaryPhone;
@@ -219,7 +241,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                             {faq.question}
                           </h4>
                           <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal">
-                            {faq.answer}
+                            {formatFaqAnswerWithLinks(faq.answer)}
                           </p>
                         </div>
                       ))}

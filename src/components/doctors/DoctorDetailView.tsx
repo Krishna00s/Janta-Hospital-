@@ -34,6 +34,28 @@ interface DoctorDetailViewProps {
   doctor: Doctor;
 }
 
+function formatFaqAnswerWithLinks(answer: string) {
+  const parts = answer.split(/(\+91\s?\d{10})/g);
+  if (parts.length === 1) return answer;
+  return parts.map((part, i) => {
+    if (part.includes("9308348606")) {
+      return (
+        <a key={i} href="tel:+919308348606" className="font-semibold text-[#A63F45] hover:underline">
+          {part}
+        </a>
+      );
+    }
+    if (part.includes("9341900715")) {
+      return (
+        <a key={i} href="tel:+919341900715" className="font-semibold text-[#0A5C4F] hover:underline">
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 export function DoctorDetailView({ doctor }: DoctorDetailViewProps) {
   const isGeneralPhysician = doctor.category === "General Physicians";
 
@@ -192,7 +214,11 @@ export function DoctorDetailView({ doctor }: DoctorDetailViewProps) {
                         Doctor Availability
                       </span>
                       <p className="text-[#475B57] leading-relaxed">
-                        Contact Reception for today&apos;s OPD timing and doctor availability (+91 9341900715).
+                        Contact Reception for today&apos;s OPD timing and doctor availability (
+                        <a href="tel:+919341900715" className="font-semibold text-[#0A5C4F] hover:underline">
+                          +91 9341900715
+                        </a>
+                        ).
                       </p>
                       <p className="text-[11px] text-[#5A736E]">
                         (आज के OPD समय व डॉक्टर की उपस्थिति के लिए रिसेप्शन पर कॉल करें।)
@@ -227,7 +253,7 @@ export function DoctorDetailView({ doctor }: DoctorDetailViewProps) {
                             {faq.question}
                           </h4>
                           <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal">
-                            {faq.answer}
+                            {formatFaqAnswerWithLinks(faq.answer)}
                           </p>
                         </div>
                       ))}
@@ -358,7 +384,7 @@ export function DoctorDetailView({ doctor }: DoctorDetailViewProps) {
               href="/doctors"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0A5C4F] hover:underline"
             >
-              <span>View All 7 Doctors</span>
+              <span>View All {allDoctors.length} Doctors</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>

@@ -75,6 +75,21 @@ export const hospitalConfig = {
     },
   },
 
+  // Official OPD & Hospital Timings Schedule (Verified Single Source of Truth)
+  opdSchedule: {
+    days: "Monday to Saturday",
+    daysHindi: "सोमवार से शनिवार",
+    hours: "10:00 AM – 6:00 PM",
+    hoursHindi: "सुबह 10:00 बजे से शाम 6:00 बजे तक",
+    sunday: "Closed",
+    sundayHindi: "रविवार: OPD बंद",
+    emergencyAvailability: "Available 24/7 (365 Days)",
+    emergencyAvailabilityHindi: "इमरजेंसी सेवा 24 घंटे सातों दिन (365 दिन) खुली है",
+    summary: "Monday to Saturday: 10:00 AM – 6:00 PM • Sunday: Closed • Emergency: 24/7",
+    status: "verified" as const,
+    source: "Hospital management confirmed official OPD schedule",
+  },
+
   // Location Details (Official hospital address)
   location: {
     town: "Lohardaga",
@@ -296,3 +311,5 @@ export const emergencyPhone = hospitalConfig.contact.emergency.formatted; // "+9
 export const emergencyPhoneHref = hospitalConfig.contact.emergency.href; // "tel:+919308348606"
 export const whatsappNumber = hospitalConfig.contact.whatsapp.value; // "9341900715"
 export const whatsappHref = hospitalConfig.contact.whatsapp.link; // "https://wa.me/919341900715"
+export const opdSchedule = hospitalConfig.opdSchedule;
+

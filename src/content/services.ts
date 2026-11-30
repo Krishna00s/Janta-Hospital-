@@ -58,8 +58,8 @@ export const servicesData: HospitalService[] = [
     iconName: "activity",
     availability: "Available 24/7 • 365 Days",
     image: {
-      src: "/images/gallery-entrance.webp",
-      alt: "24-Hour emergency care and entrance access at Janta Hospital Lohardaga",
+      src: "/images/services/service-emergency.webp",
+      alt: "Representative emergency treatment room and medical resuscitation bay",
       width: 1200,
       height: 800,
     },
@@ -120,11 +120,11 @@ export const servicesData: HospitalService[] = [
     shortDescription:
       "Primary splinting and fracture stabilization, plus on-call specialist consultations for bone injuries, joint pain, and osteoarthritis.",
     fullDescription:
-      "Immediate trauma care for accidental falls and road collisions with protective splinting and plaster stabilization, along with on-call orthopaedic specialist consultations for chronic joint and bone disorders — फ्रैक्चर व मोच में तुरंत प्राथमिक प्लास्टर/स्प्लिंट और जोड़ों के दर्द में विशेषज्ञ सलाह उपलब्ध है।",
+      "Immediate trauma care for accidental falls and road collisions with protective splinting and plaster stabilization, along with on-call orthopaedic specialist consultations (Dr. Ashish Pal, Dr. Mujtaba Ahmad) for chronic joint and bone disorders — फ्रैक्चर व मोच में तुरंत प्राथमिक प्लास्टर/स्प्लिंट और ऑन-कॉल ऑर्थोपेडिक विशेषज्ञों द्वारा सलाह उपलब्ध है।",
     category: "Surgical Services",
-    badge: "On-call Specialist",
+    badge: "2 On-call Specialists",
     iconName: "shield-check",
-    availability: "On-call Specialist • 24/7 Primary Splinting",
+    availability: "On-call Specialists • 24/7 Primary Splinting",
     image: {
       src: "/images/services/service-orthopaedic.webp",
       alt: "Representative orthopaedic bone and joint clinical examination",

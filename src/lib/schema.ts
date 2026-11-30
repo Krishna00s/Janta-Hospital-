@@ -103,6 +103,21 @@ export function generateHospitalJsonLd() {
             description:
               "Daily outpatient consultations with general physicians for seasonal illnesses and routine clinical checkups in Lohardaga.",
             telephone: hospitalConfig.contact.primary.value,
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                ],
+                opens: "10:00",
+                closes: "18:00",
+              },
+            ],
           },
           {
             "@type": "Pharmacy",

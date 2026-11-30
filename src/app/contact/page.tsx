@@ -397,22 +397,30 @@ export default function ContactPage() {
                     </div>
                     <span className="text-xs sm:text-sm font-semibold text-[#A63F45] inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#A63F45]" />
-                      Open 24 Hours • Every Day (24 घंटे खुला)
+                      Open 24 Hours • 365 Days a Year (24 घंटे उपलब्ध)
                     </span>
                   </div>
 
-                  <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">
+                  <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
                     <div>
                       <span className="text-xs sm:text-sm font-semibold uppercase text-[#122421] block">
-                        Daily OPD Consultation
+                        Daily OPD Consultation Hours
                       </span>
                       <span className="text-xs sm:text-sm text-[#2E4540] font-normal">
                         General physician evaluations, follow-ups, and BP/Sugar tests
                       </span>
                     </div>
-                    <span className="text-xs sm:text-sm text-[#122421] font-normal">
-                      Mon – Sat: Contact Reception for Timing
-                    </span>
+                    <div className="flex flex-col sm:items-end gap-1">
+                      <span className="text-base sm:text-lg font-bold text-[#0A5C4F]">
+                        10:00 AM – 6:00 PM
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-[#122421] font-medium">Mon – Sat (सोमवार – शनिवार)</span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#F9EDEE] text-[#A63F45] text-[11px] font-bold border border-[#ECCDD0]">
+                          Sunday: Closed
+                        </span>
+                      </div>
+                    </div>
                   </div>
 
                   <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#FCFDFD]">
@@ -421,12 +429,16 @@ export default function ContactPage() {
                         Doctor Availability &amp; Tokens
                       </span>
                       <span className="text-xs sm:text-sm text-[#2E4540] font-normal">
-                        Daily OPD token issue and specialist visit schedule
+                        Daily OPD token issue and visiting specialist schedule
                       </span>
                     </div>
-                    <span className="text-xs sm:text-sm text-[#0A5C4F] font-semibold">
-                      Call Reception: +91 93419 00715
-                    </span>
+                    <a
+                      href={primaryPhoneHref}
+                      className="text-xs sm:text-sm font-semibold text-[#0A5C4F] hover:underline inline-flex items-center gap-1.5"
+                    >
+                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Reception: {primaryPhone}</span>
+                    </a>
                   </div>
 
                   <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">
