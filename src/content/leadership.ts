@@ -46,8 +46,9 @@ export const hospitalDirector: LeadershipMember = {
   designation: "Hospital Director",
   role: "Hospital Director",
   badge: "Hospital Leadership",
-  portrait: null,
+  portrait: "/images/leadership/jiyaul-ansari.webp",
   portraitAlt: "Jiyaul Ansari - Hospital Director at Janta Hospital Lohardaga",
+  portraitFocalPoint: "50% 20%",
   administrativeSummary:
     "Oversees administrative operations, facility management, and general hospital coordination at Janta Hospital, Lohardaga.",
   hindiSummary:

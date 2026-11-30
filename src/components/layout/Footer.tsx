@@ -10,24 +10,7 @@ import {
 } from "@/content/hospital";
 import { Container } from "@/components/shared/Container";
 import { LocationToFooterWave } from "@/components/ui/SectionWaves";
-
-// Custom Emerald Cross Emblem
-function MedicalCrossIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M8.5 3C8.5 2.17157 9.17157 1.5 10 1.5H14C14.8284 1.5 15.5 2.17157 15.5 3V8.5H21C21.8284 8.5 22.5 9.17157 22.5 10V14C22.5 14.8284 21.8284 15.5 21 15.5H15.5V21C15.5 21.8284 14.8284 22.5 14 22.5H10C9.17157 22.5 8.5 21.8284 8.5 21V15.5H3C2.17157 15.5 1.5 14.8284 1.5 14V10C1.5 9.17157 2.17157 8.5 3 8.5H8.5V3Z"
-        fill="#75BCA5"
-      />
-    </svg>
-  );
-}
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -108,7 +91,7 @@ export function Footer() {
             <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#084F43] border border-[#167868] flex items-center justify-center shrink-0">
-                  <MedicalCrossIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <BrandLogo variant="symbol" width={26} height={26} className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <div>
                   <span className="font-sans font-semibold text-lg sm:text-xl tracking-tight text-white block leading-tight">
