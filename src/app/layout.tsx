@@ -39,17 +39,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     template: "%s | Janta Hospital Lohardaga",
-    default: "Janta Hospital Lohardaga | Hospital in Lohardaga, Jharkhand",
+    default: "Multispeciality Hospital in Lohardaga | Janta Hospital",
   },
   description:
-    "Janta Hospital is a trusted hospital in Lohardaga, Jharkhand providing 24-hour emergency care, general physician OPD consultations, and specialist doctor enquiries near Head Post Office.",
+    "Janta Hospital in Lohardaga provides 24/7 emergency care, ICU facilities, general OPD, inpatient care, surgical services and on-call specialist consultations.",
   alternates: {
     canonical: getCanonicalUrl("/"),
   },
   openGraph: {
-    title: "Janta Hospital Lohardaga | Hospital in Lohardaga, Jharkhand",
+    title: "Multispeciality Hospital in Lohardaga | Janta Hospital",
     description:
-      "Janta Hospital is a trusted hospital in Lohardaga, Jharkhand providing 24-hour emergency care, general physician OPD consultations, and specialist doctor enquiries near Head Post Office.",
+      "Janta Hospital in Lohardaga provides 24/7 emergency care, ICU facilities, general OPD, inpatient care, surgical services and on-call specialist consultations.",
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     alternateLocale: [...siteConfig.alternateLocales],
@@ -67,9 +67,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Janta Hospital Lohardaga | Hospital in Lohardaga, Jharkhand",
+    title: "Multispeciality Hospital in Lohardaga | Janta Hospital",
     description:
-      "Janta Hospital is a trusted hospital in Lohardaga, Jharkhand providing 24-hour emergency care, general physician OPD consultations, and specialist doctor enquiries near Head Post Office.",
+      "Janta Hospital in Lohardaga provides 24/7 emergency care, ICU facilities, general OPD, inpatient care, surgical services and on-call specialist consultations.",
     images: [siteConfig.defaultOgImage.url],
   },
   icons: {

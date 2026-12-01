@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Hero } from "@/components/home/Hero";
 import { EmergencyQuickHelp } from "@/components/home/EmergencyQuickHelp";
 import { MedicalServices } from "@/components/home/MedicalServices";
+import { HospitalFacilities } from "@/components/home/HospitalFacilities";
 import { MeetOurDoctors } from "@/components/home/MeetOurDoctors";
 import { AboutHospital } from "@/components/home/AboutHospital";
 import { HospitalFAQ } from "@/components/home/HospitalFAQ";
@@ -14,17 +15,17 @@ import { getCanonicalUrl, siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Janta Hospital Lohardaga | Hospital in Lohardaga, Jharkhand",
+    absolute: "Multispeciality Hospital in Lohardaga | Janta Hospital",
   },
   description:
-    "Janta Hospital is a trusted hospital in Powergunj, Lohardaga, Jharkhand providing 24-hour emergency care, general physician OPD consultations, and specialist doctor enquiries near Head Post Office.",
+    "Janta Hospital in Lohardaga provides 24/7 emergency care, ICU facilities, general OPD, inpatient care, surgical services and on-call specialist consultations.",
   alternates: {
     canonical: getCanonicalUrl("/"),
   },
   openGraph: {
-    title: "Janta Hospital Lohardaga | Hospital in Lohardaga, Jharkhand",
+    title: "Multispeciality Hospital in Lohardaga | Janta Hospital",
     description:
-      "Janta Hospital is a trusted hospital in Powergunj, Lohardaga, Jharkhand providing 24-hour emergency care, general physician OPD consultations, and specialist doctor enquiries near Head Post Office.",
+      "Janta Hospital in Lohardaga provides 24/7 emergency care, ICU facilities, general OPD, inpatient care, surgical services and on-call specialist consultations.",
     url: getCanonicalUrl("/"),
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -41,9 +42,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Janta Hospital Lohardaga | Hospital in Lohardaga, Jharkhand",
+    title: "Multispeciality Hospital in Lohardaga | Janta Hospital",
     description:
-      "Janta Hospital is a trusted hospital in Powergunj, Lohardaga, Jharkhand providing 24-hour emergency care, general physician OPD consultations, and specialist doctor enquiries near Head Post Office.",
+      "Janta Hospital in Lohardaga provides 24/7 emergency care, ICU facilities, general OPD, inpatient care, surgical services and on-call specialist consultations.",
     images: [siteConfig.defaultOgImage.url],
   },
 };
@@ -75,6 +76,7 @@ export default function Home() {
         {homepageSections.hero && <Hero />}
         {homepageSections.emergencyHelp && <EmergencyQuickHelp />}
         {homepageSections.services && <MedicalServices />}
+        {homepageSections.facilities && <HospitalFacilities />}
         {homepageSections.doctors && <MeetOurDoctors />}
         {homepageSections.aboutHospital && <AboutHospital />}
         {homepageSections.faqs && <HospitalFAQ />}

@@ -26,10 +26,18 @@ checkFile('index.html', [
   ['Sunday Closed', /Sunday: Closed/],
   ['Emergency tel link', /tel:\+919308348606/],
   ['General tel link', /tel:\+919341900715/],
-  ['service-emergency.webp image', /service-emergency\.webp/],
-  ['service-general-medicine.webp image', /service-general-medicine\.webp/],
+  ['gallery-entrance.webp authentic hospital image', /gallery-entrance\.webp/],
   ['service-dressing-care.webp image', /service-dressing-care\.webp/]
 ]);
+
+// Ensure deprecated misleading service images are absent from homepage
+const homeHtml = fs.readFileSync(path.join(process.cwd(), '.next/server/app/index.html'), 'utf8');
+for (const deprecatedImg of ['service-emergency.webp', 'service-general-medicine.webp']) {
+  if (homeHtml.includes(deprecatedImg)) {
+    console.error('FAIL in index.html: deprecated image still present -> ' + deprecatedImg);
+    process.exit(1);
+  }
+}
 
 // 2. Doctors page checks
 checkFile('doctors.html', [

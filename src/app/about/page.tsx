@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   Clock,
@@ -9,6 +8,17 @@ import {
   Building2,
   CheckCircle2,
   ArrowRight,
+  Stethoscope,
+  BedDouble,
+  Activity,
+  Siren,
+  Pill,
+  Bone,
+  HeartHandshake,
+  Brain,
+  Syringe,
+  Compass,
+  Users,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -24,23 +34,34 @@ import {
   primaryPhoneHref,
   emergencyPhone,
   emergencyPhoneHref,
+  whatsappHref,
 } from "@/content/hospital";
+import { allDoctors, departmentGroups } from "@/content/doctors";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
 import { generateBreadcrumbJsonLd, generateAboutPageJsonLd } from "@/lib/schema";
 
+const infraIconMap = {
+  "heart-pulse": HeartPulse,
+  "bed-double": BedDouble,
+  activity: Activity,
+  stethoscope: Stethoscope,
+  siren: Siren,
+  pill: Pill,
+} as const;
+
 export const metadata: Metadata = {
   title: {
-    absolute: "About Janta Hospital | Hospital in Lohardaga, Jharkhand",
+    absolute: "About Janta Hospital | Multispeciality Healthcare in Lohardaga",
   },
   description:
-    "Learn about Janta Hospital in Powergunj, Lohardaga, Jharkhand. Dedicated to compassionate patient healthcare, 24-hour emergency care, experienced physicians, and honest community medicine.",
+    "Learn about Janta Hospital in Powergunj, Lohardaga — a multispeciality hospital providing 24/7 emergency care, ICU facilities, inpatient wards, general physician OPD, surgical services, and an on-site pharmacy.",
   alternates: {
     canonical: getCanonicalUrl("/about"),
   },
   openGraph: {
-    title: "About Janta Hospital | Hospital in Lohardaga, Jharkhand",
+    title: "About Janta Hospital | Multispeciality Healthcare in Lohardaga",
     description:
-      "Learn about Janta Hospital in Powergunj, Lohardaga, Jharkhand. Dedicated to compassionate patient healthcare, 24-hour emergency care, experienced physicians, and honest community medicine.",
+      "Learn about Janta Hospital in Powergunj, Lohardaga — a multispeciality hospital providing 24/7 emergency care, ICU facilities, inpatient wards, general physician OPD, surgical services, and an on-site pharmacy.",
     url: getCanonicalUrl("/about"),
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -57,17 +78,87 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Janta Hospital | Hospital in Lohardaga, Jharkhand",
+    title: "About Janta Hospital | Multispeciality Healthcare in Lohardaga",
     description:
-      "Learn about Janta Hospital in Powergunj, Lohardaga, Jharkhand. Dedicated to compassionate patient healthcare, 24-hour emergency care, experienced physicians, and honest community medicine.",
+      "Learn about Janta Hospital in Powergunj, Lohardaga — a multispeciality hospital providing 24/7 emergency care, ICU facilities, inpatient wards, general physician OPD, surgical services, and an on-site pharmacy.",
     images: [siteConfig.defaultOgImage.url],
   },
 };
 
+const clinicalCapabilities = [
+  {
+    id: "general-medicine",
+    title: "General Medicine",
+    availability: "24/7 Physician Coverage • Daily OPD",
+    description:
+      "Primary consultations for acute fevers, blood pressure, diabetes monitoring, respiratory concerns, and routine medical stabilization.",
+    href: "/services/general-medicine",
+    ctaLabel: "General Medicine & OPD",
+    icon: Stethoscope,
+  },
+  {
+    id: "general-surgery",
+    title: "General & Laparoscopic Surgery",
+    availability: "3 On-call Surgeons",
+    description:
+      "Visiting surgical consultations for hernia, appendicitis, hydrocele, cysts, abscess care, and minimally invasive surgical assessment.",
+    href: "/services/general-surgery",
+    ctaLabel: "General & Laparoscopic Surgery",
+    icon: Activity,
+  },
+  {
+    id: "orthopaedics",
+    title: "Orthopaedics & Bone Care",
+    availability: "2 On-call Specialists",
+    description:
+      "Primary fracture splinting along with on-call specialist evaluations for bone trauma, arthritis, joint stiffness, and spine pain.",
+    href: "/services/orthopaedic-surgery",
+    ctaLabel: "Orthopaedic Surgery Care",
+    icon: Bone,
+  },
+  {
+    id: "obstetrics-gynaecology",
+    title: "Obstetrics & Gynaecology",
+    availability: "On-call Specialist",
+    description:
+      "Clinical outpatient consultations and women's healthcare guidance with on-call specialist Dr. Swati Lal upon advance confirmation.",
+    href: "/doctors/dr-swati-lal",
+    ctaLabel: "Specialist Profile",
+    icon: HeartHandshake,
+  },
+  {
+    id: "neurosurgery",
+    title: "Neurosurgery & Spine Care",
+    availability: "On-call Specialist",
+    description:
+      "Initial head-injury triage alongside on-call specialist consultations for spine disorders, sciatica, and nerve compression.",
+    href: "/services/neurosurgery",
+    ctaLabel: "Neurosurgery & Spine Care",
+    icon: Brain,
+  },
+  {
+    id: "anaesthesia",
+    title: "Anaesthesia",
+    availability: "On-call Specialist",
+    description:
+      "Pre-anaesthetic checkups (PAC), vital monitoring during procedures, and post-procedure comfort support with Dr. Ravi Ranjan.",
+    href: "/doctors/dr-ravi-ranjan",
+    ctaLabel: "Specialist Profile",
+    icon: Syringe,
+  },
+] as const;
+
 export default function AboutPage() {
-  const phoneHref = primaryPhoneHref;
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([{ name: "About", path: "/about" }]);
   const aboutJsonLd = generateAboutPageJsonLd();
+
+  const totalDoctors = allDoctors.length;
+  const totalDepartments = departmentGroups.length;
+  const onCallSpecialistsCount = allDoctors.filter(
+    (doc) => doc.category !== "General Physicians"
+  ).length;
+
+  const { infrastructure, externalDiagnostics, carePathway } = hospitalConfig;
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -86,9 +177,9 @@ export default function AboutPage() {
         <PageHero
           breadcrumbs={[{ label: "About" }]}
           eyebrow="ABOUT JANTA HOSPITAL"
-          title="About"
-          italicWord="Janta Hospital"
-          description="Providing 24-hour emergency medical care, resident physician OPD consultations, and an on-site 24/7 pharmacy in Powergunj, Lohardaga. (Lohardaga के Powergunj में 24 घंटे Emergency सेवा और अनुभवी Doctors की देखरेख।)"
+          title="Multispeciality Care in"
+          italicWord="Lohardaga"
+          description="Multispeciality healthcare in Powergunj, Lohardaga bringing together general physicians, on-call specialists, 24/7 emergency care, surgical services, ICU facilities, and inpatient care."
           action={
             <>
               <a
@@ -99,24 +190,23 @@ export default function AboutPage() {
                 <span>Call Reception ({primaryPhone})</span>
               </a>
               <a
-                href={hospitalConfig.contact.mapsUrl.value}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#122421] font-medium text-xs sm:text-sm hover:bg-gray-50 transition-colors border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5C4F]"
+                href={emergencyPhoneHref}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#A63F45] text-white font-semibold text-xs sm:text-sm hover:bg-[#8E3339] transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63F45]"
               >
-                <MapPin className="w-4 h-4 text-[#0A5C4F]" aria-hidden="true" />
-                <span>Get Directions</span>
+                <Phone className="w-4 h-4 text-white" aria-hidden="true" />
+                <span>Emergency ({emergencyPhone})</span>
               </a>
             </>
           }
         />
 
-        {/* Section A: Narrative & Daytime Campus Photograph */}
+        {/* ============================================================ */}
+        {/* SECTION A: Hospital Introduction                             */}
+        {/* ============================================================ */}
         <section className="relative py-10 sm:py-16 bg-white overflow-hidden">
           <BotanicalOrganicSweep className="opacity-20 sm:opacity-25" />
           <Container className="relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
               {/* Authentic Hospital Exterior Photograph */}
               <ScrollReveal direction="card" delay={0} className="lg:col-span-6 order-2 lg:order-1">
                 <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#B7D8CA] hover:border-[#8DBDAA] shadow-2xs card-hover-lift transition-all bg-[#0D2420]">
@@ -153,204 +243,427 @@ export default function AboutPage() {
                       className="w-full h-auto object-cover"
                     />
                   </picture>
-                  <div className="p-4 sm:p-5 bg-white border-t border-[#D2E6DC]">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#0A5C4F] uppercase tracking-wider mb-1">
-                      <Building2 className="w-4 h-4" aria-hidden="true" />
-                      <span>Healthcare Facility in Powergunj, Lohardaga</span>
+                  <div className="p-4 sm:p-5 bg-white border-t border-[#D2E6DC] flex items-center gap-3.5">
+                    <BrandLogo variant="symbol" width={40} height={40} className="w-10 h-10 shrink-0" />
+                    <div>
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0A5C4F] uppercase tracking-wider mb-0.5">
+                        <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Powergunj, Lohardaga</span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#2E4540] font-normal leading-snug">
+                        Located near Head Post Office, Main Road — Ground Floor Reception, ICU, Inpatient Wards &amp; 24/7 Pharmacy.
+                      </p>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#2E4540] font-normal leading-relaxed">
-                      Located near Head Post Office, Powergunj — Featuring Ground Floor Reception, 24/7 on-site pharmacy, and round-the-clock emergency care.
-                    </p>
                   </div>
                 </div>
               </ScrollReveal>
 
-              {/* Editorial Mission Narrative */}
-              <ScrollReveal direction="card" delay={100} className="lg:col-span-6 space-y-4 sm:space-y-6 order-1 lg:order-2">
+              {/* Editorial Institutional Narrative */}
+              <ScrollReveal direction="card" delay={100} className="lg:col-span-6 space-y-4 sm:space-y-5 order-1 lg:order-2">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-widest text-[#0A5C4F]">
-                    OUR CLINICAL MISSION
+                    OUR INSTITUTIONAL PROFILE
                   </span>
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#122421] tracking-tight mt-1 leading-snug py-0.5">
-                    <span>Trusted Healthcare for Every </span>
+                    <span>Multispeciality Healthcare for </span>
                     <span className="font-serif italic font-normal text-[#0A5C4F]">
-                      Family in Lohardaga.
+                      Lohardaga &amp; Beyond.
                     </span>
                   </h2>
                 </div>
 
                 <p className="text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed">
-                  Located near the Head Post Office in Powergunj, Janta Hospital serves as a dependable healthcare institution for the people of Lohardaga and neighbouring rural communities. Under the administrative direction of{" "}
+                  {hospitalConfig.positioningStatement} Under the administrative direction of{" "}
                   <Link
                     href="/leadership/jiyaul-ansari"
                     className="font-medium text-[#0A5C4F] hover:underline"
                   >
                     Hospital Director Jiyaul Ansari
+                  </Link>{" "}
+                  and clinical guidance of{" "}
+                  <Link
+                    href="/doctors/dr-parwej-alam"
+                    className="font-medium text-[#0A5C4F] hover:underline"
+                  >
+                    Consulting Physician Dr. Parwej Alam
                   </Link>
-                  {" "}and clinical guidance of Consulting Physician Dr. Parwej Alam, the hospital is committed to providing accessible outpatient clinical care, prompt trauma stabilization, and round-the-clock emergency support.
+                  , the hospital serves Lohardaga and neighbouring rural communities with ethical, coordinated patient care.
                 </p>
 
-                <p className="text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed">
-                  Whether arriving for an urgent medical emergency in the middle of the night, seeking daily OPD consultations for fevers and chronic conditions, or filling prescriptions at our on-site pharmacy, every patient is treated with dignity, clinical transparency, and honest care — लोहरदगा में हर मरीज़ को सही सलाह, प्रामाणिक दवा और 24 घंटे आपातकालीन सहायता मिलती है।
-                </p>
-
-                {/* Key Pillars */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  <div className="p-3.5 rounded-xl bg-[#F9EDEE]/60 border border-[#ECCDD0] hover:border-[#DDA5AB] text-[#471E21] flex items-start gap-2.5 shadow-2xs">
-                    <Clock className="w-4 h-4 text-[#A63F45] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <span className="text-xs sm:text-sm font-semibold text-[#A63F45] block">
-                        24/7 Emergency Care
-                      </span>
-                      <span className="text-xs text-[#471E21] font-normal leading-snug block">
-                        Immediate primary stabilization by on-duty resident doctors. (24 घंटे ड्यूटी डॉक्टर की उपस्थिति)
-                      </span>
+                {/* Highlight Checklist */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm text-[#2E4540]">
+                  {[
+                    "24/7 Emergency Care & Triage",
+                    "General Physician OPD Consultations",
+                    "Visiting Specialist Doctors (On-call)",
+                    "Surgical Consultation Services",
+                    "ICU & General Inpatient Facilities",
+                    "On-Site 24/7 Hospital Pharmacy",
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      className="flex items-center gap-2 p-2.5 rounded-xl bg-[#F4FAF7] border border-[#DCECE4]"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#0A5C4F] shrink-0" aria-hidden="true" />
+                      <span className="font-medium text-[#122421]">{item}</span>
                     </div>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl bg-[#F4FAF7] border border-[#B7D8CA] hover:border-[#8DBDAA] flex items-start gap-2.5 shadow-2xs">
-                    <HeartPulse className="w-4 h-4 text-[#0A5C4F] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <span className="text-xs sm:text-sm font-semibold text-[#122421] block">
-                        Compassionate Guidance
-                      </span>
-                      <span className="text-xs text-[#2E4540] font-normal leading-snug block">
-                        Honest diagnosis, genuine medicines, and Ranchi referral support — ईमानदार सलाह व रेफरल मार्गदर्शन
-                      </span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
-
               </ScrollReveal>
-
             </div>
           </Container>
         </section>
 
-        {/* Section B: Spaces Inside the Facility */}
-        <section className="py-10 sm:py-16 bg-[#F8FAF9] border-y border-[#D2E6DC]">
+        {/* ============================================================ */}
+        {/* SECTION B: Hospital at a Glance (Dynamic Verified Metrics)   */}
+        {/* ============================================================ */}
+        <section className="py-8 sm:py-10 bg-[#0A5C4F] text-white border-y border-[#0E6E5F]">
           <Container>
-            <ScrollReveal direction="heading" className="max-w-2xl mb-8 sm:mb-12">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#084F43] border border-[#167868] text-center sm:text-left">
+                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs text-[#A9DCCB] font-semibold uppercase tracking-wider mb-1">
+                  <Users className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Clinical Team</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">
+                  {totalDoctors} Doctors
+                </div>
+                <p className="text-xs text-[#E0F3EC] mt-0.5">
+                  Resident physicians &amp; specialists
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#084F43] border border-[#167868] text-center sm:text-left">
+                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs text-[#A9DCCB] font-semibold uppercase tracking-wider mb-1">
+                  <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Specialties</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">
+                  {totalDepartments} Departments
+                </div>
+                <p className="text-xs text-[#E0F3EC] mt-0.5">
+                  Medicine, surgical &amp; critical care
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#084F43] border border-[#167868] text-center sm:text-left">
+                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs text-[#A9DCCB] font-semibold uppercase tracking-wider mb-1">
+                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Specialist Panel</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">
+                  {onCallSpecialistsCount} On-Call
+                </div>
+                <p className="text-xs text-[#E0F3EC] mt-0.5">
+                  Attending upon clinical confirmation
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#084F43] border border-[#167868] text-center sm:text-left">
+                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs text-[#FFCBD2] font-semibold uppercase tracking-wider mb-1">
+                  <Siren className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Urgent Response</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">
+                  24/7 Emergency
+                </div>
+                <p className="text-xs text-[#E0F3EC] mt-0.5">
+                  Round-the-clock duty doctor triage
+                </p>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* ============================================================ */}
+        {/* SECTION C: Multispeciality Clinical Capabilities             */}
+        {/* ============================================================ */}
+        <section className="py-10 sm:py-16 bg-[#F8FAF9] border-b border-[#E5EFEA]">
+          <Container>
+            <ScrollReveal direction="heading" className="max-w-3xl mb-8 sm:mb-10">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#0A5C4F]">
+                CLINICAL SPECIALTIES
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#122421] tracking-tight mt-1 leading-snug py-0.5">
+                <span>Multispeciality Clinical </span>
+                <span className="font-serif italic font-normal text-[#0A5C4F]">
+                  Capabilities.
+                </span>
+              </h2>
+              <p className="text-xs sm:text-sm text-[#2E4540] mt-2 leading-relaxed font-normal">
+                General physicians provide round-the-clock hospital coverage alongside scheduled OPD hours, while visiting specialists consult on an on-call basis upon clinical confirmation.
+              </p>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
+              {clinicalCapabilities.map((cap, idx) => {
+                const Icon = cap.icon;
+                return (
+                  <ScrollReveal key={cap.id} direction="card" delay={idx * 40}>
+                    <article className="group relative rounded-2xl p-5 bg-white border border-[#B7D8CA] hover:border-[#0A5C4F] shadow-2xs space-y-3 card-hover-lift transition-all">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="w-10 h-10 rounded-xl bg-[#E8F5F1] text-[#0A5C4F] border border-[#B7D8CA] flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#F4FAF7] text-[#2E4540] text-[11px] font-medium border border-[#DCECE4]">
+                          {cap.availability}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-base sm:text-lg font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
+                          <Link
+                            href={cap.href}
+                            className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                          >
+                            {cap.title}
+                          </Link>
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed mt-1.5">
+                          {cap.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-[#EBF2EE] flex items-center justify-between text-xs font-semibold text-[#0A5C4F]">
+                        <span>{cap.ctaLabel}</span>
+                        <ArrowRight
+                          className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </article>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </Container>
+        </section>
+
+        {/* ============================================================ */}
+        {/* SECTION D: Hospital Infrastructure                           */}
+        {/* ============================================================ */}
+        <section id="infrastructure" className="scroll-mt-24 py-10 sm:py-16 bg-white border-b border-[#E5EFEA]">
+          <Container>
+            <ScrollReveal direction="heading" className="max-w-3xl mb-8 sm:mb-10">
               <span className="text-xs font-semibold uppercase tracking-widest text-[#0A5C4F]">
                 HOSPITAL INFRASTRUCTURE
               </span>
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#122421] tracking-tight mt-1 leading-snug py-0.5">
-                <span>Key Facilities &amp; </span>
+                <span>Confirmed Patient Care &amp; </span>
                 <span className="font-serif italic font-normal text-[#0A5C4F]">
-                  Hospital Spaces.
+                  Facility Spaces.
                 </span>
               </h2>
               <p className="text-xs sm:text-sm text-[#2E4540] mt-2 leading-relaxed font-normal">
-                Thoughtfully organized facilities designed for patient comfort, accessibility, and clinical efficiency: मरीज़ों और परिजनों की सुविधा के लिए अस्पताल की व्यवस्था
+                Dedicated clinical spaces supporting critical care, inpatient ward admissions, supervised post-operative recovery, outpatient clinics, emergency stabilization, and 24/7 medicines.
               </p>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              
-              {/* Card 1: Ground-Floor Reception Entry */}
-              <ScrollReveal direction="card" delay={0} className="h-full">
-                <div className="bg-white rounded-2xl border border-[#B7D8CA] hover:border-[#8DBDAA] overflow-hidden shadow-2xs flex flex-col justify-between h-full card-hover-lift transition-all">
-                  <div>
-                    <div className="relative h-48 sm:h-52 w-full bg-[#EDF7F3] border-b border-[#D2E6DC]">
-                      <Image
-                        src="/images/gallery-entrance.webp"
-                        alt="Front veranda, accessible ramp, and reception entryway at Janta Hospital, Lohardaga"
-                        width={800}
-                        height={600}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-semibold text-base sm:text-lg text-[#122421] mb-1">
-                        Reception &amp; Triage Entryway
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal">
-                        Immediate assistance upon entering the ground floor. Patients receive OPD tokens, consultation slips, and direct guidance to on-duty physicians — ग्राउंड फ्लोर रिसेप्शन से ओपीडी पर्ची और टोकन प्राप्त करें।
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-5 pb-5">
-                    <span className="text-xs text-[#0A5C4F] font-semibold flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Accessible Ground Floor Entrance</span>
-                    </span>
-                  </div>
-                </div>
-              </ScrollReveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+              {infrastructure.map((fac, idx) => {
+                const Icon = infraIconMap[fac.iconKey];
+                const isUrgent = fac.id === "icu" || fac.id === "emergency-care";
 
-              {/* Card 2: On-Site Pharmacy */}
-              <ScrollReveal direction="card" delay={80} className="h-full">
-                <div className="bg-white rounded-2xl border border-[#B7D8CA] hover:border-[#8DBDAA] overflow-hidden shadow-2xs flex flex-col justify-between h-full card-hover-lift transition-all">
-                  <div>
-                    <div className="relative h-48 sm:h-52 w-full bg-[#EDF7F3] border-b border-[#D2E6DC]">
-                      <Image
-                        src="/images/gallery-pharmacy.webp"
-                        alt="On-site medicine dispensary counter at Janta Hospital porch"
-                        width={800}
-                        height={600}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-semibold text-base sm:text-lg text-[#122421] mb-1">
-                        24/7 On-Site Pharmacy
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal">
-                        Located conveniently in the front veranda. Stocks genuine prescription drugs, emergency injections, and sterile surgical bandages round the clock — अस्पताल परिसर में 24 घंटे दवा काउंटर उपलब्ध।
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-5 pb-5">
-                    <span className="text-xs text-[#0A5C4F] font-semibold flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Round-the-Clock Medicine Availability</span>
-                    </span>
-                  </div>
-                </div>
-              </ScrollReveal>
+                return (
+                  <ScrollReveal key={fac.id} direction="card" delay={idx * 50}>
+                    <article className="group relative rounded-2xl border border-[#B7D8CA] hover:border-[#0A5C4F] bg-[#FAFCFA] overflow-hidden shadow-2xs card-hover-lift transition-all">
+                      {fac.imageSrc ? (
+                        <div className="relative h-44 w-full bg-[#0D2420] border-b border-[#D2E6DC] overflow-hidden">
+                          <img
+                            src={fac.imageSrc}
+                            alt={fac.imageAlt || fac.name}
+                            width={800}
+                            height={533}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500 ease-out"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+                          <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[#0A5C4F] text-[11px] font-semibold border border-[#B7D8CA]">
+                            Authentic Facility Photo
+                          </span>
+                        </div>
+                      ) : (
+                        <div
+                          className={`h-44 w-full border-b border-[#D2E6DC] p-5 flex flex-col justify-between ${
+                            isUrgent
+                              ? "bg-linear-to-br from-[#FBF3F4] to-[#F4FAF7]"
+                              : "bg-linear-to-br from-[#EDF7F3] to-white"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                                isUrgent
+                                  ? "bg-[#F9EDEE] text-[#A63F45] border-[#ECCDD0]"
+                                  : "bg-white text-[#0A5C4F] border-[#B7D8CA]"
+                              }`}
+                            >
+                              {fac.category}
+                            </span>
+                            <span className="text-[11px] font-medium text-[#475B57]">
+                              On-Site Facility
+                            </span>
+                          </div>
 
-              {/* Card 3: Clinic Floor Access Staircase */}
-              <ScrollReveal direction="card" delay={160} className="h-full">
-                <div className="bg-white rounded-2xl border border-[#B7D8CA] hover:border-[#8DBDAA] overflow-hidden shadow-2xs flex flex-col justify-between h-full card-hover-lift transition-all">
-                  <div>
-                    <div className="relative h-48 sm:h-52 w-full bg-[#EDF7F3] border-b border-[#D2E6DC]">
-                      <Image
-                        src="/images/gallery-staircase.webp"
-                        alt="Clinic floor access corridor and consulting staircase at Janta Hospital"
-                        width={800}
-                        height={600}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-semibold text-base sm:text-lg text-[#122421] mb-1">
-                        Consultation Chambers &amp; Care Ward
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal">
-                        Clean consulting chambers, sterile dressing rooms, and an observation ward for patients requiring day-care IV fluids and stabilization — परामर्श कक्ष, ड्रेसिंग रूम और शांत वातावरण में उपचार।
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-5 pb-5">
-                    <span className="text-xs text-[#0A5C4F] font-semibold flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Clean &amp; Maintained Environment</span>
-                    </span>
-                  </div>
-                </div>
-              </ScrollReveal>
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`w-12 h-12 rounded-2xl flex items-center justify-center border shadow-2xs ${
+                                isUrgent
+                                  ? "bg-white text-[#A63F45] border-[#ECCDD0]"
+                                  : "bg-white text-[#0A5C4F] border-[#B7D8CA]"
+                              }`}
+                            >
+                              <Icon className="w-6 h-6" aria-hidden="true" />
+                            </div>
+                            <span className="text-xs text-[#2E4540] font-medium">
+                              {fac.hindiLabel}
+                            </span>
+                          </div>
+                        </div>
+                      )}
 
+                      <div className="p-5 space-y-2.5 bg-white">
+                        <h3 className="font-semibold text-base sm:text-lg text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
+                          <Link
+                            href={fac.serviceHref}
+                            className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                          >
+                            {fac.name}
+                          </Link>
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed">
+                          {fac.patientDescription}
+                        </p>
+                        {"pendingNote" in fac && fac.pendingNote && (
+                          <p className="text-[11px] text-[#526661] italic">
+                            Note: {fac.pendingNote}
+                          </p>
+                        )}
+                        <div className="pt-2.5 border-t border-[#EBF2EE] flex items-center justify-between text-xs font-semibold text-[#0A5C4F]">
+                          <span className="truncate">{fac.availability}</span>
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </div>
+                      </div>
+                    </article>
+                  </ScrollReveal>
+                );
+              })}
             </div>
           </Container>
         </section>
 
-        {/* Section C: Verified Fact Ledger Table */}
+        {/* ============================================================ */}
+        {/* SECTION E: Patient Care Journey                              */}
+        {/* ============================================================ */}
+        <section className="py-10 sm:py-16 bg-[#F4FAF7] border-b border-[#D2E6DC]">
+          <Container>
+            <ScrollReveal direction="heading" className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#0A5C4F]">
+                CARE PATHWAY OVERVIEW
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#122421] tracking-tight mt-1 leading-snug">
+                <span>How Patients Access </span>
+                <span className="font-serif italic font-normal text-[#0A5C4F]">
+                  Care at Janta Hospital.
+                </span>
+              </h2>
+              <p className="text-xs sm:text-sm text-[#2E4540] mt-2 leading-relaxed">
+                A general overview of how care is coordinated depending on clinical urgency and doctor evaluation — यह उपचार का एक सामान्य मार्गदर्शन क्रम है।
+              </p>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-start">
+              {carePathway.map((item) => (
+                <div
+                  key={item.step}
+                  className="p-4 sm:p-5 rounded-2xl bg-white border border-[#B7D8CA] shadow-2xs space-y-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="w-7 h-7 rounded-full bg-[#0A5C4F] text-white text-xs font-bold flex items-center justify-center">
+                      0{item.step}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#75BCA5] hidden lg:block" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-sm sm:text-base font-semibold text-[#122421]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#2E4540] leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* ============================================================ */}
+        {/* SECTION F: Clinical Support & Accessibility                  */}
+        {/* ============================================================ */}
+        <section className="py-10 sm:py-14 bg-white border-b border-[#E5EFEA]">
+          <Container>
+            <ScrollReveal direction="heading" className="max-w-3xl mb-7">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#0A5C4F]">
+                SUPPORT &amp; DIAGNOSTIC ACCESS
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#122421] tracking-tight mt-1 leading-snug">
+                Clinical Support &amp; Accessibility
+              </h2>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-start">
+              <div className="p-5 rounded-2xl bg-[#FAFCFA] border border-[#C5E1D5] space-y-2">
+                <div className="flex items-center gap-2 text-[#0A5C4F] font-semibold text-sm">
+                  <Pill className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>On-Site Medicine Dispensary</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed">
+                  Open 24/7 on the ground floor front porch for prescription medicines, emergency injections, and sterile dressing materials.
+                </p>
+                <Link href="/services/pharmacy" className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A5C4F] hover:underline">
+                  <span>View Pharmacy Details</span>
+                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#FAFCFA] border border-[#C5E1D5] space-y-2">
+                <div className="flex items-center gap-2 text-[#0A5C4F] font-semibold text-sm">
+                  <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>General OPD &amp; Reception Help</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed">
+                  General OPD operates Monday–Saturday from 10:00 AM to 6:00 PM (closed Sundays). Reception assists with tokens and specialist schedules at{" "}
+                  <a href={primaryPhoneHref} className="font-semibold text-[#0A5C4F] hover:underline">
+                    {primaryPhone}
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#F4FAF7] border border-[#B7D8CA] space-y-2">
+                <div className="flex items-center gap-2 text-[#0A5C4F] font-semibold text-sm">
+                  <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{externalDiagnostics.name}</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed">
+                  {externalDiagnostics.description}{" "}
+                  <span className="font-medium text-[#122421]">
+                    (External facility, not an in-house hospital unit.)
+                  </span>
+                </p>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* ============================================================ */}
+        {/* SECTION G: Leadership & Verified Institutional Information   */}
+        {/* ============================================================ */}
         <section className="py-10 sm:py-16 bg-white">
           <Container>
             <div className="max-w-3xl mx-auto">
               <ScrollReveal direction="heading" className="text-center mb-8">
                 <span className="text-xs font-semibold uppercase tracking-widest text-[#0A5C4F]">
-                  HOSPITAL DETAILS
+                  LEADERSHIP &amp; HOSPITAL DETAILS
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-semibold text-[#122421] tracking-tight mt-1 leading-snug py-0.5">
                   <span>Essential Hospital </span>
@@ -359,7 +672,7 @@ export default function AboutPage() {
                   </span>
                 </h2>
                 <p className="text-xs sm:text-sm text-[#2E4540] font-normal mt-2">
-                  Verified institutional details and key contact numbers for patients and visitors — प्रमाणित जानकारी व संपर्क सूत्र
+                  Verified institutional leadership, clinical oversight, and direct contact details for patients and families — प्रमाणित जानकारी व संपर्क सूत्र
                 </p>
               </ScrollReveal>
 
@@ -409,6 +722,15 @@ export default function AboutPage() {
 
                   <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">
                     <span className="text-xs font-medium uppercase text-[#3B524E] tracking-wider">
+                      Confirmed Facilities
+                    </span>
+                    <span className="text-xs sm:text-sm text-[#122421] font-normal text-left sm:text-right">
+                      24/7 Emergency • Physical ICU • General Inpatient Ward • Post-op Recovery &amp; Observation • 24/7 Pharmacy
+                    </span>
+                  </div>
+
+                  <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#FCFDFD]">
+                    <span className="text-xs font-medium uppercase text-[#3B524E] tracking-wider">
                       Official Address
                     </span>
                     <span className="text-xs sm:text-sm text-[#122421] font-normal text-left sm:text-right">
@@ -447,38 +769,55 @@ export default function AboutPage() {
                   <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#FCFDFD]">
                     <div>
                       <span className="text-xs sm:text-sm font-medium uppercase text-[#3B524E] tracking-wider block">
-                        Main Telephone
+                        Main Telephone &amp; WhatsApp
                       </span>
                       <span className="text-xs text-[#526661] font-normal">
-                        Hospital Enquiries &amp; OPD
+                        Reception, Admissions &amp; OPD
                       </span>
                     </div>
-                    <a
-                      href={primaryPhoneHref}
-                      className="text-sm sm:text-base font-mono font-semibold text-[#0A5C4F] hover:underline inline-flex items-center gap-1.5"
-                    >
-                      <Phone className="w-4 h-4 text-[#0A5C4F]" aria-hidden="true" />
-                      <span>{primaryPhone}</span>
-                    </a>
-                  </div>
-
-                  <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">
-                    <span className="text-xs sm:text-sm font-medium uppercase text-[#3B524E] tracking-wider">
-                      Hospital Pharmacy
-                    </span>
-                    <span className="text-xs sm:text-sm text-[#122421] font-normal">
-                      Ground floor front veranda • Open 24/7 (24 घंटे सातों दिन खुला)
-                    </span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={primaryPhoneHref}
+                        className="text-sm sm:text-base font-mono font-semibold text-[#0A5C4F] hover:underline inline-flex items-center gap-1.5"
+                      >
+                        <Phone className="w-4 h-4 text-[#0A5C4F]" aria-hidden="true" />
+                        <span>{primaryPhone}</span>
+                      </a>
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-[#0A5C4F] underline"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                {/* Link to Services, Doctors, and Leadership */}
-                <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs sm:text-sm font-medium">
+                {/* Internal Navigation Links */}
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-medium">
                   <Link
                     href="/services"
                     className="inline-flex items-center gap-1.5 text-[#0A5C4F] hover:underline"
                   >
                     <span>Explore Hospital Services</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <span className="hidden sm:inline text-gray-300">•</span>
+                  <Link
+                    href="/services/critical-care"
+                    className="inline-flex items-center gap-1.5 text-[#0A5C4F] hover:underline"
+                  >
+                    <span>ICU &amp; Critical Care</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <span className="hidden sm:inline text-gray-300">•</span>
+                  <Link
+                    href="/services/inpatient-care"
+                    className="inline-flex items-center gap-1.5 text-[#0A5C4F] hover:underline"
+                  >
+                    <span>Inpatient &amp; Recovery Care</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                   <span className="hidden sm:inline text-gray-300">•</span>
@@ -499,12 +838,11 @@ export default function AboutPage() {
                   </Link>
                 </div>
               </ScrollReveal>
-
             </div>
           </Container>
         </section>
 
-        {/* Pre-Footer Call to Action */}
+        {/* Section H: Pre-Footer Contact & Patient Assistance CTA */}
         <ContactCTA />
       </main>
 

@@ -96,17 +96,17 @@ function ClinicalDepartmentSection({ group }: { group: DepartmentGroup }) {
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Doctors in Lohardaga | General Physicians & Specialists | Janta Hospital",
+    absolute: "Doctors & On-Call Specialists in Lohardaga | Janta Hospital",
   },
   description:
-    "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, obstetrics & gynaecology, and neurosurgery.",
+    "Consult experienced doctors and on-call specialists in Lohardaga at Janta Hospital. Resident general physicians for daily OPD with visiting specialists in general surgery, orthopaedics, obstetrics & gynaecology, neurosurgery, and anaesthesia.",
   alternates: {
     canonical: getCanonicalUrl("/doctors"),
   },
   openGraph: {
-    title: "Doctors in Lohardaga | General Physicians & Specialists | Janta Hospital",
+    title: "Doctors & On-Call Specialists in Lohardaga | Janta Hospital",
     description:
-      "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, obstetrics & gynaecology, and neurosurgery.",
+      "Consult experienced doctors and on-call specialists in Lohardaga at Janta Hospital. Resident general physicians for daily OPD with visiting specialists in general surgery, orthopaedics, obstetrics & gynaecology, neurosurgery, and anaesthesia.",
     url: getCanonicalUrl("/doctors"),
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -123,9 +123,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Doctors in Lohardaga | General Physicians & Specialists | Janta Hospital",
+    title: "Doctors & On-Call Specialists in Lohardaga | Janta Hospital",
     description:
-      "Consult experienced doctors in Lohardaga at Janta Hospital. Resident general physicians available for daily OPD with on-call specialist doctors in general surgery, orthopaedics, obstetrics & gynaecology, and neurosurgery.",
+      "Consult experienced doctors and on-call specialists in Lohardaga at Janta Hospital. Resident general physicians for daily OPD with visiting specialists in general surgery, orthopaedics, obstetrics & gynaecology, neurosurgery, and anaesthesia.",
     images: [siteConfig.defaultOgImage.url],
   },
 };

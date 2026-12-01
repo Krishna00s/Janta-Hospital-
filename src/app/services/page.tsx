@@ -1,7 +1,15 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, ArrowRight, ShieldCheck, Clock, AlertCircle, CheckCircle2 } from "lucide-react";
+import {
+  Phone,
+  ArrowRight,
+  Clock,
+  AlertCircle,
+  CheckCircle2,
+  HeartPulse,
+  Compass,
+} from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/shared/PageHero";
@@ -11,28 +19,35 @@ import { Container } from "@/components/shared/Container";
 import { BotanicalBranchingTendril } from "@/components/ui/BotanicalDecorations";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import {
-  servicesData,
   emergencyServices,
+  criticalCareServices,
+  inpatientServices,
   surgicalServices,
   generalServices,
 } from "@/content/services";
-import { hospitalConfig, emergencyPhone, emergencyPhoneHref } from "@/content/hospital";
+import {
+  hospitalConfig,
+  primaryPhone,
+  primaryPhoneHref,
+  emergencyPhone,
+  emergencyPhoneHref,
+} from "@/content/hospital";
 import { getCanonicalUrl, siteConfig } from "@/config/site";
 import { generateBreadcrumbJsonLd, generateServicesJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Emergency Care & Hospital Services in Lohardaga | Janta Hospital",
+    absolute: "Medical, Surgical & ICU Services in Lohardaga | Janta Hospital",
   },
   description:
-    "24-hour emergency care in Lohardaga, daily OPD consultations, on-site pharmacy, and on-call specialist surgical consultations (General Surgery, Orthopaedic, Laparoscopic, Neurosurgery) at Janta Hospital.",
+    "Explore medical, surgical, ICU, critical care, inpatient ward, post-operative recovery, general OPD, 24/7 emergency care, and hospital pharmacy services at Janta Hospital, Lohardaga.",
   alternates: {
     canonical: getCanonicalUrl("/services"),
   },
   openGraph: {
-    title: "Emergency Care & Hospital Services in Lohardaga | Janta Hospital",
+    title: "Medical, Surgical & ICU Services in Lohardaga | Janta Hospital",
     description:
-      "24-hour emergency care in Lohardaga, daily OPD consultations, on-site pharmacy, and on-call specialist surgical consultations (General Surgery, Orthopaedic, Laparoscopic, Neurosurgery) at Janta Hospital.",
+      "Explore medical, surgical, ICU, critical care, inpatient ward, post-operative recovery, general OPD, 24/7 emergency care, and hospital pharmacy services at Janta Hospital, Lohardaga.",
     url: getCanonicalUrl("/services"),
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -49,17 +64,25 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Emergency Care & Hospital Services in Lohardaga | Janta Hospital",
+    title: "Medical, Surgical & ICU Services in Lohardaga | Janta Hospital",
     description:
-      "24-hour emergency care in Lohardaga, daily OPD consultations, on-site pharmacy, and on-call specialist surgical consultations (General Surgery, Orthopaedic, Laparoscopic, Neurosurgery) at Janta Hospital.",
+      "Explore medical, surgical, ICU, critical care, inpatient ward, post-operative recovery, general OPD, 24/7 emergency care, and hospital pharmacy services at Janta Hospital, Lohardaga.",
     images: [siteConfig.defaultOgImage.url],
   },
 };
 
 export default function ServicesPage() {
-  const phoneHref = emergencyPhoneHref;
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([{ name: "Services", path: "/services" }]);
   const servicesJsonLd = generateServicesJsonLd();
+  const { externalDiagnostics } = hospitalConfig;
+
+  const criticalCareCard = criticalCareServices[0];
+  const generalMedicineService = generalServices.find((s) => s.id === "general-medicine");
+  const supportServices = generalServices.filter((s) => s.id !== "general-medicine");
+  const medicalAndSurgicalCards = [
+    ...(generalMedicineService ? [generalMedicineService] : []),
+    ...surgicalServices,
+  ];
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -77,10 +100,10 @@ export default function ServicesPage() {
         {/* Page Hero */}
         <PageHero
           breadcrumbs={[{ label: "Services" }]}
-          eyebrow="MEDICAL &amp; SURGICAL SERVICES"
-          title="Medical &amp;"
-          italicWord="Surgical Services"
-          description="Providing 24/7 Emergency Care, visiting specialist surgical consultations (General, Orthopaedic, Laparoscopic, Neurosurgery), daily physician OPD, and an on-site 24-hour pharmacy in Powergunj, Lohardaga. (Powergunj, Lohardaga में 24 घंटे आपातकालीन सेवा, विशेषज्ञ परामर्श और अस्पताल फार्मेसी।)"
+          eyebrow="MEDICAL, SURGICAL &amp; ICU SERVICES"
+          title="Multispeciality Care &"
+          italicWord="Hospital Services"
+          description="Providing 24/7 emergency care, ICU critical care support, inpatient & post-operative recovery wards, daily OPD consultations, on-call surgical specialists, and a 24-hour pharmacy in Powergunj, Lohardaga."
           action={
             <>
               <a
@@ -102,7 +125,7 @@ export default function ServicesPage() {
           }
         />
 
-        {/* Section A: Emergency Care Banner */}
+        {/* Emergency Care Strip */}
         <section className="py-3.5 sm:py-4 bg-[#F9EDEE] text-[#471E21] border-b border-[#ECCDD0]">
           <Container>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
@@ -125,139 +148,205 @@ export default function ServicesPage() {
         </section>
 
         {/* ============================================================ */}
-        {/* SECTION 1: Emergency Care Primary Block (2-Column Desktop) */}
+        {/* SECTION 1: Emergency & Critical Care                         */}
         {/* ============================================================ */}
         <section id="emergency" className="py-10 sm:py-14 lg:py-16 bg-[#FAFCFA] border-b border-[#E5EFEA]">
           <Container>
-            <ScrollReveal direction="card" delay={0}>
-              <div className="group relative rounded-3xl bg-white border-2 border-[#ECCDD0] hover:border-[#DDA5AB] p-6 sm:p-8 lg:p-10 shadow-xs card-hover-lift transition-colors">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                  {/* Left Column (7 cols): Direct Urgency, Clinical Details & Action */}
-                  <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F9EDEE] text-[#A63F45] border border-[#ECCDD0] text-xs font-semibold tracking-wider">
-                        <span className="w-2 h-2 rounded-full bg-[#A63F45] animate-pulse" aria-hidden="true" />
-                        24/7 Emergency Care
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5F1] text-[#0A5C4F] text-xs font-medium border border-[#B7D8CA]">
-                        Verified On Premises
-                      </span>
-                    </div>
+            <ScrollReveal direction="heading" className="max-w-3xl mb-7 sm:mb-9">
+              <span className="px-3 py-1 rounded-full bg-[#F9EDEE] text-[#A63F45] text-xs font-semibold uppercase tracking-wider border border-[#ECCDD0] inline-block mb-2">
+                URGENT &amp; INTENSIVE CARE
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#122421] tracking-tight leading-snug">
+                <span>Emergency &amp; </span>
+                <span className="text-[#A63F45]">Critical Care</span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#2E4540] mt-2 leading-relaxed">
+                Immediate 24-hour emergency triage and stabilization alongside our physical Intensive Care Unit (ICU) supporting close patient monitoring in Lohardaga.
+              </p>
+            </ScrollReveal>
 
-                    <div>
-                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#122421] tracking-tight leading-snug">
+            <div className="space-y-6">
+              {/* 24/7 Emergency Feature Block */}
+              <ScrollReveal direction="card" delay={0}>
+                <div className="group relative rounded-3xl bg-white border-2 border-[#ECCDD0] hover:border-[#DDA5AB] p-6 sm:p-8 lg:p-10 shadow-xs card-hover-lift transition-colors">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F9EDEE] text-[#A63F45] border border-[#ECCDD0] text-xs font-semibold tracking-wider">
+                          <span className="w-2 h-2 rounded-full bg-[#A63F45] animate-pulse" aria-hidden="true" />
+                          24/7 Emergency Care
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5F1] text-[#0A5C4F] text-xs font-medium border border-[#B7D8CA]">
+                          Verified On Premises
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-2xl sm:text-3xl font-semibold text-[#122421] tracking-tight leading-snug">
+                          <Link
+                            href="/emergency"
+                            className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                          >
+                            <span>24/7 Emergency Care &amp; </span>
+                            <span className="text-[#A63F45]">Immediate Stabilization</span>
+                          </Link>
+                        </h3>
+                        <p className="mt-2 text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed">
+                          Prompt clinical triage, medical oxygen support, emergency injections, and primary stabilization for acute fevers, trauma, and sudden health crises around the clock — अचानक तबीयत खराब होने या चोट लगने पर 24 घंटे तुरंत प्राथमिक उपचार उपलब्ध है।
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        {emergencyServices[0].keyFeatures.map((feat, idx) => (
+                          <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#122421]">
+                            <CheckCircle2 className="w-4 h-4 text-[#A63F45] shrink-0 mt-0.5" aria-hidden="true" />
+                            <span className="leading-snug">{feat}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <a
+                          href={emergencyPhoneHref}
+                          className="relative z-20 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#A63F45] text-white font-semibold text-sm hover:bg-[#8E3339] transition-all shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63F45] min-h-[44px]"
+                        >
+                          <Phone className="w-4 h-4 text-white animate-call-ring shrink-0" aria-hidden="true" />
+                          <span>Emergency Call: {emergencyPhone}</span>
+                        </a>
                         <Link
                           href="/emergency"
-                          className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                          className="relative z-20 inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-white text-[#A63F45] border border-[#ECCDD0] hover:bg-[#F9EDEE] text-xs sm:text-sm font-semibold transition-colors"
                         >
-                          <span>24/7 Emergency Care &amp; </span>
-                          <span className="text-[#A63F45]">Immediate Primary Stabilization</span>
+                          <span>View Emergency Details</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#A63F45]" aria-hidden="true" />
                         </Link>
-                      </h2>
-                      <p className="mt-2 text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed">
-                        Prompt clinical triage, medical oxygen therapy, emergency injections, and stabilization for acute fevers, respiratory distress, acute injuries, and sudden health crises. On-duty resident doctors and nursing staff are available round the clock — अचानक तबीयत खराब होने या चोट लगने पर 24 घंटे तुरंत प्राथमिक उपचार उपलब्ध है।
-                      </p>
+                      </div>
                     </div>
 
-                    {/* Assurances List */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                      {emergencyServices[0].keyFeatures.map((feat, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#122421]">
-                          <CheckCircle2 className="w-4 h-4 text-[#A63F45] shrink-0 mt-0.5" aria-hidden="true" />
-                          <span className="leading-snug">{feat}</span>
+                    <div className="lg:col-span-5">
+                      <div className="relative rounded-2xl overflow-hidden border border-[#D5E5DE] shadow-xs group bg-[#F0F6F3]">
+                        <div className="aspect-[4/3] relative w-full overflow-hidden">
+                          <Image
+                            src="/images/gallery-entrance.webp"
+                            alt="24-hour ground-floor emergency ramp and reception entrance at Janta Hospital Lohardaga"
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 420px"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            priority
+                          />
                         </div>
-                      ))}
-                    </div>
-
-                    {/* Actions & Immediate Note */}
-                    <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                      <a
-                        href={emergencyPhoneHref}
-                        className="relative z-20 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#A63F45] text-white font-semibold text-sm hover:bg-[#8E3339] transition-all shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63F45] active:scale-[0.99] min-h-[44px]"
-                      >
-                        <Phone className="w-4 h-4 text-white animate-call-ring shrink-0" aria-hidden="true" />
-                        <span>Emergency Call: {emergencyPhone}</span>
-                      </a>
-                      <Link
-                        href="/emergency"
-                        className="relative z-20 inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-white text-[#A63F45] border border-[#ECCDD0] hover:bg-[#F9EDEE] text-xs sm:text-sm font-semibold transition-colors"
-                      >
-                        <span>View Emergency Details</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#A63F45]" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Right Column (5 cols): Clean Framed Entrance Photo */}
-                  <div className="lg:col-span-5">
-                    <div className="relative rounded-2xl overflow-hidden border border-[#D5E5DE] shadow-xs group bg-[#F0F6F3]">
-                      <div className="aspect-[4/3] relative w-full overflow-hidden">
-                        <Image
-                          src="/images/services/service-emergency.webp"
-                          alt="Representative emergency treatment room and clinical stabilization care"
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 420px"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          priority
-                        />
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
+
+              {/* ICU & Critical Care Horizontal Highlight Card */}
+              {criticalCareCard && (
+                <ScrollReveal direction="card" delay={60}>
+                  <div className="group relative rounded-3xl bg-white border-2 border-[#C5E1D5] hover:border-[#0A5C4F] p-6 sm:p-8 shadow-2xs card-hover-lift transition-all">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                      <div className="flex items-start gap-4 sm:gap-5 flex-1">
+                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#F9EDEE] text-[#A63F45] border border-[#ECCDD0] flex items-center justify-center shrink-0">
+                          <HeartPulse className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
+                        </div>
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5F1] text-[#0A5C4F] text-[11px] font-semibold uppercase tracking-wider border border-[#B7D8CA]">
+                              {criticalCareCard.badge}
+                            </span>
+                            <span className="text-xs text-[#475B57] font-medium">
+                              {criticalCareCard.availability}
+                            </span>
+                          </div>
+                          <h3 className="text-xl sm:text-2xl font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors">
+                            <Link
+                              href="/services/critical-care"
+                              className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                            >
+                              {criticalCareCard.name}
+                            </Link>
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed max-w-2xl">
+                            {criticalCareCard.shortDescription}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <a
+                          href={emergencyPhoneHref}
+                          className="relative z-20 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#A63F45] hover:bg-[#8E3339] text-white text-xs sm:text-sm font-semibold transition-colors min-h-[40px]"
+                        >
+                          <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Check ICU Availability</span>
+                        </a>
+                        <Link
+                          href="/services/critical-care"
+                          className="relative z-20 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-[#0A5C4F] border border-[#B7D8CA] hover:bg-[#EAF6F1] text-xs sm:text-sm font-semibold transition-colors min-h-[40px]"
+                        >
+                          <span>View ICU Details</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              )}
+            </div>
           </Container>
         </section>
 
         {/* ============================================================ */}
-        {/* SECTION 2: Surgery & Operations Showcase */}
+        {/* SECTION 2: Medical & Surgical Specialties                    */}
         {/* ============================================================ */}
-        <section id="surgery" className="relative py-12 sm:py-16 bg-[#FAFCFB] border-b border-[#E5EFEA] overflow-hidden">
-          <BotanicalBranchingTendril className="opacity-25 sm:opacity-30" />
-          
+        <section id="surgery" className="relative py-12 sm:py-16 bg-white border-b border-[#E5EFEA] overflow-hidden">
+          <BotanicalBranchingTendril className="opacity-20 sm:opacity-25" />
+
           <Container className="relative z-10">
             <ScrollReveal direction="heading" className="max-w-3xl mb-8 sm:mb-10">
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="px-3 py-1 rounded-full bg-[#E8F5F1] text-[#0A5C4F] text-xs font-semibold uppercase tracking-wider border border-[#B7D8CA]">
-                  SURGICAL SERVICES
+                  MEDICAL &amp; SURGICAL SPECIALTIES
                 </span>
-                <span className="px-3 py-1 rounded-full bg-white text-[#475B57] text-xs font-medium border border-[#D2E6DC]">
-                  On-call Specialist Network
+                <span className="px-3 py-1 rounded-full bg-[#FAFCFA] text-[#475B57] text-xs font-medium border border-[#D2E6DC]">
+                  Resident Physicians + On-Call Specialists
                 </span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#122421] tracking-tight leading-snug">
-                <span>Specialist Surgical &amp; </span>
+                <span>Medical &amp; Surgical </span>
                 <span className="font-serif italic font-normal text-[#0A5C4F]">
-                  Clinical Consultations.
+                  Specialties.
                 </span>
               </h2>
 
               <p className="text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed mt-2">
-                Visiting specialists provide expert consultations in General Surgery, Orthopaedic Surgery, Laparoscopic Surgery, and Neurosurgery upon case confirmation — अनुभवी ऑन-कॉल सर्जनों द्वारा प्राथमिक परामर्श एवं क्लिनिकल असेसमेंट उपलब्ध है।
+                Daily physician consultations in General Medicine alongside on-call specialist evaluations across General Surgery, Orthopaedic Surgery, Laparoscopic Surgery, and Neurosurgery — सामान्य चिकित्सा परामर्श एवं अनुभवी ऑन-कॉल सर्जनों द्वारा परामर्श।
               </p>
 
-              {/* Management Confirmation Caveat Banner */}
-              <div className="mt-4 p-4 rounded-2xl bg-white border border-[#D2E6DC] text-xs text-[#475B57] leading-relaxed flex items-start gap-2.5 shadow-2xs">
+              <div className="mt-4 p-4 rounded-2xl bg-[#FAFCFA] border border-[#D2E6DC] text-xs text-[#475B57] leading-relaxed flex items-start gap-2.5 shadow-2xs">
                 <AlertCircle className="w-4 h-4 text-[#0A5C4F] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <strong className="text-[#122421] font-semibold block mb-0.5">
-                    Hospital Scheduling &amp; Verification Policy:
+                    On-Call Specialist Consultations &amp; Scheduling Policy:
                   </strong>
-                  Surgical specialties are provided via visiting on-call consultants. Specific procedure scheduling, pre-operative investigations, and theatre arrangements are confirmed following clinical case evaluation by hospital reception and consulting doctors — सर्जरी प्रक्रियाओं व समय की पुष्टि रिसेप्शन एवं डॉक्टर परामर्श के आधार पर की जाती है।
+                  Surgical, orthopaedic, gynaecological, neurosurgical, and anaesthesia specialists attend on an on-call basis upon clinical confirmation. Contact reception (
+                  <a href={primaryPhoneHref} className="font-semibold text-[#0A5C4F] hover:underline">
+                    {primaryPhone}
+                  </a>
+                  ) or{" "}
+                  <Link href="/doctors" className="font-semibold text-[#0A5C4F] hover:underline">
+                    view all 10 clinical doctors
+                  </Link>{" "}
+                  to schedule consultations.
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* 4 Surgical Services Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-              {surgicalServices.map((service, idx) => (
-                <ScrollReveal
-                  key={service.id}
-                  direction="card"
-                  delay={idx * 80}
-                  className="h-full flex flex-col"
-                >
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+              {medicalAndSurgicalCards.map((service, idx) => (
+                <ScrollReveal key={service.id} direction="card" delay={idx * 60}>
                   <ServiceCard service={service} />
                 </ScrollReveal>
               ))}
@@ -266,42 +355,105 @@ export default function ServicesPage() {
         </section>
 
         {/* ============================================================ */}
-        {/* SECTION 3: General Medical Services (Verified Essentials) */}
+        {/* SECTION 3: Inpatient & Recovery Care                         */}
         {/* ============================================================ */}
-        <section id="general-services" className="py-12 sm:py-16 bg-white border-b border-[#E5EFEA]">
+        <section id="inpatient" className="py-12 sm:py-16 bg-[#F6FAF8] border-b border-[#E5EFEA]">
           <Container>
             <ScrollReveal direction="heading" className="max-w-3xl mb-8 sm:mb-10">
               <span className="text-xs font-semibold uppercase tracking-widest text-[#0A5C4F]">
-                PRIMARY HEALTHCARE &amp; AMENITIES
+                WARD &amp; RECOVERY FACILITIES
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#122421] tracking-tight mt-1 leading-snug">
-                <span>Daily OPD, Pharmacy &amp; </span>
+                <span>Inpatient &amp; </span>
                 <span className="font-serif italic font-normal text-[#0A5C4F]">
-                  Clinical Facilities.
+                  Recovery Care.
                 </span>
               </h2>
               <p className="text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed mt-2">
-                Daily physician consultations, an on-site 24/7 medicine counter, sterile wound dressing, and diagnostic referrals under one roof — दैनिक OPD परामर्श, 24 घंटे दवा काउंटर, और सुरक्षित प्राथमिक स्वास्थ्य देखभाल।
+                Confirmed general inpatient ward care and supervised post-operative recovery and observation for admitted patients recovering from acute illness or surgery.
               </p>
             </ScrollReveal>
 
-            {/* General Services Grid: Balanced 2x2 Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-              {generalServices.map((service, idx) => (
-                <ScrollReveal
-                  key={service.id}
-                  direction="card"
-                  delay={idx * 80}
-                  className="h-full flex flex-col"
-                >
-                  <ServiceCard service={service} priority={idx === 0} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
+              {inpatientServices.map((service, idx) => (
+                <ScrollReveal key={service.id} direction="card" delay={idx * 70}>
+                  <ServiceCard service={service} />
                 </ScrollReveal>
               ))}
             </div>
           </Container>
         </section>
 
-        {/* Section C: Patient Access Protocol */}
+        {/* ============================================================ */}
+        {/* SECTION 4: Outpatient & Clinical Support                     */}
+        {/* ============================================================ */}
+        <section id="general-services" className="py-12 sm:py-16 bg-white border-b border-[#E5EFEA]">
+          <Container>
+            <ScrollReveal direction="heading" className="max-w-3xl mb-8 sm:mb-10">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#0A5C4F]">
+                OUTPATIENT &amp; CLINICAL SUPPORT
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#122421] tracking-tight mt-1 leading-snug">
+                <span>Pharmacy, Dressing &amp; </span>
+                <span className="font-serif italic font-normal text-[#0A5C4F]">
+                  Support Services.
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed mt-2">
+                24/7 on-site medicine dispensary, sterile dressing and injection support, Monday–Saturday outpatient clinics, and assistance with nearby external X-ray access.
+              </p>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+              {supportServices.map((service, idx) => (
+                <ScrollReveal key={service.id} direction="card" delay={idx * 60}>
+                  <ServiceCard service={service} priority={idx === 0} />
+                </ScrollReveal>
+              ))}
+
+              {/* External X-ray Access Card (Explicitly External, Not In-House) */}
+              <ScrollReveal direction="card" delay={120}>
+                <article className="rounded-2xl sm:rounded-3xl border border-[#B7D8CA] hover:border-[#8DBDAA] bg-[#F4FAF7] shadow-2xs p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#0A5C4F] text-xs font-semibold uppercase tracking-wider border border-[#B7D8CA]">
+                      <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>External Access</span>
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white text-[#2E4540] border border-[#D2E6DC] text-[11px] font-medium">
+                      ~150m Nearby
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-semibold text-[#122421] leading-snug">
+                      {externalDiagnostics.name}
+                    </h3>
+                    <p className="text-xs font-medium text-[#0A5C4F] mt-0.5">
+                      {externalDiagnostics.hindiLabel}
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed mt-2">
+                      {externalDiagnostics.description}
+                    </p>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-white border border-[#DCECE4] text-xs text-[#475B57] leading-relaxed">
+                    <strong>Note:</strong> This is an external diagnostic facility nearby, not an in-house hospital X-ray unit.
+                  </div>
+
+                  <a
+                    href={primaryPhoneHref}
+                    className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-white text-[#0A5C4F] hover:bg-[#0A5C4F] hover:text-white border border-[#B7D8CA] text-xs sm:text-sm font-semibold transition-colors min-h-[40px]"
+                  >
+                    <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Reception Guidance ({primaryPhone})</span>
+                  </a>
+                </article>
+              </ScrollReveal>
+            </div>
+          </Container>
+        </section>
+
+        {/* Patient Access Protocol */}
         <section className="py-10 sm:py-16 bg-[#F6FAF8]">
           <Container>
             <ScrollReveal direction="heading" className="text-center max-w-2xl mx-auto mb-10">
@@ -315,23 +467,21 @@ export default function ServicesPage() {
                 </span>
               </h2>
               <p className="text-xs sm:text-sm text-[#2E4540] font-normal mt-2">
-                Clear step-by-step guidance for Emergency, OPD consultations, surgical appointments, and the pharmacy — अस्पताल में परामर्श व दवा प्राप्त करने की सरल प्रक्रिया
+                Clear guidance for 24/7 emergency care, ICU/inpatient enquiries, OPD consultations, and the hospital pharmacy.
               </p>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              
-              {/* Step 1: Emergency Access */}
-              <ScrollReveal direction="card" delay={0} className="h-full">
-                <div className="p-6 bg-[#F9EDEE]/50 rounded-2xl border border-[#ECCDD0] shadow-2xs space-y-3 text-[#471E21] h-full">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+              <ScrollReveal direction="card" delay={0}>
+                <div className="p-6 bg-[#F9EDEE]/50 rounded-2xl border border-[#ECCDD0] shadow-2xs space-y-3 text-[#471E21]">
                   <div className="w-10 h-10 rounded-xl bg-[#A63F45] text-white flex items-center justify-center font-semibold text-sm shadow-2xs">
                     01
                   </div>
                   <h3 className="text-base sm:text-lg font-semibold text-[#A63F45]">
-                    24/7 Emergency Care
+                    24/7 Emergency &amp; ICU Triage
                   </h3>
                   <p className="text-xs sm:text-sm text-[#471E21] leading-relaxed font-normal">
-                    In acute illness, sudden injuries, or trauma, come directly to our hospital in Powergunj. Medical duty staff is on-site 24/7 — आपातकाल में बिना किसी देरी के सीधे अस्पताल आएँ।
+                    Bring acute or urgent patients directly to our Ground Floor entrance anytime. Duty doctors evaluate and coordinate stabilization or ICU supervision.
                   </p>
                   <div className="pt-2">
                     <a
@@ -339,24 +489,22 @@ export default function ServicesPage() {
                       className="text-xs sm:text-sm font-medium text-[#A63F45] hover:underline inline-flex items-center gap-1.5"
                     >
                       <Phone className="w-3.5 h-3.5 text-[#A63F45]" aria-hidden="true" />
-                      <span>Notify Duty Staff: {emergencyPhone}</span>
-                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                      <span>Helpline: {emergencyPhone}</span>
                     </a>
                   </div>
                 </div>
               </ScrollReveal>
 
-              {/* Step 2: Outpatient & Surgery Consultation */}
-              <ScrollReveal direction="card" delay={80} className="h-full">
-                <div className="p-6 bg-white rounded-2xl border border-[#D5E5DE] shadow-2xs space-y-3 h-full">
+              <ScrollReveal direction="card" delay={80}>
+                <div className="p-6 bg-white rounded-2xl border border-[#D5E5DE] shadow-2xs space-y-3">
                   <div className="w-10 h-10 rounded-xl bg-[#E8F5F1] text-[#0A5C4F] flex items-center justify-center font-semibold text-sm">
                     02
                   </div>
                   <h3 className="text-base sm:text-lg font-semibold text-[#122421]">
-                    OPD &amp; Surgical Consultations
+                    OPD &amp; Specialist Visits
                   </h3>
                   <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal">
-                    Daily OPD consultations and visiting surgical clinics from Monday to Saturday. Register at the Ground Floor reception desk for your token — ग्राउंड फ्लोर रिसेप्शन से टोकन प्राप्त करें।
+                    General OPD runs Monday to Saturday, 10:00 AM – 6:00 PM (closed Sundays). Register at reception for consultation tokens and on-call specialist coordination.
                   </p>
                   <div className="pt-2">
                     <Link
@@ -370,30 +518,28 @@ export default function ServicesPage() {
                 </div>
               </ScrollReveal>
 
-              {/* Step 3: Pharmacy Collection */}
-              <ScrollReveal direction="card" delay={160} className="h-full">
-                <div className="p-6 bg-white rounded-2xl border border-[#D5E5DE] shadow-2xs space-y-3 h-full">
+              <ScrollReveal direction="card" delay={160}>
+                <div className="p-6 bg-white rounded-2xl border border-[#D5E5DE] shadow-2xs space-y-3">
                   <div className="w-10 h-10 rounded-xl bg-[#E8F5F1] text-[#0A5C4F] flex items-center justify-center font-semibold text-sm">
                     03
                   </div>
                   <h3 className="text-base sm:text-lg font-semibold text-[#122421]">
-                    24/7 Hospital Pharmacy
+                    Ward Admission &amp; Pharmacy
                   </h3>
                   <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed font-normal">
-                    Collect prescribed medications, emergency injectables, and wound dressings directly from our on-site pharmacy counter in the front veranda — अस्पताल परिसर में 24 घंटे दवा काउंटर उपलब्ध।
+                    Contact reception for inpatient ward and post-operative recovery guidance, and fill prescriptions 24/7 at our ground-floor pharmacy counter.
                   </p>
                   <div className="pt-2">
                     <Link
-                      href="/contact"
+                      href="/services/inpatient-care"
                       className="text-xs sm:text-sm font-medium text-[#0A5C4F] hover:underline inline-flex items-center gap-1"
                     >
-                      <span>View Hospital Location</span>
+                      <span>Inpatient &amp; Recovery Info</span>
                       <ArrowRight className="w-3 h-3" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
               </ScrollReveal>
-
             </div>
           </Container>
         </section>

@@ -13,6 +13,8 @@
 
 export type ServiceCategory =
   | "Emergency"
+  | "Critical Care"
+  | "Inpatient Care"
   | "Surgical Services"
   | "Outpatient"
   | "Pharmacy"
@@ -58,8 +60,8 @@ export const servicesData: HospitalService[] = [
     iconName: "activity",
     availability: "Available 24/7 • 365 Days",
     image: {
-      src: "/images/services/service-emergency.webp",
-      alt: "Representative emergency treatment room and medical resuscitation bay",
+      src: "/images/gallery-entrance.webp",
+      alt: "24-hour ground-floor emergency ramp and reception entrance at Janta Hospital Powergunj, Lohardaga",
       width: 1200,
       height: 800,
     },
@@ -247,12 +249,173 @@ export const servicesData: HospitalService[] = [
     verificationSource:
       "24-Hour pharmacy physically verified and confirmed by hospital administration on premises",
   },
+
+  // 7. ICU & Critical Care
+  {
+    id: "critical-care",
+    name: "ICU & Critical Care",
+    hindiName: "आईसीयू एवं क्रिटिकल केयर",
+    shortDescription:
+      "Physical ICU facility supporting supervised critical care, continuous patient monitoring, and coordination with 24/7 emergency triage.",
+    fullDescription:
+      "Janta Hospital maintains an on-site physical Intensive Care Unit (ICU) supporting close monitoring and acute stabilization in coordination with resident duty doctors and on-call specialists.",
+    category: "Critical Care",
+    badge: "Physical ICU Facility",
+    iconName: "heart-pulse",
+    availability: "ICU Supervision • Confirm Availability via Helpline",
+    keyFeatures: [
+      "On-site physical Intensive Care Unit (ICU) facility",
+      "Continuous patient monitoring and close clinical supervision",
+      "Integrated with 24/7 emergency triage and on-call specialists",
+      "Admission subject to clinical assessment and active capacity",
+    ],
+    actionLabel: "Emergency Helpline",
+    actionHref: "tel:+919308348606",
+    isEmergency: false,
+    isSurgical: false,
+    status: "verified",
+    verificationSource:
+      "Physical ICU facility confirmed by hospital representative",
+  },
+
+  // 8. General Inpatient Ward
+  {
+    id: "inpatient-care",
+    name: "General Inpatient Ward",
+    hindiName: "जनरल इनपेशेंट वार्ड",
+    shortDescription:
+      "General patient ward facilities supporting admitted patients requiring ongoing medical treatment, clinical observation, and recovery.",
+    fullDescription:
+      "Our General Inpatient Ward provides supervised care for medical and post-procedural patients requiring hospital admission, scheduled medication, and daily physician review.",
+    category: "Inpatient Care",
+    badge: "Inpatient Admission",
+    iconName: "bed-double",
+    availability: "Admitted Medical & Recovery Care",
+    keyFeatures: [
+      "General patient ward supporting admitted medical treatment",
+      "Scheduled IV medications, vitals tracking, and supervision",
+      "Coordinated care with general physicians and specialists",
+      "Direct support from on-site 24/7 hospital pharmacy",
+    ],
+    actionLabel: "Enquire Admission",
+    actionHref: "tel:+919341900715",
+    isEmergency: false,
+    isSurgical: false,
+    status: "verified",
+    verificationSource:
+      "General inpatient ward confirmed by hospital representative",
+  },
+
+  // 9. Post-operative Recovery & Observation
+  {
+    id: "post-op-recovery",
+    name: "Post-operative Recovery & Observation",
+    hindiName: "ऑपरेशन उपरांत रिकवरी एवं निगरानी",
+    shortDescription:
+      "Hospital ward used for structured monitoring and supervised recovery following surgical procedures or significant clinical interventions.",
+    fullDescription:
+      "Patients recovering after surgical interventions or acute procedures are monitored in a supervised recovery and observation area in coordination with the clinical team.",
+    category: "Inpatient Care",
+    badge: "Post-Op Observation",
+    iconName: "activity",
+    availability: "Supervised Post-Intervention Monitoring",
+    keyFeatures: [
+      "Post-operative recovery and vitals observation support",
+      "Coordination between surgeons, anaesthesia, and duty doctors",
+      "Sterile wound care, dressing follow-up, and pain management",
+      "Formal ward designation pending confirmation by management",
+    ],
+    actionLabel: "Call Reception",
+    actionHref: "tel:+919341900715",
+    isEmergency: false,
+    isSurgical: false,
+    status: "pending_confirmation",
+    verificationSource:
+      "Post-operative recovery ward capability confirmed; formal ward designation pending confirmation",
+  },
+
+  // 10. General Medicine & Daily OPD
+  {
+    id: "general-medicine",
+    name: "General Medicine & Daily OPD",
+    hindiName: "जनरल मेडिसिन एवं ओपीडी परामर्श",
+    shortDescription:
+      "Daily outpatient physician consultations for fever, respiratory illness, blood pressure, diabetes monitoring, and general healthcare.",
+    fullDescription:
+      "Outpatient consultations led by resident general physicians from Monday to Saturday (10:00 AM – 6:00 PM) with Ground Floor reception token coordination.",
+    category: "Outpatient",
+    badge: "Mon–Sat • 10 AM – 6 PM",
+    iconName: "stethoscope",
+    availability: "Monday–Saturday: 10:00 AM – 6:00 PM (Sunday Closed)",
+    image: {
+      src: "/images/gallery-entrance.webp",
+      alt: "Ground-floor reception and clinical consultation corridor at Janta Hospital",
+      width: 1200,
+      height: 800,
+    },
+    keyFeatures: [
+      "Consultations for fever, infections, respiratory & gastric concerns",
+      "Blood pressure, diabetes monitoring, and chronic follow-ups",
+      "Ground Floor registration tokens (Mon–Sat: 10 AM – 6 PM)",
+      "Supported by 24/7 duty physicians and emergency triage",
+    ],
+    actionLabel: "Check OPD Timing",
+    actionHref: "tel:+919341900715",
+    isEmergency: false,
+    isSurgical: false,
+    status: "verified",
+    verificationSource:
+      "General OPD consultation schedule verified by hospital administration",
+  },
+
+  // 11. Dressing & Injection Care
+  {
+    id: "minor-procedures",
+    name: "Dressing & Injection Care",
+    hindiName: "ड्रेसिंग एवं इंजेक्शन कक्ष",
+    shortDescription:
+      "Antiseptic wound dressing, bandage changes, prescribed injections, and routine clinical support at the hospital.",
+    fullDescription:
+      "Clean, supervised wound dressing, suture care, and prescribed injection administration available on premises.",
+    category: "Clinical Support",
+    badge: "Clinical Support",
+    iconName: "shield-check",
+    availability: "Daily Clinical Support",
+    image: {
+      src: "/images/services/service-dressing-care.webp",
+      alt: "Sterile dressing compresses and clinical wound care supplies",
+      width: 1200,
+      height: 800,
+    },
+    keyFeatures: [
+      "Antiseptic wound cleaning and sterile gauze dressing",
+      "Post-procedure dressing changes and bandage supervision",
+      "Administration of doctor-prescribed injections",
+      "Direct coordination with 24/7 pharmacy dressing kits",
+    ],
+    actionLabel: "Call Reception",
+    actionHref: "tel:+919341900715",
+    isEmergency: false,
+    isSurgical: false,
+    status: "verified",
+    verificationSource:
+      "Confirmed outpatient clinical dressing and injection care",
+  },
 ];
 
 export const emergencyServices = servicesData.filter((s) => s.isEmergency);
+export const criticalCareServices = servicesData.filter(
+  (s) => s.category === "Critical Care"
+);
+export const inpatientServices = servicesData.filter(
+  (s) => s.category === "Inpatient Care"
+);
 export const surgicalServices = servicesData.filter((s) => s.isSurgical);
 export const generalServices = servicesData.filter(
-  (s) => !s.isEmergency && !s.isSurgical
+  (s) =>
+    s.category === "Outpatient" ||
+    s.category === "Pharmacy" ||
+    s.category === "Clinical Support"
 );
 
 export const servicesSectionConfig = {

@@ -94,7 +94,7 @@ export const siteConfig = {
   alternateName: "Janta Hospital Lohardaga",
   hindiName: "जनता हॉस्पिटल लोहरदगा",
   description:
-    "Official website for Janta Hospital in Powergunj, Lohardaga, Jharkhand. Providing 24-hour emergency medical care, general physician outpatient consultations (OPD), and 24/7 on-site medicine dispensary counter.",
+    "Janta Hospital in Powergunj, Lohardaga is a multispeciality hospital providing 24/7 emergency care, ICU facilities, inpatient ward care, general physician OPD consultations, surgical services, on-call specialists, and an on-site 24/7 pharmacy.",
   locale: "en_IN",
   alternateLocales: ["hi_IN"],
   defaultOgImage: {

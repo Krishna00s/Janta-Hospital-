@@ -13,6 +13,8 @@ import {
   ArrowRight,
   ShieldCheck,
   Stethoscope,
+  HeartPulse,
+  BedDouble,
 } from "lucide-react";
 import { ServiceDetail } from "@/content/servicePages";
 import { allDoctors } from "@/content/doctors";
@@ -271,22 +273,73 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
             {/* Right Column (5 cols): Photo, Consultation Box, Location */}
             <div className="lg:col-span-5 space-y-6">
               
-              {/* Feature Photograph */}
+              {/* Feature Photograph or Intentional Medical Icon Composition */}
               <ScrollReveal direction="card" delay={0}>
-                <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-[#B7D8CA] shadow-2xs bg-[#0D2420]">
-                  <Image
-                    src={service.image.src}
-                    alt={service.image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute bottom-3 left-3 right-3 text-xs text-white/95 font-medium drop-shadow-xs">
-                    {service.name} • Janta Hospital Lohardaga
-                  </span>
-                </div>
+                {service.visualMode === "icon" ? (
+                  <div
+                    className={`rounded-3xl p-6 sm:p-8 border shadow-2xs space-y-5 ${
+                      service.slug === "critical-care"
+                        ? "bg-linear-to-br from-[#FBF5F6] via-white to-[#F4FAF7] border-[#E4C9CD]"
+                        : "bg-linear-to-br from-[#F4FAF7] via-white to-[#EAF5F1] border-[#B7D8CA]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div
+                        className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xs border ${
+                          service.slug === "critical-care"
+                            ? "bg-[#F9EDEE] text-[#A63F45] border-[#ECCDD0]"
+                            : "bg-[#E8F5F1] text-[#0A5C4F] border-[#B7D8CA]"
+                        }`}
+                      >
+                        {service.slug === "critical-care" ? (
+                          <HeartPulse className="w-7 h-7" aria-hidden="true" />
+                        ) : (
+                          <BedDouble className="w-7 h-7" aria-hidden="true" />
+                        )}
+                      </div>
+                      <span className="px-3 py-1 rounded-full bg-white text-[#0A5C4F] text-xs font-semibold border border-[#B7D8CA]">
+                        Verified On-Site Facility
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h3 className="text-lg font-semibold text-[#122421]">
+                        {service.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#2E4540] leading-relaxed">
+                        {service.slug === "critical-care"
+                          ? "Physical ICU facility supporting supervised patient monitoring and critical care coordination at Powergunj, Lohardaga."
+                          : "General inpatient ward and post-operative recovery and observation area supporting supervised patient care."}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#D2E6DC] grid grid-cols-2 gap-2.5 text-xs">
+                      <div className="p-2.5 rounded-xl bg-white border border-[#DCECE4]">
+                        <strong className="text-[#122421] block font-semibold">Emergency Link</strong>
+                        <span className="text-[#475B57]">24/7 Duty Triage</span>
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-white border border-[#DCECE4]">
+                        <strong className="text-[#122421] block font-semibold">Pharmacy</strong>
+                        <span className="text-[#475B57]">24/7 On-Site Counter</span>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-[#B7D8CA] shadow-2xs bg-[#0D2420]">
+                    <Image
+                      src={service.image.src}
+                      alt={service.image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="object-cover"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                    <span className="absolute bottom-3 left-3 right-3 text-xs text-white/95 font-medium drop-shadow-xs">
+                      {service.name} • Janta Hospital Lohardaga
+                    </span>
+                  </div>
+                )}
               </ScrollReveal>
 
               {/* Consultation / Help Desk Box */}
@@ -343,6 +396,55 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                   </div>
                 </div>
               </ScrollReveal>
+
+              {/* Connected Clinical & Recovery Care Links */}
+              {(service.isSurgical || service.slug === "critical-care" || service.slug === "inpatient-care") && (
+                <ScrollReveal direction="card" delay={110}>
+                  <div className="p-5 rounded-2xl bg-[#F4FAF7] border border-[#B7D8CA] space-y-2.5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0A5C4F] block">
+                      CONNECTED CARE FACILITIES
+                    </span>
+                    <div className="space-y-2">
+                      {service.isSurgical && (
+                        <Link
+                          href="/services/inpatient-care"
+                          className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#D2E6DC] hover:border-[#0A5C4F] transition-colors text-xs sm:text-sm font-semibold text-[#122421]"
+                        >
+                          <span>Post-operative Recovery &amp; Inpatient Ward Care</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#0A5C4F] shrink-0" aria-hidden="true" />
+                        </Link>
+                      )}
+                      {service.slug === "critical-care" && (
+                        <>
+                          <Link
+                            href="/emergency"
+                            className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#ECCDD0] hover:border-[#A63F45] transition-colors text-xs sm:text-sm font-semibold text-[#A63F45]"
+                          >
+                            <span>24/7 Emergency Care &amp; Urgent Stabilization</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#A63F45] shrink-0" aria-hidden="true" />
+                          </Link>
+                          <Link
+                            href="/services/inpatient-care"
+                            className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#D2E6DC] hover:border-[#0A5C4F] transition-colors text-xs sm:text-sm font-semibold text-[#122421]"
+                          >
+                            <span>General Inpatient Ward &amp; Recovery Care</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#0A5C4F] shrink-0" aria-hidden="true" />
+                          </Link>
+                        </>
+                      )}
+                      {service.slug === "inpatient-care" && (
+                        <Link
+                          href="/services/critical-care"
+                          className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#D2E6DC] hover:border-[#0A5C4F] transition-colors text-xs sm:text-sm font-semibold text-[#122421]"
+                        >
+                          <span>ICU &amp; Critical Care Support</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#0A5C4F] shrink-0" aria-hidden="true" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </ScrollReveal>
+              )}
 
               {/* Direct Maps Directions Card */}
               <ScrollReveal direction="card" delay={120}>
@@ -422,7 +524,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {relatedServices.map((rel) => (
               <Link
                 key={rel.slug}

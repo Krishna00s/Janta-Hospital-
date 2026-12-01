@@ -49,7 +49,7 @@ export function MedicalServices() {
             Medical &amp; Surgical Services
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed">
-            Providing 24/7 emergency medical care, visiting specialist surgical consultations, and daily outpatient healthcare in Lohardaga. (24/7 आपातकालीन देखभाल व विशेषज्ञ परामर्श।)
+            Multispeciality healthcare in Lohardaga bringing together 24/7 emergency care, ICU support, inpatient wards, visiting specialist consultations, surgical services, and daily OPD.
           </p>
         </ScrollReveal>
 
@@ -252,8 +252,8 @@ export function MedicalServices() {
               <div className="group relative rounded-3xl overflow-hidden shadow-2xs border border-[#B7D8CA] hover:border-[#8DBDAA] bg-white flex flex-col justify-between w-full card-hover-lift">
                 <div className="relative w-full h-32 sm:h-36 bg-[#EDF7F3] border-b border-[#D2E6DC] overflow-hidden">
                   <Image
-                    src="/images/services/service-general-medicine.webp"
-                    alt="Doctor consultation room and clinical examination setup for outpatient care"
+                    src="/images/gallery-entrance.webp"
+                    alt="Ground-floor reception and clinical consultation corridor at Janta Hospital Lohardaga"
                     fill
                     sizes="(min-width: 1024px) 33vw, 100vw"
                     className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500 ease-out"

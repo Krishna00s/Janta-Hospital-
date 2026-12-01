@@ -12,11 +12,16 @@ import {
   ArrowRight,
   ArrowUpRight,
   AlertCircle,
+  HeartPulse,
+  BedDouble,
 } from "lucide-react";
 import { HospitalService } from "@/content/services";
 
 const dedicatedRouteMap: Record<string, string> = {
   "emergency-care": "/emergency",
+  "critical-care": "/services/critical-care",
+  "inpatient-care": "/services/inpatient-care",
+  "post-op-recovery": "/services/inpatient-care",
   "general-surgery": "/services/general-surgery",
   "orthopaedic-surgery": "/services/orthopaedic-surgery",
   "laparoscopic-surgery": "/services/laparoscopic-surgery",
@@ -49,6 +54,10 @@ export function ServiceCard({ service, priority = false }: ServiceCardProps) {
         return <Pill className={iconClass} aria-hidden="true" />;
       case "compass":
         return <Compass className={iconClass} aria-hidden="true" />;
+      case "heart-pulse":
+        return <HeartPulse className={iconClass} aria-hidden="true" />;
+      case "bed-double":
+        return <BedDouble className={iconClass} aria-hidden="true" />;
       default:
         return <ShieldCheck className={iconClass} aria-hidden="true" />;
     }
@@ -174,7 +183,11 @@ export function ServiceCard({ service, priority = false }: ServiceCardProps) {
           {isPendingConfirmation && (
             <div className="p-2.5 rounded-xl bg-[#F7FAF9] border border-[#D2E6DC] text-[11px] text-[#475B57] leading-relaxed flex items-start gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 text-[#0A5C4F] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>प्रक्रिया की उपलब्धता एवं ओटी समय अस्पताल प्रबंधन की पुष्टि अनुसार।</span>
+              <span>
+                {service.id === "post-op-recovery"
+                  ? "वार्ड का औपचारिक नाम प्रबंधन की पुष्टि के अधीन है।"
+                  : "प्रक्रिया की उपलब्धता एवं ओटी समय अस्पताल प्रबंधन की पुष्टि अनुसार।"}
+              </span>
             </div>
           )}
         </div>

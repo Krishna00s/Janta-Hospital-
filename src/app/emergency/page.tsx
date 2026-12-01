@@ -415,19 +415,34 @@ export default function EmergencyPage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
               <Link
-                href="/services/general-medicine"
+                href="/services/critical-care"
+                className="p-4 rounded-2xl bg-white border-2 border-[#ECCDD0] hover:border-[#A63F45] shadow-2xs hover:shadow-xs transition-all space-y-1"
+              >
+                <span className="text-[11px] font-semibold text-[#A63F45] uppercase tracking-wider block">
+                  ICU Facility
+                </span>
+                <span className="font-semibold text-sm text-[#122421] block">
+                  ICU &amp; Critical Care
+                </span>
+                <span className="text-xs text-[#475B57] block">
+                  Monitoring &amp; Critical Care →
+                </span>
+              </Link>
+
+              <Link
+                href="/services/inpatient-care"
                 className="p-4 rounded-2xl bg-white border border-[#D2E6DC] hover:border-[#8DBDAA] shadow-2xs hover:shadow-xs transition-all space-y-1"
               >
                 <span className="text-[11px] font-semibold text-[#0A5C4F] uppercase tracking-wider block">
-                  Daily OPD
+                  Admission &amp; Ward
                 </span>
                 <span className="font-semibold text-sm text-[#122421] block">
-                  General Medicine
+                  Inpatient &amp; Recovery Care
                 </span>
                 <span className="text-xs text-[#475B57] block">
-                  Fevers &amp; General Medicine →
+                  General Ward &amp; Post-Op Care →
                 </span>
               </Link>
 

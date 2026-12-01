@@ -3,6 +3,8 @@
  *
  * Dedicated data structures for standalone service routes:
  * - /services/general-medicine
+ * - /services/critical-care
+ * - /services/inpatient-care
  * - /services/general-surgery
  * - /services/orthopaedic-surgery
  * - /services/laparoscopic-surgery
@@ -10,10 +12,12 @@
  * - /services/pharmacy
  *
  * Truth-in-Advertising Rules:
- * - Clear distinction between verified on-site capabilities (24/7 duty doctor, OPD, on-site pharmacy,
- *   primary stabilization, oxygen, injections, wound dressing) and on-call specialist consultations.
- * - No fabrication of unavailable tertiary equipment (e.g. MRI, cardiac cath lab, in-house ICU).
- * - Clear guidance on referral support to tertiary hospitals in Ranchi when advanced care is needed.
+ * - Clear distinction between verified on-site capabilities (24/7 duty doctor, OPD, ICU,
+ *   general inpatient ward, post-operative recovery & observation, 24/7 on-site pharmacy,
+ *   primary stabilization) and on-call specialist consultations.
+ * - No fabrication of unavailable diagnostic equipment (e.g. X-ray in-house, MRI, CT, lab)
+ *   or unverified ICU capacities, ventilator numbers, room tariffs, or staffing ratios.
+ * - Clear guidance on nearby external X-ray access (~150m) and referral support to Ranchi.
  */
 
 export interface ServiceStep {
@@ -32,7 +36,13 @@ export interface ServiceDetail {
   slug: string;
   name: string;
   hindiName: string;
-  category: "General Medicine" | "Surgical Services" | "Emergency" | "Pharmacy";
+  category:
+    | "General Medicine"
+    | "Critical Care"
+    | "Inpatient & Recovery Care"
+    | "Surgical Services"
+    | "Emergency"
+    | "Pharmacy";
   badge: string;
   metaTitle: string;
   metaDescription: string;
@@ -41,6 +51,7 @@ export interface ServiceDetail {
   detailedOverview: string;
   availability: string;
   availabilityHindi: string;
+  visualMode?: "photo" | "icon";
   image: {
     src: string;
     alt: string;
@@ -82,8 +93,8 @@ export const serviceDetailsList: ServiceDetail[] = [
     availability: "Monday to Saturday: 10:00 AM – 6:00 PM • Sunday: Closed • 24/7 Emergency Duty Doctor",
     availabilityHindi: "सोमवार से शनिवार: सुबह 10:00 – शाम 6:00 • रविवार: OPD बंद • 24 घंटे इमरजेंसी डॉक्टर",
     image: {
-      src: "/images/services/service-general-medicine.webp",
-      alt: "Representative doctor consultation room and outpatient examination setup",
+      src: "/images/gallery-entrance.webp",
+      alt: "Ground-floor reception and outpatient consultation corridor at Janta Hospital Lohardaga",
       width: 1200,
       height: 800,
     },
@@ -609,6 +620,202 @@ export const serviceDetailsList: ServiceDetail[] = [
     actionLabel: "Contact Pharmacy",
     actionPhone: "+919341900715",
     actionType: "primary",
+  },
+
+  // 7. ICU & Critical Care
+  {
+    slug: "critical-care",
+    name: "ICU & Critical Care",
+    hindiName: "आईसीयू एवं क्रिटिकल केयर सुविधा",
+    category: "Critical Care",
+    badge: "ICU Facility • Critical Care",
+    metaTitle: "ICU & Critical Care in Lohardaga | Janta Hospital",
+    metaDescription:
+      "Learn about ICU facilities and critical care support at Janta Hospital, Lohardaga. Contact our hospital reception or 24/7 emergency line for assistance.",
+    shortDescription:
+      "Physical Intensive Care Unit (ICU) facility in Powergunj, Lohardaga providing critical care supervision, continuous patient monitoring, and coordinated acute stabilization.",
+    introHindi:
+      "जनता हॉस्पिटल, पावरगंज (लोहरदगा) में फिजिकल आईसीयू (ICU) सुविधा उपलब्ध है, जहाँ गंभीर स्थिति वाले मरीज़ों की सतत निगरानी और आवश्यक क्रिटिकल केयर सहायता प्रदान की जाती है।",
+    detailedOverview:
+      "The Intensive Care Unit (ICU) at Janta Hospital provides a dedicated clinical environment for patients who require closer observation and structured medical support than a general ward offers. Care is coordinated between our 24/7 on-duty resident medical team, general physicians, and on-call specialists across Anaesthesia, General Surgery, Orthopaedics, and Neurosurgery as medically appropriate. ICU admission and facility availability are confirmed directly through our Emergency Desk or Reception based on clinical assessment.",
+    availability: "ICU Care & Monitoring • Check Current Availability via Emergency (+91 93083 48606) / Reception",
+    availabilityHindi: "आईसीयू एवं क्रिटिकल केयर • उपलब्धता व जानकारी के लिए इमरजेंसी या रिसेप्शन पर कॉल करें",
+    visualMode: "icon",
+    image: {
+      src: "/images/janta-hospital-exterior.webp",
+      alt: "Janta Hospital multispeciality facility in Powergunj, Lohardaga with 24/7 emergency and ICU support",
+      width: 1536,
+      height: 1024,
+    },
+    scopeOfService: {
+      title: "Confirmed Critical Care Capabilities",
+      items: [
+        "Physical Intensive Care Unit (ICU) facility for acute medical supervision",
+        "Continuous patient monitoring and close observation by nursing and duty medical staff",
+        "Coordination with 24/7 Emergency Care for immediate triage and vital stabilization",
+        "Consultative input from resident physicians and on-call specialists as clinically required",
+        "Seamless step-down transition to our General Inpatient Ward as condition stabilizes",
+        "Round-the-clock access to prescribed medications from our on-site 24/7 pharmacy",
+      ],
+    },
+    whatToExpect: [
+      {
+        step: 1,
+        title: "Emergency or Clinical Triage",
+        hindiTitle: "प्राथमिक मूल्यांकन",
+        description:
+          "Patients arriving in acute distress undergo rapid clinical evaluation by our 24/7 duty doctors at the Ground Floor Emergency Desk.",
+      },
+      {
+        step: 2,
+        title: "Availability & Admission Check",
+        hindiTitle: "उपलब्धता पुष्टि",
+        description:
+          "The attending medical team evaluates clinical need and confirms current ICU bed availability directly with the family.",
+      },
+      {
+        step: 3,
+        title: "Supervised ICU Monitoring",
+        hindiTitle: "सतत निगरानी व देखभाल",
+        description:
+          "Admitted patients receive ongoing vital signs monitoring, medication management, and specialist coordination when required.",
+      },
+      {
+        step: 4,
+        title: "Recovery & Referral Guidance",
+        hindiTitle: "रिकवरी या रेफरल सलाह",
+        description:
+          "Once stabilized, patients transition to the general inpatient ward or receive honest guidance if specialized tertiary transfer to Ranchi is advisable.",
+      },
+    ],
+    doctorIds: ["dr-parwej-alam", "dr-ravi-ranjan", "dr-rahbar-bharti"],
+    faqs: [
+      {
+        question: "Does Janta Hospital in Lohardaga have an ICU facility?",
+        answer:
+          "Yes, Janta Hospital has a dedicated physical ICU facility providing critical care support and continuous patient monitoring. Please call our 24/7 emergency line at +91 9308348606 or reception at +91 9341900715 to check current availability.",
+      },
+      {
+        question: "How does ICU care connect with 24/7 Emergency Care and visiting specialists?",
+        answer:
+          "Patients presenting through our 24/7 emergency unit who need closer clinical monitoring can be evaluated for ICU admission. On-call specialists in Anaesthesia, General Surgery, and Neurosurgery coordinate upon clinical necessity.",
+      },
+      {
+        question: "Is ICU admission guaranteed upon arrival?",
+        answer:
+          "ICU admission depends on active bed availability and the attending doctor's clinical assessment at the time of evaluation. If specialized tertiary care in Ranchi is clinically warranted, the team provides prompt stabilization and referral guidance.",
+      },
+      {
+        question: "How can families enquire before bringing a critically ill patient?",
+        answer:
+          "Families are strongly encouraged to call our 24/7 Emergency Helpline at +91 9308348606 while en route so duty medical staff can assess readiness and guide arrival.",
+      },
+    ],
+    isEmergency: true,
+    isSurgical: false,
+    actionLabel: "Emergency Helpline",
+    actionPhone: "+919308348606",
+    actionType: "emergency",
+    referralNote:
+      "For complex super-speciality critical conditions requiring advanced tertiary intervention, Janta Hospital coordinates initial stabilization and transparent referral support to Ranchi.",
+  },
+
+  // 8. Inpatient Ward & Recovery Care
+  {
+    slug: "inpatient-care",
+    name: "Inpatient Ward & Recovery Care",
+    hindiName: "जनरल इनपेशेंट वार्ड एवं पोस्ट-ऑपरेटिव रिकवरी",
+    category: "Inpatient & Recovery Care",
+    badge: "General Ward • Post-Op Recovery",
+    metaTitle: "Inpatient Ward & Recovery Care in Lohardaga | Janta Hospital",
+    metaDescription:
+      "Explore general inpatient wards and post-operative recovery care at Janta Hospital, Lohardaga. Contact reception for admission and availability enquiries.",
+    shortDescription:
+      "General inpatient ward facilities and supervised post-operative recovery and observation at Janta Hospital, Lohardaga for admitted patients recovering from illness or surgery.",
+    introHindi:
+      "जनता हॉस्पिटल, लोहरदगा में भर्ती मरीज़ों के लिए जनरल इनपेशेंट वार्ड तथा सर्जरी या विशेष चिकित्सा उपचार के बाद निगरानी एवं रिकवरी (Post-operative Recovery & Observation) की सुविधा उपलब्ध है।",
+    detailedOverview:
+      "When outpatient care is not sufficient, Janta Hospital provides general inpatient ward facilities for admitted patients requiring ongoing medical management, IV therapy, and close observation. In addition, the hospital maintains a ward area used for monitoring and supervised post-operative recovery and observation following surgical or clinical interventions (exact formal ward designation pending confirmation by management). Care is overseen by resident physicians in coordination with visiting surgical and orthopaedic specialists.",
+    availability: "General Ward & Supervised Recovery • Call Reception (+91 93419 00715) for Admission Enquiries",
+    availabilityHindi: "जनरल वार्ड एवं रिकवरी देखभाल • भर्ती व उपलब्धता की जानकारी के लिए रिसेप्शन पर कॉल करें",
+    visualMode: "icon",
+    image: {
+      src: "/images/janta-hospital-exterior.webp",
+      alt: "Janta Hospital multispeciality facility in Powergunj, Lohardaga offering inpatient ward and recovery care",
+      width: 1536,
+      height: 1024,
+    },
+    scopeOfService: {
+      title: "Inpatient & Recovery Support",
+      items: [
+        "General inpatient ward care for admitted patients requiring ongoing medical treatment and monitoring",
+        "Post-operative recovery and observation ward support following surgical or clinical interventions",
+        "Regular vitals tracking, prescribed IV medication delivery, and sterile wound care",
+        "Daily clinical rounds and coordination with on-call surgeons and orthopaedic specialists",
+        "Direct support from our ground-floor 24/7 pharmacy for prescribed inpatient medicines",
+        "Guidance via reception for nearby external X-ray diagnostic access (~150 metres from the hospital) when advised",
+      ],
+    },
+    whatToExpect: [
+      {
+        step: 1,
+        title: "Clinical Evaluation",
+        hindiTitle: "चिकित्सकीय जाँच",
+        description:
+          "Our physician or visiting specialist evaluates whether inpatient admission or post-procedure observation is clinically advised.",
+      },
+      {
+        step: 2,
+        title: "Reception & Ward Coordination",
+        hindiTitle: "भर्ती व वार्ड व्यवस्था",
+        description:
+          "Hospital reception assists families with ward availability confirmation and ground-floor admission coordination.",
+      },
+      {
+        step: 3,
+        title: "Supervised Recovery Care",
+        hindiTitle: "नियमित देखभाल एवं निगरानी",
+        description:
+          "Nursing staff and duty medical officers monitor vital signs, medication schedules, and post-operative recovery.",
+      },
+      {
+        step: 4,
+        title: "Discharge Guidance & Follow-Up",
+        hindiTitle: "फॉलो-अप निर्देश",
+        description:
+          "Patients receive clear medication prescriptions (available at our 24/7 pharmacy) and scheduled OPD follow-up advice.",
+      },
+    ],
+    doctorIds: ["dr-parwej-alam", "dr-sushil-singh", "dr-ashish-pal"],
+    faqs: [
+      {
+        question: "What inpatient facilities are available at Janta Hospital, Lohardaga?",
+        answer:
+          "Janta Hospital offers a general inpatient ward for patients requiring admitted medical care and recovery, alongside a ward area used for supervised post-operative recovery and observation following surgical interventions.",
+      },
+      {
+        question: "How can I enquire about inpatient admission or ward availability?",
+        answer:
+          "Please contact the hospital reception desk at +91 9341900715 for general admission and availability enquiries, or visit the Ground Floor desk directly after doctor evaluation. For urgent acute care, call our 24/7 emergency line at +91 9308348606.",
+      },
+      {
+        question: "Are post-operative recovery patients monitored after surgery?",
+        answer:
+          "Yes. Patients undergoing surgical procedures or significant clinical interventions are monitored in a supervised recovery and observation area in coordination with the attending surgical and duty medical team.",
+      },
+      {
+        question: "Are X-rays or diagnostic scans available during inpatient stays?",
+        answer:
+          "Nearby X-ray services are accessible approximately 150 metres from the hospital (an external facility, not an in-house X-ray department). Contact reception for assistance with diagnostic arrangements.",
+      },
+    ],
+    isEmergency: false,
+    isSurgical: false,
+    actionLabel: "Enquire About Admission",
+    actionPhone: "+919341900715",
+    actionType: "primary",
+    referralNote:
+      "Ward admission depends on clinical assessment by the attending doctor and current bed availability. For critical conditions requiring ICU care, patients may be evaluated for our ICU facility.",
   },
 ];
 

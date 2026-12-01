@@ -50,7 +50,7 @@ export function AboutHospital() {
                 </span>
               </h3>
               <p className="mt-3 text-xs sm:text-sm lg:text-base text-[#2E4540] font-normal leading-relaxed">
-                Located near the Head Post Office in Powergunj, Lohardaga, Janta Hospital serves as a dependable medical institution for our local community. Every patient receives honest medical advice, 24-hour emergency care, and prescribed pharmaceuticals under one roof — यहाँ हर मरीज़ को 24 घंटे आपातकालीन सेवा और आवश्यक दवाएँ एक ही स्थान पर उपलब्ध कराई जाती हैं।
+                Located near the Head Post Office in Powergunj, Lohardaga, Janta Hospital provides multispeciality healthcare bringing together general physicians, on-call specialists, emergency care, surgical services, ICU facilities, inpatient care, and an on-site pharmacy under one roof — यहाँ हर मरीज़ को 24 घंटे आपातकालीन सेवा और आवश्यक दवाएँ एक ही स्थान पर उपलब्ध कराई जाती हैं।
               </p>
             </div>
 

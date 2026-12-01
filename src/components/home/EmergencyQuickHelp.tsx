@@ -101,8 +101,8 @@ export function EmergencyQuickHelp() {
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-md aspect-[16/11] rounded-2xl overflow-hidden border border-[#D2E6DC] shadow-xs bg-[#EDF7F3]">
                 <Image
-                  src="/images/services/service-emergency.webp"
-                  alt="Representative emergency treatment area and vital stabilization care"
+                  src="/images/gallery-entrance.webp"
+                  alt="24-hour ground-floor emergency ramp and reception entrance at Janta Hospital, Powergunj, Lohardaga"
                   fill
                   sizes="(min-width: 1024px) 38vw, (min-width: 640px) 448px, calc(100vw - 32px)"
                   className="object-cover"

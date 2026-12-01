@@ -22,9 +22,13 @@ export const hospitalConfig = {
   eyebrow: "JANTA HOSPITAL · LOHARDAGA",
   draftHeadline: "आपकी सेहत, हमारी ज़िम्मेदारी।",
 
+  // Institutional Positioning Statement
+  positioningStatement:
+    "Multispeciality healthcare in Lohardaga, bringing together general physicians, on-call specialists, emergency care, surgical services, ICU facilities and inpatient care.",
+
   // Factual Short Intro in accessible Hindi/English
   shortIntro:
-    "Lohardaga के Powergunj में 24 घंटे Emergency सेवा, अनुभवी Doctors और सभी ज़रूरी दवाएँ एक ही जगह।",
+    "Lohardaga के Powergunj में 24/7 Emergency, ICU देखभाल, OPD परामर्श, General Ward, विशेषज्ञ डॉक्टर्स और Pharmacy एक ही जगह।",
 
   // Contact Information
   // Primary Hospital Line (+91 93419 00715): General Enquiries, Reception, OPD, Doctor Availability, WhatsApp
@@ -300,6 +304,180 @@ export const hospitalConfig = {
       highlight: "Main Road",
     },
   ],
+
+  // Confirmed Hospital Infrastructure & Clinical Facilities (Single Source of Truth)
+  infrastructure: [
+    {
+      id: "icu",
+      name: "Intensive Care Unit (ICU)",
+      hindiLabel: "आईसीयू एवं क्रिटिकल केयर",
+      category: "Emergency & Critical Care" as const,
+      patientDescription:
+        "Dedicated physical ICU facility supporting critical care supervision, continuous patient monitoring, and acute medical stabilization.",
+      verificationStatus: "verified" as const,
+      availability: "Critical care supervision & monitoring • Inquire via Emergency / Reception",
+      locationClassification: "on-site" as const,
+      serviceHref: "/services/critical-care",
+      associatedSpecialties: ["General Medicine", "Emergency Care", "Anaesthesia", "Neurosurgery"],
+      imageSrc: null as string | null,
+      imageAlt: null as string | null,
+      iconKey: "heart-pulse" as const,
+    },
+    {
+      id: "general-ward",
+      name: "General Inpatient Ward",
+      hindiLabel: "सामान्य भर्ती वार्ड",
+      category: "Inpatient & Recovery" as const,
+      patientDescription:
+        "General inpatient ward supporting admitted patients who require ongoing medical treatment, clinical observation, and supervised recovery.",
+      verificationStatus: "verified" as const,
+      availability: "Inpatient admission & medical care • Confirm via Reception",
+      locationClassification: "on-site" as const,
+      serviceHref: "/services/inpatient-care",
+      associatedSpecialties: ["General Medicine", "General Surgery", "Orthopaedics"],
+      imageSrc: null as string | null,
+      imageAlt: null as string | null,
+      iconKey: "bed-double" as const,
+    },
+    {
+      id: "post-op-recovery",
+      name: "Post-operative Recovery & Observation",
+      hindiLabel: "ऑपरेशन उपरांत रिकवरी एवं निगरानी",
+      category: "Inpatient & Recovery" as const,
+      patientDescription:
+        "Ward area designated for patient monitoring and supervised recovery following surgical procedures or significant clinical interventions.",
+      verificationStatus: "pending_designation" as const,
+      pendingNote: "Exact formal ward designation is pending confirmation by management.",
+      availability: "Supervised post-intervention monitoring",
+      locationClassification: "on-site" as const,
+      serviceHref: "/services/inpatient-care",
+      associatedSpecialties: ["General Surgery", "Orthopaedics", "Anaesthesia"],
+      imageSrc: null as string | null,
+      imageAlt: null as string | null,
+      iconKey: "activity" as const,
+    },
+    {
+      id: "general-opd",
+      name: "General Outpatient Department (OPD)",
+      hindiLabel: "ओपीडी परामर्श सुविधा",
+      category: "Outpatient & Clinical Support" as const,
+      patientDescription:
+        "Scheduled outpatient consultation rooms with resident physicians and coordinated on-call specialist clinics on Ground Floor access.",
+      verificationStatus: "verified" as const,
+      availability: "Monday–Saturday: 10:00 AM – 6:00 PM • Sunday: Closed",
+      locationClassification: "on-site" as const,
+      serviceHref: "/services/general-medicine",
+      associatedSpecialties: ["General Physicians", "Visiting Specialists"],
+      imageSrc: "/images/gallery-entrance.webp",
+      imageAlt: "Ground-floor reception entryway leading to outpatient consultation rooms at Janta Hospital",
+      iconKey: "stethoscope" as const,
+    },
+    {
+      id: "emergency-care",
+      name: "24/7 Emergency Care",
+      hindiLabel: "24 घंटे आपातकालीन सेवा",
+      category: "Emergency & Critical Care" as const,
+      patientDescription:
+        "Round-the-clock emergency reception, trauma triage, primary vital stabilization, and duty doctor response 365 days a year.",
+      verificationStatus: "verified" as const,
+      availability: "Available 24/7 (365 Days)",
+      locationClassification: "on-site" as const,
+      serviceHref: "/emergency",
+      associatedSpecialties: ["Emergency Care", "General Physicians", "Neurosurgery"],
+      imageSrc: "/images/gallery-entrance.webp",
+      imageAlt: "24-hour ground-floor emergency ramp and reception entrance at Janta Hospital Lohardaga",
+      iconKey: "siren" as const,
+    },
+    {
+      id: "hospital-pharmacy",
+      name: "Hospital Pharmacy (24/7)",
+      hindiLabel: "24 घंटे अस्पताल फार्मेसी",
+      category: "Outpatient & Clinical Support" as const,
+      patientDescription:
+        "On-site front porch medicine dispensary operating round the clock for prescribed medications, emergency injectables, and dressing supplies.",
+      verificationStatus: "verified" as const,
+      availability: "Open 24 Hours • 7 Days a Week",
+      locationClassification: "on-site" as const,
+      serviceHref: "/services/pharmacy",
+      associatedSpecialties: ["General Medicine", "Emergency Care", "Surgical Services"],
+      imageSrc: "/images/gallery-pharmacy.webp",
+      imageAlt: "24/7 on-site medicine dispensary counter at Janta Hospital front porch",
+      iconKey: "pill" as const,
+    },
+  ],
+
+  // External Diagnostic Access (Strictly External — Not an On-Site Hospital Facility)
+  externalDiagnostics: {
+    id: "nearby-xray",
+    name: "Nearby External X-ray Access",
+    hindiLabel: "निकटवर्ती एक्स-रे सुविधा (~150 मीटर)",
+    locationClassification: "external" as const,
+    distanceNote: "Approximately 150 metres from Janta Hospital",
+    description:
+      "Nearby X-ray services are accessible approximately 150 metres from the hospital. Contact reception for assistance with diagnostic arrangements.",
+    patientGuidance:
+      "एक्स-रे जाँच की सुविधा अस्पताल से लगभग 150 मीटर की दूरी पर निकटवर्ती बाहरी केंद्र पर उपलब्ध है। जाँच संबंधी मार्गदर्शन के लिए रिसेप्शन पर संपर्क करें।",
+    verificationStatus: "verified_external_access" as const,
+    isHospitalOwned: false,
+  },
+
+  // Patient Care Pathway (General Care Sequence — Not a Guaranteed Treatment Sequence)
+  carePathway: [
+    {
+      step: 1,
+      title: "Reception & Assessment",
+      description: "Ground-floor registration, OPD token issuance, or urgent emergency triage.",
+    },
+    {
+      step: 2,
+      title: "Doctor Consultation",
+      description: "Clinical evaluation by resident general physicians or on-duty medical officers.",
+    },
+    {
+      step: 3,
+      title: "Specialist Coordination",
+      description: "Scheduled on-call specialist input arranged by reception when clinically required.",
+    },
+    {
+      step: 4,
+      title: "Treatment or Admission",
+      description: "Outpatient medication, procedural care, general ward, or ICU care as appropriate.",
+    },
+    {
+      step: 5,
+      title: "Monitoring & Recovery",
+      description: "Ongoing supervision, post-operative observation, and follow-up guidance.",
+    },
+  ],
+};
+
+/**
+ * Pending Hospital Verification Ledger (For Internal Management Review Only)
+ * Strictly kept separate from publicly published verified facts until ratified
+ * by hospital administration.
+ */
+export const pendingInstitutionalRecords = {
+  establishmentYearFromSignage: {
+    value: "2019",
+    status: "pending_verification" as const,
+    source: "Older hospital entrance signage & crest",
+    notes: "Store as pending verification until formally verified for public institutional ledger display.",
+  },
+  registrationNumberFromSignage: {
+    value: "2035600207",
+    status: "pending_verification" as const,
+    source: "Older hospital signage board",
+    notes: "Awaiting formal administrative verification prior to public display.",
+  },
+  postOperativeWardDesignation: {
+    value: "Post-operative Recovery & Observation",
+    status: "pending_verification" as const,
+    notes: "Ward function confirmed; exact formal ward name/category pending confirmation.",
+  },
+  contentReviewMeta: {
+    lastContentAudit: "2026-12-01",
+    reviewOwner: "Hospital Administration",
+  },
 };
 
 // ============================================================================

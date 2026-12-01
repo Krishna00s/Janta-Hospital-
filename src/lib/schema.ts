@@ -82,26 +82,71 @@ export function generateHospitalJsonLd() {
           longitude: siteConfig.geo.longitude,
         },
         medicalSpecialty: [
-          "EmergencyMedicine",
-          "GeneralPractice",
-          "Surgery",
-          "Orthopedics",
-          "Neurosurgery",
-          "Anesthesia",
+          "https://schema.org/Emergency",
+          "https://schema.org/PrimaryCare",
+          "https://schema.org/Surgical",
+          "https://schema.org/Musculoskeletal",
+          "https://schema.org/Obstetric",
+          "https://schema.org/Gynecologic",
+          "https://schema.org/Neurologic",
+          "https://schema.org/Anesthesia",
         ],
         department: [
           {
             "@type": "MedicalOrganization",
             name: "24-Hour Emergency Care",
+            url: `${siteUrl}/emergency`,
             description:
-              "Round-the-clock emergency medical assistance, first-aid support, and duty doctor coverage in Lohardaga.",
+              "Round-the-clock emergency medical assistance, trauma stabilization, and duty doctor coverage in Lohardaga.",
             telephone: hospitalConfig.contact.emergency.value,
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday",
+                ],
+                opens: "00:00",
+                closes: "23:59",
+              },
+            ],
+            parentOrganization: {
+              "@id": `${siteUrl}/#hospital`,
+            },
+          },
+          {
+            "@type": "MedicalOrganization",
+            name: "Intensive Care Unit (ICU)",
+            url: `${siteUrl}/services/critical-care`,
+            description:
+              "Physical ICU facility supporting critical care supervision and continuous patient monitoring in Lohardaga.",
+            telephone: hospitalConfig.contact.emergency.value,
+            parentOrganization: {
+              "@id": `${siteUrl}/#hospital`,
+            },
+          },
+          {
+            "@type": "MedicalOrganization",
+            name: "Inpatient Ward & Recovery Care",
+            url: `${siteUrl}/services/inpatient-care`,
+            description:
+              "General inpatient ward and supervised post-operative recovery and observation facilities for admitted patients.",
+            telephone: hospitalConfig.contact.primary.value,
+            parentOrganization: {
+              "@id": `${siteUrl}/#hospital`,
+            },
           },
           {
             "@type": "MedicalOrganization",
             name: "General Outpatient Department (OPD)",
+            url: `${siteUrl}/services/general-medicine`,
             description:
-              "Daily outpatient consultations with general physicians for seasonal illnesses and routine clinical checkups in Lohardaga.",
+              "Scheduled Monday to Saturday outpatient consultations with general physicians for seasonal illnesses and routine clinical care.",
             telephone: hospitalConfig.contact.primary.value,
             openingHoursSpecification: [
               {
@@ -118,6 +163,9 @@ export function generateHospitalJsonLd() {
                 closes: "18:00",
               },
             ],
+            parentOrganization: {
+              "@id": `${siteUrl}/#hospital`,
+            },
           },
           {
             "@type": "Pharmacy",
@@ -125,7 +173,7 @@ export function generateHospitalJsonLd() {
             name: "Janta Hospital Medicine Dispensary",
             description:
               "On-site 24/7 medicine dispensary counter located on the ground floor front porch, providing essential prescribed medicines and dressing supplies for outpatients and emergency arrivals. Enquiries handled by hospital reception at +91 9341900715.",
-            url: `${siteUrl}/#location`,
+            url: `${siteUrl}/services/pharmacy`,
             image: `${siteUrl}/images/gallery-pharmacy.webp`,
             telephone: hospitalConfig.contact.primary.value,
             address: {
@@ -248,9 +296,9 @@ export function generateServicesJsonLd() {
     "@type": "MedicalWebPage",
     "@id": `${siteUrl}/services#webpage`,
     url: `${siteUrl}/services`,
-    name: "Hospital Services in Lohardaga | Janta Hospital",
+    name: "Medical, Surgical & ICU Services in Lohardaga | Janta Hospital",
     description:
-      "Explore emergency care, OPD consultations, surgical service enquiries, pharmacy and other healthcare services at Janta Hospital, Lohardaga.",
+      "Explore emergency care, ICU and critical care, inpatient ward and post-operative recovery, OPD consultations, surgical services, and 24/7 pharmacy at Janta Hospital, Lohardaga.",
     about: servicesData.map((svc) => ({
       "@type": "Service",
       name: svc.name,
@@ -277,9 +325,9 @@ export function generateAboutPageJsonLd() {
     "@type": "AboutPage",
     "@id": `${siteUrl}/about#webpage`,
     url: `${siteUrl}/about`,
-    name: "About Janta Hospital | Lohardaga, Jharkhand",
+    name: "About Janta Hospital | Multispeciality Healthcare in Lohardaga",
     description:
-      "Learn about Janta Hospital, its medical team, healthcare services and patient-focused approach in Lohardaga, Jharkhand.",
+      "Learn about Janta Hospital, its multispeciality medical team, ICU and inpatient ward facilities, emergency care, and healthcare services in Lohardaga, Jharkhand.",
     mainEntity: {
       "@id": `${siteUrl}/#hospital`,
     },

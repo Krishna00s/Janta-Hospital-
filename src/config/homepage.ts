@@ -16,6 +16,7 @@ export const homepageSections = {
   hero: true,
   emergencyHelp: true,
   services: true,
+  facilities: true,
   doctors: true,
   aboutHospital: true,
   faqs: true,
