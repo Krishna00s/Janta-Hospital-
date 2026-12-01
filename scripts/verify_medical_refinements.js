@@ -34,10 +34,50 @@ checkFile('index.html', [
 // 2. Doctors page checks
 checkFile('doctors.html', [
   ['OPD 10:00 AM - 6:00 PM', /10:00 AM – 6:00 PM/],
-  ['Sunday Closed', /Sunday: Closed/],
+  ['Sunday General OPD Closed', /Sunday: General OPD Closed/],
+  ['Emergency care 24/7', /Emergency Care: Available 24\/7/i],
   ['Emergency link', /tel:\+919308348606/],
   ['Reception link', /tel:\+919341900715/]
 ]);
+
+// Verify imagery audit & clinical hierarchy inside <main> on doctors.html
+const doctorsHtml = fs.readFileSync(path.join(process.cwd(), '.next/server/app/doctors.html'), 'utf8');
+const doctorsMainMatch = doctorsHtml.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+const doctorsMain = doctorsMainMatch ? doctorsMainMatch[1] : doctorsHtml;
+const bannedDoctorsImages = [
+  'gallery-signboard.webp',
+  'service-general-surgery.webp',
+  'service-orthopaedic.webp',
+  'service-neurosurgery.webp',
+  'service-anaesthesia.webp',
+];
+for (const img of bannedDoctorsImages) {
+  if (doctorsMain.includes(img)) {
+    console.error('FAIL in doctors.html <main>: banned decorative image still present -> ' + img);
+    process.exit(1);
+  }
+}
+
+const hierarchyMarkers = [
+  'Executive &amp; Administrative Direction',
+  'General Physicians &amp; Primary Care',
+  'General Surgery',
+  'Orthopaedics &amp; Bone Care',
+  'Obstetrics &amp; Gynaecology',
+  'Neurosurgery &amp; Spine Care',
+  'Anaesthesia',
+  'OPD Consultation Schedule',
+];
+let lastIdx = -1;
+for (const marker of hierarchyMarkers) {
+  const idx = doctorsHtml.indexOf(marker, Math.max(0, lastIdx));
+  if (idx === -1 || idx < lastIdx) {
+    console.error('FAIL in doctors.html: hierarchy marker out of order or missing -> ' + marker);
+    process.exit(1);
+  }
+  lastIdx = idx;
+}
+console.log('PASS: doctors.html imagery audit & hierarchy verified');
 
 // 3. Contact page checks
 checkFile('contact.html', [

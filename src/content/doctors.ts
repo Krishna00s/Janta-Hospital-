@@ -573,7 +573,7 @@ export const departmentGroups: DepartmentGroup[] = [
   {
     id: "general-surgery",
     category: "General Surgery",
-    titleHindi: "General Surgery (On-call Specialists)",
+    titleHindi: "General Surgery",
     badge: "3 Surgeons • On-call",
     description:
       "Consultant surgical assessments, minor procedures, wound care, hernia, and appendicitis consultation with on-call surgeons — सामान्य सर्जरी व ऑन-कॉल सर्जन परामर्श",
@@ -584,7 +584,7 @@ export const departmentGroups: DepartmentGroup[] = [
   {
     id: "orthopaedics",
     category: "Orthopaedics",
-    titleHindi: "Orthopaedics & Bone Care (On-call)",
+    titleHindi: "Orthopaedics & Bone Care",
     badge: "2 Specialists • On-call",
     description:
       "Specialist clinical evaluations for fractures, joint pain, arthritis, and musculoskeletal trauma with on-call orthopaedic specialists — ऑर्थोपेडिक व हड्डी रोग विशेषज्ञ परामर्श",
@@ -595,7 +595,7 @@ export const departmentGroups: DepartmentGroup[] = [
   {
     id: "obstetrics-gynaecology",
     category: "Obstetrics & Gynaecology",
-    titleHindi: "Obstetrics & Gynaecology (On-call)",
+    titleHindi: "Obstetrics & Gynaecology",
     badge: "On-call Specialist",
     description:
       "Specialist clinical consultations and women's healthcare guidance with on-call gynaecologist — स्त्री एवं प्रसूति रोग विशेषज्ञ परामर्श",
@@ -606,7 +606,7 @@ export const departmentGroups: DepartmentGroup[] = [
   {
     id: "neurosurgery",
     category: "Neurosurgery",
-    titleHindi: "Neurosurgery & Spine (On-call)",
+    titleHindi: "Neurosurgery & Spine Care",
     badge: "On-call Specialist",
     description:
       "Specialist neurological assessments for closed head injuries, spinal pain, and nerve compression following initial emergency stabilization — सिर की चोट व न्यूरोलॉजिकल परामर्श",
@@ -617,7 +617,7 @@ export const departmentGroups: DepartmentGroup[] = [
   {
     id: "anaesthesia",
     category: "Anaesthesia",
-    titleHindi: "Anaesthesia (On-call)",
+    titleHindi: "Anaesthesia",
     badge: "On-call Specialist",
     description:
       "Pre-operative anaesthetic evaluations (PAC), safe anaesthesia delivery, and post-procedure pain management — प्री-एनेस्थीसिया जाँच व सुरक्षित प्रबंधन",

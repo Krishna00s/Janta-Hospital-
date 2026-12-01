@@ -82,9 +82,9 @@ export function DoctorPortrait({
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 mt-2 text-[#0A5C4F]/90">
-              <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-[#1C352D]">
+            <div className="flex flex-col items-center gap-1 mt-2 px-1 text-center text-[#0A5C4F]/90">
+              <Stethoscope className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-[#1C352D] leading-tight">
                 {doctor.specialty.split("/")[0].trim()}
               </span>
             </div>
