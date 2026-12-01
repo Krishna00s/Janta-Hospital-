@@ -90,9 +90,12 @@ export function Footer() {
             {/* Column 1: Hospital Identity & Verified Location (4 cols) */}
             <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#084F43] border border-[#167868] flex items-center justify-center shrink-0">
-                  <BrandLogo variant="symbol" width={26} height={26} className="w-6 h-6 sm:w-7 sm:h-7" />
-                </div>
+                <BrandLogo
+                  variant="white"
+                  width={44}
+                  height={44}
+                  className="w-11 h-11 sm:w-12 sm:h-12"
+                />
                 <div>
                   <span className="font-sans font-semibold text-lg sm:text-xl tracking-tight text-white block leading-tight">
                     {hospitalConfig.name.value}

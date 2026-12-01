@@ -17,30 +17,24 @@ export function BrandLogo({
   priority = false,
   alt = "Janta Hospital Lohardaga - Official Logo",
 }: BrandLogoProps) {
-  const isSymbol = variant === "symbol";
-
-  // Default dimensions preserving aspect ratios (4.6:1 for lockup, 1:1 for symbol)
-  const defaultWidth = isSymbol ? (width || 44) : (width || 184);
-  const defaultHeight = isSymbol ? (height || 44) : (height || 40);
-
-  const srcMap = {
-    primary: "/brand/logo-primary.svg",
-    white: "/brand/logo-white.svg",
-    monochrome: "/brand/logo-monochrome.svg",
-    symbol: "/brand/logo-symbol.svg",
-  };
-
-  const src = srcMap[variant] || srcMap.primary;
+  const defaultSize = width || height || 44;
+  const resolvedWidth = width || defaultSize;
+  const resolvedHeight = height || defaultSize;
+  const isOnDark = variant === "white";
 
   return (
-    <div className={`inline-flex items-center shrink-0 ${className}`}>
+    <div
+      className={`inline-flex items-center justify-center shrink-0 ${
+        isOnDark ? "rounded-full bg-white/95 p-1 shadow-2xs" : ""
+      } ${className}`}
+    >
       <Image
-        src={src}
+        src="/brand/logo-original.webp"
         alt={alt}
-        width={defaultWidth}
-        height={defaultHeight}
+        width={resolvedWidth}
+        height={resolvedHeight}
         priority={priority}
-        className="h-auto max-h-full w-auto object-contain"
+        className="w-full h-full object-contain"
       />
     </div>
   );

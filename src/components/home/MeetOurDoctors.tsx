@@ -1,7 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Phone, ShieldCheck, ArrowRight, Building2 } from "lucide-react";
-import { allDoctors, doctorsData } from "@/content/doctors";
+import {
+  Clock,
+  Phone,
+  ShieldCheck,
+  ArrowRight,
+  Building2,
+  Stethoscope,
+  Bone,
+  HeartHandshake,
+  Brain,
+  Syringe,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  allDoctors,
+  departmentGroups,
+  doctorsData,
+  type Doctor,
+} from "@/content/doctors";
 import { hospitalDirector } from "@/content/leadership";
 import { hospitalConfig, primaryPhone, primaryPhoneHref } from "@/content/hospital";
 import { Badge } from "@/components/shared/Badge";
@@ -9,12 +26,205 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { DoctorPortrait } from "@/components/doctors/DoctorPortrait";
 import { LeadershipPortrait } from "@/components/leadership/LeadershipPortrait";
 
+interface HomepageSpecialistDepartmentConfig {
+  id: string;
+  title: string;
+  hindiLabel: string;
+  layout: "grid-3" | "horizontal-2" | "horizontal-single";
+  icon: LucideIcon;
+}
+
+const HOMEPAGE_SPECIALIST_DEPARTMENTS: HomepageSpecialistDepartmentConfig[] = [
+  {
+    id: "general-surgery",
+    title: "General & Laparoscopic Surgery",
+    hindiLabel: "जनरल सर्जरी",
+    layout: "grid-3",
+    icon: Stethoscope,
+  },
+  {
+    id: "orthopaedics",
+    title: "Orthopaedics & Bone Care",
+    hindiLabel: "हड्डी एवं जोड़",
+    layout: "horizontal-2",
+    icon: Bone,
+  },
+  {
+    id: "obstetrics-gynaecology",
+    title: "Obstetrics & Gynaecology",
+    hindiLabel: "स्त्री एवं प्रसूति रोग",
+    layout: "horizontal-single",
+    icon: HeartHandshake,
+  },
+  {
+    id: "neurosurgery",
+    title: "Neurosurgery & Spine Care",
+    hindiLabel: "मस्तिष्क एवं रीढ़",
+    layout: "horizontal-single",
+    icon: Brain,
+  },
+  {
+    id: "anaesthesia",
+    title: "Anaesthesia",
+    hindiLabel: "एनेस्थीसिया",
+    layout: "horizontal-single",
+    icon: Syringe,
+  },
+];
+
+function HomepageSpecialistActions({
+  doctor,
+  phoneHref,
+  fullWidthPrimary = false,
+}: {
+  doctor: Doctor;
+  phoneHref: string;
+  fullWidthPrimary?: boolean;
+}) {
+  return (
+    <>
+      <a
+        href={phoneHref}
+        className={`relative z-20 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#E0F2F1] hover:bg-[#00796B] text-[#00695C] hover:text-white border border-[#80CBC4] text-xs font-semibold transition-colors min-h-[36px] whitespace-nowrap ${
+          fullWidthPrimary ? "flex-1" : ""
+        }`}
+      >
+        <Phone className="w-3 h-3 shrink-0" aria-hidden="true" />
+        <span>Check Availability</span>
+      </a>
+      <Link
+        href={`/doctors/${doctor.id}`}
+        className="relative z-20 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white hover:bg-[#EAF6F1] text-[#0A5C4F] border border-[#B7D8CA] text-xs font-semibold transition-colors min-h-[36px] shrink-0 whitespace-nowrap"
+        aria-label={`View profile for ${doctor.name}`}
+      >
+        <span>Profile</span>
+        <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+      </Link>
+    </>
+  );
+}
+
+function HomepageSpecialistCard({
+  doctor,
+  phoneHref,
+  layout,
+}: {
+  doctor: Doctor;
+  phoneHref: string;
+  layout: HomepageSpecialistDepartmentConfig["layout"];
+}) {
+  if (layout === "grid-3") {
+    return (
+      <div className="group relative rounded-2xl p-4 bg-white border border-[#B0DCD2] hover:border-[#00796B] shadow-2xs transition-all">
+        <div className="space-y-3">
+          <div className="w-36 mx-auto">
+            <DoctorPortrait doctor={doctor} />
+          </div>
+
+          <div className="space-y-0.5 text-center sm:text-left">
+            <h5 className="text-base font-semibold text-[#122421] group-hover:text-[#00695C] transition-colors leading-snug">
+              <Link
+                href={`/doctors/${doctor.id}`}
+                className="hover:underline after:absolute after:inset-0 after:z-[15]"
+              >
+                {doctor.name}
+              </Link>
+            </h5>
+            <p className="text-xs font-medium text-[#00695C]">{doctor.role}</p>
+          </div>
+        </div>
+
+        <div className="pt-3 mt-3 border-t border-[#D2E6DC]/70 flex flex-wrap items-center gap-2">
+          <HomepageSpecialistActions
+            doctor={doctor}
+            phoneHref={phoneHref}
+            fullWidthPrimary
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (layout === "horizontal-2") {
+    return (
+      <div className="group relative rounded-2xl p-4 bg-white border border-[#B0DCD2] hover:border-[#00796B] shadow-2xs transition-all">
+        <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start">
+          <div className="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
+            <DoctorPortrait doctor={doctor} />
+          </div>
+
+          <div className="flex-1 min-w-0 w-full flex flex-col gap-3 text-center sm:text-left">
+            <div className="space-y-0.5">
+              <h5 className="text-base font-semibold text-[#122421] group-hover:text-[#00695C] transition-colors leading-snug">
+                <Link
+                  href={`/doctors/${doctor.id}`}
+                  className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                >
+                  {doctor.name}
+                </Link>
+              </h5>
+              <p className="text-xs font-medium text-[#00695C]">{doctor.role}</p>
+              {doctor.keySpecialties?.[0] && (
+                <p className="text-xs text-[#475B57] leading-snug pt-1">
+                  {doctor.keySpecialties[0]}
+                </p>
+              )}
+            </div>
+
+            <div className="pt-2.5 border-t border-[#D2E6DC]/70 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <HomepageSpecialistActions doctor={doctor} phoneHref={phoneHref} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="group relative rounded-2xl p-4 bg-white border border-[#B0DCD2] hover:border-[#00796B] shadow-2xs transition-all">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 min-w-0 flex-1">
+          <div className="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
+            <DoctorPortrait doctor={doctor} />
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-1 text-center sm:text-left self-center">
+            <h5 className="text-base sm:text-lg font-semibold text-[#122421] group-hover:text-[#00695C] transition-colors leading-snug">
+              <Link
+                href={`/doctors/${doctor.id}`}
+                className="hover:underline after:absolute after:inset-0 after:z-[15]"
+              >
+                {doctor.name}
+              </Link>
+            </h5>
+            <p className="text-xs sm:text-sm font-medium text-[#00695C]">
+              {doctor.role}
+            </p>
+            {doctor.keySpecialties?.[0] && (
+              <p className="text-xs text-[#475B57] leading-relaxed pt-0.5">
+                {doctor.keySpecialties[0]}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center sm:justify-start lg:justify-end gap-2 shrink-0 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-[#D2E6DC]/70">
+          <HomepageSpecialistActions doctor={doctor} phoneHref={phoneHref} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function MeetOurDoctors() {
   const phoneHref = primaryPhoneHref;
   const generalPhysicians = allDoctors.filter((d) => d.category === "General Physicians");
   const drParwej = generalPhysicians.find((d) => d.id === "dr-parwej-alam") || generalPhysicians[0];
   const drRahbar = generalPhysicians.find((d) => d.id === "dr-rahbar-bharti") || generalPhysicians[1];
-  const specialists = allDoctors.filter((d) => d.category !== "General Physicians");
+  const groupedSpecialists = HOMEPAGE_SPECIALIST_DEPARTMENTS.map((cfg) => ({
+    ...cfg,
+    doctors: departmentGroups.find((g) => g.id === cfg.id)?.doctors ?? [],
+  })).filter((g) => g.doctors.length > 0);
 
   return (
     <section
@@ -45,7 +255,7 @@ export function MeetOurDoctors() {
         {/* Enhanced Director Section: Jiyaul Ansari (Hospital Director) */}
         {/* ============================================================ */}
         <ScrollReveal direction="card" delay={0} className="mb-10 sm:mb-12">
-          <div className="w-full rounded-3xl p-5 sm:p-7 lg:p-8 bg-gradient-to-br from-white via-[#F7FCF9] to-[#EAF5F1] border-2 border-[#96C7B4] shadow-xs flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-8 card-hover-lift relative overflow-hidden">
+          <div className="group relative w-full rounded-3xl p-5 sm:p-7 lg:p-8 bg-gradient-to-br from-white via-[#F7FCF9] to-[#EAF5F1] border-2 border-[#96C7B4] hover:border-[#0A5C4F] shadow-xs flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-8 card-hover-lift overflow-hidden transition-colors">
             {/* Subtle Decorative Background Watermark */}
             <div
               className="pointer-events-none absolute -right-12 -bottom-12 w-64 h-64 opacity-[0.035] bg-[radial-gradient(#0A5C4F_2px,transparent_2px)] [background-size:16px_16px]"
@@ -72,8 +282,11 @@ export function MeetOurDoctors() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-semibold text-[#122421] leading-snug">
-                  <Link href={`/leadership/${hospitalDirector.slug}`} className="hover:underline">
+                <h3 className="text-2xl sm:text-3xl font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
+                  <Link
+                    href={`/leadership/${hospitalDirector.slug}`}
+                    className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                  >
                     {hospitalDirector.name}
                   </Link>
                 </h3>
@@ -113,14 +326,14 @@ export function MeetOurDoctors() {
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 w-full sm:w-auto">
                   <Link
                     href={`/leadership/${hospitalDirector.slug}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A5C4F] text-white text-xs sm:text-sm font-semibold hover:bg-[#07463C] transition-colors shadow-2xs min-h-[38px]"
+                    className="relative z-20 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A5C4F] text-white text-xs sm:text-sm font-semibold hover:bg-[#07463C] transition-colors shadow-2xs min-h-[38px]"
                   >
                     <span>View Full Leadership Profile</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                   <a
                     href={phoneHref}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-[#0A5C4F] border border-[#B7D8CA] hover:bg-[#EAF6F1] text-xs sm:text-sm font-semibold transition-colors min-h-[38px]"
+                    className="relative z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-[#0A5C4F] border border-[#B7D8CA] hover:bg-[#EAF6F1] text-xs sm:text-sm font-semibold transition-colors min-h-[38px]"
                   >
                     <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Administrative Enquiries ({primaryPhone})</span>
@@ -151,7 +364,7 @@ export function MeetOurDoctors() {
             
             {/* Featured: Dr. Parwej Alam (Consulting Physician) */}
             <ScrollReveal direction="card" delay={0} className="lg:col-span-7 flex">
-              <div className="w-full rounded-3xl p-5 sm:p-6 bg-linear-to-b from-white to-[#F7FCF9] border-2 border-[#96C7B4] shadow-xs flex flex-col sm:flex-row gap-5 items-center justify-between card-hover-lift">
+              <div className="group relative w-full rounded-3xl p-5 sm:p-6 bg-linear-to-b from-white to-[#F7FCF9] border-2 border-[#96C7B4] hover:border-[#0A5C4F] shadow-xs flex flex-col sm:flex-row gap-5 items-center justify-between card-hover-lift transition-colors">
                 {/* Doctor Portrait Slot in 4:5 ratio */}
                 <div className="w-36 sm:w-44 md:w-48 shrink-0 mx-auto sm:mx-0">
                   <DoctorPortrait doctor={drParwej} priority />
@@ -169,8 +382,11 @@ export function MeetOurDoctors() {
                       </span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-semibold text-[#122421] leading-snug">
-                      <Link href="/doctors/dr-parwej-alam" className="hover:underline">
+                    <h3 className="text-xl sm:text-2xl font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
+                      <Link
+                        href="/doctors/dr-parwej-alam"
+                        className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                      >
                         {drParwej.name}
                       </Link>
                     </h3>
@@ -187,14 +403,14 @@ export function MeetOurDoctors() {
                     <div className="flex items-center gap-2">
                       <a
                         href={phoneHref}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0A5C4F] text-white text-xs sm:text-sm font-semibold hover:bg-[#07463C] transition-colors shadow-2xs min-h-[38px]"
+                        className="relative z-20 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0A5C4F] text-white text-xs sm:text-sm font-semibold hover:bg-[#07463C] transition-colors shadow-2xs min-h-[38px]"
                       >
                         <Phone className="w-3.5 h-3.5 text-emerald-200" aria-hidden="true" />
                         <span>Check Availability</span>
                       </a>
                       <Link
                         href="/doctors/dr-parwej-alam"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A5C4F] hover:underline px-2.5 py-2 rounded-lg hover:bg-[#E8F5F1] transition-colors"
+                        className="relative z-20 inline-flex items-center gap-1 text-xs font-semibold text-[#0A5C4F] hover:underline px-2.5 py-2 rounded-lg hover:bg-[#E8F5F1] transition-colors"
                       >
                         <span>View Profile</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -210,7 +426,7 @@ export function MeetOurDoctors() {
 
             {/* General Physician: Dr. Rahbar Bharti */}
             <ScrollReveal direction="card" delay={80} className="lg:col-span-5 flex">
-              <div className="w-full rounded-3xl p-5 sm:p-6 bg-white border border-[#B7D8CA] hover:border-[#8DBDAA] shadow-2xs flex flex-col justify-between card-hover-lift">
+              <div className="group relative w-full rounded-3xl p-5 sm:p-6 bg-white border border-[#B7D8CA] hover:border-[#0A5C4F] shadow-2xs flex flex-col justify-between card-hover-lift transition-colors">
                 <div className="flex flex-col sm:flex-row gap-4 items-center">
                   <div className="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0">
                     <DoctorPortrait doctor={drRahbar} />
@@ -220,8 +436,11 @@ export function MeetOurDoctors() {
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F5F1] text-[#0A5C4F] border border-[#B7D8CA] text-[10px] font-semibold uppercase tracking-wider">
                       General Physician
                     </span>
-                    <h3 className="text-lg sm:text-xl font-semibold text-[#122421] leading-snug">
-                      <Link href="/doctors/dr-rahbar-bharti" className="hover:underline">
+                    <h3 className="text-lg sm:text-xl font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
+                      <Link
+                        href="/doctors/dr-rahbar-bharti"
+                        className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                      >
                         {drRahbar.name}
                       </Link>
                     </h3>
@@ -238,14 +457,14 @@ export function MeetOurDoctors() {
                   <div className="flex items-center gap-2">
                     <a
                       href={phoneHref}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#EAF6F1] text-[#0A5C4F] hover:bg-[#0A5C4F] hover:text-white border border-[#B7D8CA] text-xs font-semibold transition-colors min-h-[38px]"
+                      className="relative z-20 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#EAF6F1] text-[#0A5C4F] hover:bg-[#0A5C4F] hover:text-white border border-[#B7D8CA] text-xs font-semibold transition-colors min-h-[38px]"
                     >
                       <Phone className="w-3 h-3" aria-hidden="true" />
                       <span>Check Availability</span>
                     </a>
                     <Link
                       href="/doctors/dr-rahbar-bharti"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A5C4F] hover:underline px-2 py-2 rounded-lg hover:bg-[#E8F5F1] transition-colors"
+                      className="relative z-20 inline-flex items-center gap-1 text-xs font-semibold text-[#0A5C4F] hover:underline px-2 py-2 rounded-lg hover:bg-[#E8F5F1] transition-colors"
                     >
                       <span>View Profile</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -270,87 +489,92 @@ export function MeetOurDoctors() {
         </div>
 
         {/* ============================================================ */}
-        {/* BLOCK 2: Specialists Section — Expertise & Classification     */}
+        {/* BLOCK 2: On-Call Specialists Organized by Department         */}
         {/* ============================================================ */}
-        <div className="mb-10 sm:mb-12 rounded-3xl p-5 sm:p-7 lg:p-8 bg-[#F0F8F5] border-2 border-[#B2DFD6] shadow-2xs">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div className="mb-10 sm:mb-12 rounded-3xl p-5 sm:p-7 lg:p-8 bg-[#F0F8F5] border-2 border-[#B2DFD6] shadow-2xs space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="px-3 py-1 rounded-full bg-[#E0F2F1] text-[#00695C] text-xs font-semibold uppercase tracking-wider border border-[#80CBC4] inline-block">
                   ON-CALL SPECIALISTS NETWORK
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-white text-[#2A6B62] text-[11px] font-medium border border-[#B2DFDB]">
-                  8 On-call Specialists • 5 Clinical Specialties
+                  8 Specialists • 5 Departments
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-semibold text-[#122421] tracking-tight leading-snug">
                 Visiting Specialist Doctors &amp; Surgeons
               </h3>
               <p className="text-xs sm:text-sm text-[#2E4540] font-normal leading-relaxed mt-1">
-                General Surgery, Orthopaedics, Gynaecology, Neurosurgery एवं Anaesthesia के विशेषज्ञ ऑन-कॉल उपलब्ध हैं। इन्हें क्लिनिकल आवश्यकता एवं पूर्व पुष्टि के अनुसार हॉस्पिटल बुलाया जाता है।
+                विशेषज्ञ डॉक्टर क्लिनिकल आवश्यकता एवं रिसेप्शन पुष्टि के अनुसार ऑन-कॉल उपलब्ध रहते हैं।
               </p>
             </div>
-
-            <div className="text-xs text-[#2A6B62] bg-white/80 backdrop-blur-xs px-3.5 py-2 rounded-xl border border-[#B2DFDB] shrink-0 font-medium">
-              <span>विशेषज्ञ क्लिनिकल आवश्यकता अनुसार ऑन-कॉल</span>
-            </div>
           </div>
 
-          {/* 4-Column Grid on lg: 8 On-call Specialists across 5 Specialties */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {specialists.map((doc, idx) => (
-              <ScrollReveal
-                key={doc.id}
-                direction="card"
-                delay={idx * 60}
-                className="h-full flex"
-              >
-                <div className="w-full rounded-2xl p-4 bg-white border border-[#B0DCD2] hover:border-[#00796B] shadow-2xs flex flex-col justify-between card-hover-lift transition-all">
-                  <div className="space-y-2.5">
-                    {/* Specialty Pill */}
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="px-2 py-0.5 rounded-full bg-[#E0F2F1] text-[#00695C] text-[10px] font-semibold uppercase tracking-wider border border-[#B2DFDB]">
-                        {doc.category}
+          {/* 5 Organized Clinical Department Groups */}
+          <div className="space-y-6">
+            {groupedSpecialists.map((dept) => {
+              const Icon = dept.icon;
+              const gridClass =
+                dept.layout === "grid-3"
+                  ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start"
+                  : dept.layout === "horizontal-2"
+                  ? "grid grid-cols-1 md:grid-cols-2 gap-4 items-start"
+                  : "space-y-3";
+
+              return (
+                <div
+                  key={dept.id}
+                  className="pt-5 border-t border-[#CBE4DC] space-y-3.5"
+                >
+                  {/* Department Heading Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-8 h-8 rounded-lg bg-white border border-[#B2DFDB] text-[#00695C] flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
                       </span>
-                      <span className="text-[10px] text-[#2A6B62] font-medium">On-call</span>
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <h4 className="text-base sm:text-lg font-semibold text-[#122421] leading-snug">
+                          {dept.title}
+                        </h4>
+                        <span className="text-xs font-medium text-[#2A6B62]">
+                          • {dept.hindiLabel}
+                        </span>
+                      </div>
                     </div>
 
-                    {/* Compact 4:5 Portrait Slot */}
-                    <div className="w-full max-w-[180px] sm:max-w-[200px] mx-auto">
-                      <DoctorPortrait doctor={doc} />
-                    </div>
-
-                    {/* Name & Role */}
-                    <div className="space-y-0.5 pt-1">
-                      <h4 className="text-sm sm:text-base font-semibold text-[#122421] leading-snug">
-                        {doc.name}
-                      </h4>
-                      <p className="text-xs font-medium text-[#00695C]">
-                        {doc.role}
-                      </p>
-                      <p className="text-[11px] text-[#475B57] leading-tight pt-1">
-                        {doc.availabilityDetails}
-                      </p>
-                    </div>
+                    <span className="text-[11px] font-medium text-[#00695C] bg-white px-2.5 py-0.5 rounded-full border border-[#CBE4DC]">
+                      On-call
+                    </span>
                   </div>
 
-                  {/* Inquiry CTA */}
-                  <div className="pt-2.5 mt-2.5 border-t border-[#D2E6DC]/70">
-                    <a
-                      href={phoneHref}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#E0F2F1] hover:bg-[#00796B] text-[#00695C] hover:text-white border border-[#80CBC4] text-xs font-semibold transition-colors min-h-[36px]"
-                    >
-                      <Phone className="w-3 h-3" aria-hidden="true" />
-                      <span>Check Availability</span>
-                    </a>
+                  {/* Department Doctors */}
+                  <div className={gridClass}>
+                    {dept.doctors.map((doc, idx) => (
+                      <ScrollReveal
+                        key={doc.id}
+                        direction="card"
+                        delay={idx * 50}
+                      >
+                        <HomepageSpecialistCard
+                          doctor={doc}
+                          phoneHref={phoneHref}
+                          layout={dept.layout}
+                        />
+                      </ScrollReveal>
+                    ))}
                   </div>
                 </div>
-              </ScrollReveal>
-            ))}
+              );
+            })}
           </div>
 
-          <p className="text-xs text-[#2A6B62] mt-3.5 font-medium">
-            Specialists are available on call. Please contact the hospital to confirm availability before visiting.
+          <p className="text-xs text-[#2A6B62] pt-2 border-t border-[#CBE4DC] font-medium">
+            Specialists are available on call. Please contact the hospital reception (
+            <a href={phoneHref} className="font-semibold underline hover:text-[#07463C]">
+              {primaryPhone}
+            </a>
+            ) to confirm availability before visiting.
           </p>
         </div>
 

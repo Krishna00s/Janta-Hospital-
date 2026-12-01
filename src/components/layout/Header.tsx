@@ -76,8 +76,8 @@ export function Header() {
             onClick={closeMenu}
             className="group flex items-center gap-2.5 sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5C4F] rounded-lg p-1 -m-1 shrink-0"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <BrandLogo variant="symbol" width={36} height={36} priority className="w-8 h-8 sm:w-9 sm:h-9" />
+            <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <BrandLogo variant="symbol" width={44} height={44} priority className="w-10 h-10 sm:w-11 sm:h-11" />
             </div>
             <div className="flex flex-col">
               <span className="font-sans font-bold text-base sm:text-xl lg:text-[1.35rem] tracking-tight text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-tight">

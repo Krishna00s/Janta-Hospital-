@@ -11,6 +11,7 @@ import {
   AlertCircle,
   Sparkles,
 } from "lucide-react";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 const GOOGLE_REVIEW_URL = "https://g.page/r/CVIq-h0LaN_qEAE/review";
 
@@ -262,8 +263,8 @@ export function ReviewsClient() {
       {/* Primary Feedback Card */}
       <div className="bg-white rounded-3xl border border-[#B7D8CA] p-4 sm:p-6 shadow-sm">
         {/* Hospital Branding */}
-        <div className="flex items-center gap-2 mb-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#0A5C4F]" aria-hidden="true" />
+        <div className="flex items-center gap-2.5 mb-2.5">
+          <BrandLogo variant="symbol" width={32} height={32} className="w-8 h-8" />
           <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0A5C4F]">
             Janta Hospital Lohardaga
           </span>

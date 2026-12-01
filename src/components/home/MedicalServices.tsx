@@ -69,8 +69,13 @@ export function MedicalServices() {
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold font-sans text-[#122421] leading-snug">
-                24/7 Emergency Care &amp; Assessment
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold font-sans text-[#122421] group-hover:text-[#A63F45] transition-colors leading-snug">
+                <Link
+                  href="/emergency"
+                  className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                >
+                  24/7 Emergency Care &amp; Assessment
+                </Link>
               </h3>
               <p className="text-sm sm:text-base text-[#2E4540] font-normal max-w-2xl leading-relaxed">
                 अचानक तबीयत बिगड़ने, चोट लगने या तेज दर्द में बिना किसी पूर्व सूचना के सीधे Powergunj Hospital आएँ। 24 घंटे Duty Doctor व प्रशिक्षित मेडिकल स्टाफ द्वारा तुरंत प्राथमिक चिकित्सा व स्थिरीकरण किया जाता है।
@@ -89,14 +94,14 @@ export function MedicalServices() {
               </span>
               <a
                 href={emergencyPhoneHref}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#A63F45] text-white font-semibold text-xs sm:text-sm hover:bg-[#8E3339] transition-colors shadow-xs"
+                className="relative z-20 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#A63F45] text-white font-semibold text-xs sm:text-sm hover:bg-[#8E3339] transition-colors shadow-xs"
               >
                 <Phone className="w-4 h-4 text-white animate-call-ring" aria-hidden="true" />
                 <span>Emergency Call ({emergencyPhone})</span>
               </a>
               <Link
                 href="/emergency"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#A63F45] border border-[#ECCDD0] hover:bg-[#F9EDEE] text-xs font-semibold transition-colors"
+                className="relative z-20 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#A63F45] border border-[#ECCDD0] hover:bg-[#F9EDEE] text-xs font-semibold transition-colors"
               >
                 <span>View Emergency Details</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#A63F45]" aria-hidden="true" />
@@ -132,7 +137,7 @@ export function MedicalServices() {
                 delay={idx * 70}
                 className="h-full flex"
               >
-                <div className="w-full rounded-2xl bg-white border-2 border-[#C0DCD4] hover:border-[#0A5C4F] shadow-2xs hover:shadow-sm flex flex-col justify-between overflow-hidden card-hover-lift transition-all">
+                <div className="group relative w-full rounded-2xl bg-white border-2 border-[#C0DCD4] hover:border-[#0A5C4F] shadow-2xs hover:shadow-sm flex flex-col justify-between overflow-hidden card-hover-lift transition-all">
                   <div>
                     {/* Representative Surgical Medical Visual Header */}
                     {service.image && (
@@ -160,9 +165,12 @@ export function MedicalServices() {
 
                     <div className="p-4 sm:p-5 space-y-2.5">
                       <div>
-                        <h4 className="text-base sm:text-lg font-semibold text-[#122421] leading-snug">
+                        <h4 className="text-base sm:text-lg font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
                           {serviceRouteMap[service.id] ? (
-                            <Link href={serviceRouteMap[service.id]} className="hover:underline">
+                            <Link
+                              href={serviceRouteMap[service.id]}
+                              className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                            >
                               {service.name}
                             </Link>
                           ) : (
@@ -194,14 +202,14 @@ export function MedicalServices() {
                   <div className="p-4 sm:p-5 pt-0 mt-auto flex items-center gap-2">
                     <a
                       href={service.actionHref}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0A5C4F] text-white hover:bg-[#07463C] text-xs font-semibold shadow-xs transition-colors min-h-[38px]"
+                      className="relative z-20 flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0A5C4F] text-white hover:bg-[#07463C] text-xs font-semibold shadow-xs transition-colors min-h-[38px]"
                     >
                       <span>Check Availability</span>
                     </a>
                     {serviceRouteMap[service.id] && (
                       <Link
                         href={serviceRouteMap[service.id]}
-                        className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white text-[#0A5C4F] border border-[#B7D8CA] hover:bg-[#EAF6F1] text-xs font-semibold transition-colors min-h-[38px] shrink-0"
+                        className="relative z-20 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white text-[#0A5C4F] border border-[#B7D8CA] hover:bg-[#EAF6F1] text-xs font-semibold transition-colors min-h-[38px] shrink-0"
                       >
                         <span>View Details</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -256,7 +264,12 @@ export function MedicalServices() {
                 <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 space-y-3">
                   <div>
                     <h4 className="text-lg font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
-                      OPD Consultation
+                      <Link
+                        href="/services/general-medicine"
+                        className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                      >
+                        OPD Consultation
+                      </Link>
                     </h4>
                     <p className="text-xs font-medium text-[#0A5C4F]">
                       दैनिक बाह्य रोगी विभाग
@@ -269,7 +282,7 @@ export function MedicalServices() {
                   <div className="pt-2.5 border-t border-[#D2E6DC]/60 flex items-center justify-between text-xs">
                     <a
                       href={primaryPhoneHref}
-                      className="inline-flex items-center gap-1 font-semibold text-[#0A5C4F] hover:underline"
+                      className="relative z-20 inline-flex items-center gap-1 font-semibold text-[#0A5C4F] hover:underline"
                     >
                       <span>OPD Timing</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -297,7 +310,12 @@ export function MedicalServices() {
                 <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 space-y-3">
                   <div>
                     <h4 className="text-lg font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
-                      Hospital Pharmacy
+                      <Link
+                        href="/services/pharmacy"
+                        className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                      >
+                        Hospital Pharmacy
+                      </Link>
                     </h4>
                     <p className="text-xs font-medium text-[#0A5C4F]">
                       अस्पताल दवा काउंटर
@@ -309,8 +327,8 @@ export function MedicalServices() {
 
                   <div className="pt-2.5 border-t border-[#D2E6DC]/60 flex items-center justify-between text-xs">
                     <Link
-                      href="/contact"
-                      className="inline-flex items-center gap-1 font-semibold text-[#0A5C4F] hover:underline"
+                      href="/services/pharmacy"
+                      className="relative z-20 inline-flex items-center gap-1 font-semibold text-[#0A5C4F] hover:underline"
                     >
                       <span>Pharmacy Info</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
