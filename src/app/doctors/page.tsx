@@ -306,7 +306,7 @@ export default function DoctorsPage() {
 
                   <div className="lg:col-span-8">
                     <ScrollReveal direction="card" delay={0}>
-                      <article className="rounded-2xl p-4 sm:p-5 bg-linear-to-b from-white to-[#F7FCF9] border-2 border-[#96C7B4] shadow-xs card-hover-lift transition-all">
+                      <article className="group relative rounded-2xl p-4 sm:p-5 bg-linear-to-b from-white to-[#F7FCF9] border-2 border-[#96C7B4] hover:border-[#0A5C4F] shadow-xs card-hover-lift transition-all">
                         <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-center sm:items-start">
                           <div className="w-36 sm:w-40 shrink-0 mx-auto sm:mx-0">
                             <LeadershipPortrait leader={hospitalDirector} priority />
@@ -323,8 +323,11 @@ export default function DoctorsPage() {
                                 </span>
                               </div>
 
-                              <h4 className="text-lg sm:text-xl font-semibold text-[#122421] leading-snug pt-0.5">
-                                <Link href={`/leadership/${hospitalDirector.slug}`} className="hover:underline">
+                              <h4 className="text-lg sm:text-xl font-semibold text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug pt-0.5">
+                                <Link
+                                  href={`/leadership/${hospitalDirector.slug}`}
+                                  className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                                >
                                   {hospitalDirector.name}
                                 </Link>
                               </h4>
@@ -341,14 +344,14 @@ export default function DoctorsPage() {
                             <div className="pt-3 border-t border-[#E6F0EB] flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
                               <a
                                 href={primaryPhoneHref}
-                                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EAF6F1] text-[#0A5C4F] hover:bg-[#0A5C4F] hover:text-white border border-[#B7D8CA] text-xs sm:text-sm font-semibold transition-colors min-h-[38px]"
+                                className="relative z-20 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EAF6F1] text-[#0A5C4F] hover:bg-[#0A5C4F] hover:text-white border border-[#B7D8CA] text-xs sm:text-sm font-semibold transition-colors min-h-[38px]"
                               >
                                 <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                                 <span>Hospital Reception</span>
                               </a>
                               <Link
                                 href={`/leadership/${hospitalDirector.slug}`}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#0A5C4F] hover:text-[#07463C] border border-transparent hover:border-[#C5E1D5] hover:bg-[#F2F9F6] transition-colors min-h-[38px]"
+                                className="relative z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#0A5C4F] hover:text-[#07463C] border border-transparent hover:border-[#C5E1D5] hover:bg-[#F2F9F6] transition-colors min-h-[38px]"
                               >
                                 <span>View Profile</span>
                                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

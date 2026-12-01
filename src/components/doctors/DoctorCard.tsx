@@ -50,7 +50,10 @@ export function DoctorCard({
               </div>
 
               <h4 className="text-lg sm:text-xl font-semibold tracking-tight text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug pt-0.5">
-                <Link href={`/doctors/${doctor.id}`} className="hover:underline">
+                <Link
+                  href={`/doctors/${doctor.id}`}
+                  className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                >
                   {doctor.name}
                 </Link>
               </h4>
@@ -81,7 +84,7 @@ export function DoctorCard({
             <div className="pt-3 border-t border-[#E6F0EB] flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
               <a
                 href={phoneHref}
-                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors min-h-[38px] ${
+                className={`relative z-20 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors min-h-[38px] ${
                   featured
                     ? "bg-[#0A5C4F] text-white hover:bg-[#07463C] shadow-2xs"
                     : "bg-[#EAF6F1] text-[#0A5C4F] hover:bg-[#0A5C4F] hover:text-white border border-[#B7D8CA]"
@@ -94,7 +97,7 @@ export function DoctorCard({
 
               <Link
                 href={`/doctors/${doctor.id}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#0A5C4F] hover:text-[#07463C] border border-transparent hover:border-[#C5E1D5] hover:bg-[#F2F9F6] transition-colors min-h-[38px]"
+                className="relative z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#0A5C4F] hover:text-[#07463C] border border-transparent hover:border-[#C5E1D5] hover:bg-[#F2F9F6] transition-colors min-h-[38px]"
                 aria-label={`View profile for ${doctor.name}`}
               >
                 <span>View Profile</span>
@@ -148,7 +151,10 @@ export function DoctorCard({
           <div className="flex-1 space-y-2 text-center sm:text-left min-w-0 w-full">
             <div>
               <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#122421] group-hover:text-[#0A5C4F] transition-colors leading-snug">
-                <Link href={`/doctors/${doctor.id}`} className="hover:underline">
+                <Link
+                  href={`/doctors/${doctor.id}`}
+                  className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                >
                   {doctor.name}
                 </Link>
               </h3>
@@ -169,7 +175,7 @@ export function DoctorCard({
         <div className="flex items-center gap-2">
           <a
             href={phoneHref}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors min-h-[38px] ${
+            className={`relative z-20 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors min-h-[38px] ${
               featured
                 ? "bg-[#0A5C4F] text-white hover:bg-[#07463C] shadow-2xs"
                 : "bg-[#EAF6F1] text-[#0A5C4F] hover:bg-[#0A5C4F] hover:text-white border border-[#B7D8CA]"
@@ -182,7 +188,7 @@ export function DoctorCard({
 
           <Link
             href={`/doctors/${doctor.id}`}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A5C4F] hover:text-[#07463C] px-2.5 py-2 rounded-lg hover:bg-[#EAF6F1] transition-colors"
+            className="relative z-20 inline-flex items-center gap-1 text-xs font-semibold text-[#0A5C4F] hover:text-[#07463C] px-2.5 py-2 rounded-lg hover:bg-[#EAF6F1] transition-colors"
             aria-label={`View profile for ${doctor.name}`}
           >
             <span>View Profile</span>

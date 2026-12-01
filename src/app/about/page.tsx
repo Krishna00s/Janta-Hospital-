@@ -17,6 +17,7 @@ import { ContactCTA } from "@/components/shared/ContactCTA";
 import { Container } from "@/components/shared/Container";
 import { BotanicalOrganicSweep } from "@/components/ui/BotanicalDecorations";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import {
   hospitalConfig,
   primaryPhone,
@@ -368,9 +369,12 @@ export default function AboutPage() {
                     <span className="text-xs font-medium uppercase text-[#3B524E] tracking-wider">
                       Hospital Name
                     </span>
-                    <span className="text-sm font-semibold text-[#122421]">
-                      {hospitalConfig.name.value} / जनता हॉस्पिटल
-                    </span>
+                    <div className="flex items-center gap-2.5">
+                      <BrandLogo variant="symbol" width={36} height={36} className="w-8 h-8 sm:w-9 sm:h-9" />
+                      <span className="text-sm font-semibold text-[#122421]">
+                        {hospitalConfig.name.value} / जनता हॉस्पिटल
+                      </span>
+                    </div>
                   </div>
 
                   <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">

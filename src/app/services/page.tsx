@@ -130,7 +130,7 @@ export default function ServicesPage() {
         <section id="emergency" className="py-10 sm:py-14 lg:py-16 bg-[#FAFCFA] border-b border-[#E5EFEA]">
           <Container>
             <ScrollReveal direction="card" delay={0}>
-              <div className="rounded-3xl bg-white border-2 border-[#ECCDD0] p-6 sm:p-8 lg:p-10 shadow-xs">
+              <div className="group relative rounded-3xl bg-white border-2 border-[#ECCDD0] hover:border-[#DDA5AB] p-6 sm:p-8 lg:p-10 shadow-xs card-hover-lift transition-colors">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   {/* Left Column (7 cols): Direct Urgency, Clinical Details & Action */}
                   <div className="lg:col-span-7 space-y-4 sm:space-y-5">
@@ -146,8 +146,13 @@ export default function ServicesPage() {
 
                     <div>
                       <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#122421] tracking-tight leading-snug">
-                        <span>24/7 Emergency Care &amp; </span>
-                        <span className="text-[#A63F45]">Immediate Primary Stabilization</span>
+                        <Link
+                          href="/emergency"
+                          className="hover:underline after:absolute after:inset-0 after:z-[15]"
+                        >
+                          <span>24/7 Emergency Care &amp; </span>
+                          <span className="text-[#A63F45]">Immediate Primary Stabilization</span>
+                        </Link>
                       </h2>
                       <p className="mt-2 text-sm sm:text-base text-[#2E4540] font-normal leading-relaxed">
                         Prompt clinical triage, medical oxygen therapy, emergency injections, and stabilization for acute fevers, respiratory distress, acute injuries, and sudden health crises. On-duty resident doctors and nursing staff are available round the clock — अचानक तबीयत खराब होने या चोट लगने पर 24 घंटे तुरंत प्राथमिक उपचार उपलब्ध है।
@@ -168,14 +173,14 @@ export default function ServicesPage() {
                     <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                       <a
                         href={emergencyPhoneHref}
-                        className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#A63F45] text-white font-semibold text-sm hover:bg-[#8E3339] transition-all shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63F45] active:scale-[0.99] min-h-[44px]"
+                        className="relative z-20 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#A63F45] text-white font-semibold text-sm hover:bg-[#8E3339] transition-all shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A63F45] active:scale-[0.99] min-h-[44px]"
                       >
                         <Phone className="w-4 h-4 text-white animate-call-ring shrink-0" aria-hidden="true" />
                         <span>Emergency Call: {emergencyPhone}</span>
                       </a>
                       <Link
                         href="/emergency"
-                        className="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-white text-[#A63F45] border border-[#ECCDD0] hover:bg-[#F9EDEE] text-xs sm:text-sm font-semibold transition-colors"
+                        className="relative z-20 inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-white text-[#A63F45] border border-[#ECCDD0] hover:bg-[#F9EDEE] text-xs sm:text-sm font-semibold transition-colors"
                       >
                         <span>View Emergency Details</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#A63F45]" aria-hidden="true" />
